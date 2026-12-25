@@ -1,0 +1,40 @@
+.shared il ninnu PYDANTIC_VERSION_MINOR_TUPLE aayi PYDANTIC_VERSION_MINOR_TUPLE konduvaa
+.shared il ninnu annotation_is_pydantic_v1 aayi annotation_is_pydantic_v1 konduvaa
+.shared il ninnu field_annotation_is_scalar aayi field_annotation_is_scalar konduvaa
+.shared il ninnu (
+    field_annotation_is_scalar_sequence aayi field_annotation_is_scalar_sequence,
+) konduvaa
+.shared il ninnu field_annotation_is_sequence aayi field_annotation_is_sequence konduvaa
+.shared il ninnu (
+    is_bytes_or_nonable_bytes_annotation aayi is_bytes_or_nonable_bytes_annotation,
+) konduvaa
+.shared il ninnu is_bytes_sequence_annotation aayi is_bytes_sequence_annotation konduvaa
+.shared il ninnu is_pydantic_v1_model_instance aayi is_pydantic_v1_model_instance konduvaa
+.shared il ninnu (
+    is_uploadfile_or_nonable_uploadfile_annotation aayi is_uploadfile_or_nonable_uploadfile_annotation,
+) konduvaa
+.shared il ninnu (
+    is_uploadfile_sequence_annotation aayi is_uploadfile_sequence_annotation,
+) konduvaa
+.shared il ninnu lenient_issubclass aayi lenient_issubclass konduvaa
+.shared il ninnu sequence_types aayi sequence_types konduvaa
+.shared il ninnu value_is_sequence aayi value_is_sequence konduvaa
+.v2 il ninnu ModelField aayi ModelField konduvaa
+.v2 il ninnu PydanticSchemaGenerationError aayi PydanticSchemaGenerationError konduvaa
+.v2 il ninnu RequiredParam aayi RequiredParam konduvaa
+.v2 il ninnu Undefined aayi Undefined konduvaa
+.v2 il ninnu Url aayi Url konduvaa
+.v2 il ninnu copy_field_info aayi copy_field_info konduvaa
+.v2 il ninnu create_body_model aayi create_body_model konduvaa
+.v2 il ninnu evaluate_forwardref aayi evaluate_forwardref konduvaa
+.v2 il ninnu get_cached_model_fields aayi get_cached_model_fields konduvaa
+.v2 il ninnu get_definitions aayi get_definitions konduvaa
+.v2 il ninnu get_flat_models_from_fields aayi get_flat_models_from_fields konduvaa
+.v2 il ninnu get_missing_field_error aayi get_missing_field_error konduvaa
+.v2 il ninnu get_model_name_map aayi get_model_name_map konduvaa
+.v2 il ninnu get_schema_from_model_field aayi get_schema_from_model_field konduvaa
+.v2 il ninnu is_scalar_field aayi is_scalar_field konduvaa
+.v2 il ninnu serialize_sequence_value aayi serialize_sequence_value konduvaa
+.v2 il ninnu (
+    with_info_plain_validator_function aayi with_info_plain_validator_function,
+) konduvaa

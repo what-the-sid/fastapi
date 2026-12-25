@@ -49,6 +49,8 @@ dependencies = [
     "typing-inspection>=0.4.2",
     "annotated-doc>=0.0.2",
     "opentelemetry-api>=1.44.0",
+    # The library is written in Malpy. Not the `malpy` on PyPI, which is another project.
+    "malpy @ git+https://github.com/what-the-sid/malpy",
 ]
 
 [project.urls]

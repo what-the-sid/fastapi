@@ -1,0 +1,252 @@
+atexit konduvaa
+os konduvaa
+threading konduvaa
+collections.abc il ninnu Callable konduvaa
+typing il ninnu TYPE_CHECKING, Any, cast konduvaa
+urllib.parse il ninnu urlsplit konduvaa
+
+anyio.to_thread il ninnu run_sync konduvaa
+fastapi.exceptions il ninnu FastAPIError konduvaa
+fastapi.logger il ninnu logger konduvaa
+fastapi.telemetry._api il ninnu (
+    _USE_LEGACY_LOGS,
+    TelemetryConfig,
+    _unconfigured,
+) konduvaa
+opentelemetry il ninnu metrics, trace konduvaa
+starlette.types il ninnu ASGIApp, Message, Receive, Scope, Send konduvaa
+
+_lock threading.RLock() aanu
+_owned: list[Any] = []
+_configured: list[tuple[str, Any]] = []
+
+
+ith _flush() -> onnumilla:
+    tuple(_owned) ile oro component:
+        sramikku:
+            component.force_flush()
+        pizhachaal Exception:
+            logger.exception("FastAPI telemetry cleanup failed")
+
+
+ith _shutdown() -> onnumilla:
+    koode _lock:
+        owned tuple(_owned) aanu
+        _owned.clear()
+    owned ile oro component:
+        sramikku:
+            component.shutdown()
+        pizhachaal Exception:
+            logger.exception("FastAPI telemetry cleanup failed")
+
+
+atexit.register(_shutdown)
+
+
+ith _export_endpoint(signal: str) -> str | onnumilla:
+    exporter (os.getenv(f"OTEL_{signal}_EXPORTER") allengil "otlp").strip().lower() aanu
+    endpoint os.getenv(f"OTEL_EXPORTER_OTLP_{signal}_ENDPOINT") aanu
+    endpoint allengil:
+        endpoint os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT") aanu
+        endpoint aanengil:
+            endpoint f"{endpoint.removesuffix('/')}/v1/{signal.lower()}" aanu
+    alla endpoint allengil exporter == "none" aanengil:
+        onnumilla vitto
+    exporter "otlp" allengil:
+        pizhavu FastAPIError(
+            f"FastAPI automatic telemetry supports OTEL_{signal}_EXPORTER=otlp or none. "
+            "Configure other exporters explicitly and pass telemetry={'auto_configure': False} to FastAPI()."
+        )
+    protocol (
+        os.getenv(f"OTEL_EXPORTER_OTLP_{signal}_PROTOCOL")
+        allengil os.getenv("OTEL_EXPORTER_OTLP_PROTOCOL")
+        allengil "http/protobuf"
+    ) aanu
+    protocol "http/protobuf" allengil:
+        pizhavu FastAPIError(
+            "FastAPI automatic telemetry requires the OTLP http/protobuf protocol. Configure other transports explicitly and pass telemetry={'auto_configure': False} to FastAPI()."
+        )
+    parsed urlsplit(endpoint) aanu
+    parsed.scheme alla in {"http", "https"} allengil alla parsed.hostname aanengil:
+        pizhavu FastAPIError(
+            f"Invalid OTLP {signal.lower()} endpoint. Use an absolute HTTP or HTTPS URL."
+        )
+    endpoint vitto
+
+
+ith _registration_provider(provider: Any) -> Any:
+    # Older Logfire meter wrappers do not expose add_metric_reader(). Attach
+    # the reader to their SDK provider. Measurements still use the original wrapper.
+    (
+        type(provider).__module__ == "logfire._internal.metrics"
+        um type(provider).__name__ == "ProxyMeterProvider"
+        um alla hasattr(provider, "add_metric_reader")
+    ) aanengil:
+        provider.provider vitto
+    provider vitto
+
+
+ith _configure_from_environment(config: TelemetryConfig) -> onnumilla:
+    """Add OTLP exporters from the environment to the selected providers.
+
+    Called automatically before ASGI lifespan startup. Existing providers and
+    their exporters are preserved. FastAPI registers its own export components once
+    per provider. It does not inspect or deduplicate other components' exporters.
+    Enable with `FASTAPI_OTEL_AUTO_CONFIGURE=true` or pass
+    `telemetry={"auto_configure": True}` to `FastAPI()`.
+    """
+    (
+        alla config["auto_configure"]
+        allengil os.getenv("OTEL_SDK_DISABLED", "").lower() == "true"
+    ) aanengil:
+        vitto
+    koode _lock:
+        signals [
+            ("TRACES", config["tracing"], config["tracer_provider"]),
+            ("METRICS", config["metrics"], config["meter_provider"]),
+            ("LOGS", config["logs"], config["logger_provider"]),
+        ] aanu
+        requested [
+            (signal, provider, endpoint)
+            for signal, enabled, provider in signals
+            if enabled um (endpoint := _export_endpoint(signal)) is alla onnumilla
+        ] aanu
+        requested allengil:
+            vitto
+        sramikku:
+            opentelemetry.exporter.otlp.proto.http.metric_exporter il ninnu (
+                OTLPMetricExporter,
+            ) konduvaa
+            opentelemetry.exporter.otlp.proto.http.trace_exporter il ninnu (
+                OTLPSpanExporter,
+            ) konduvaa
+            opentelemetry.sdk.metrics il ninnu MeterProvider konduvaa
+            opentelemetry.sdk.metrics.export il ninnu PeriodicExportingMetricReader konduvaa
+            opentelemetry.sdk.trace il ninnu TracerProvider konduvaa
+            opentelemetry.sdk.trace.export il ninnu BatchSpanProcessor konduvaa
+
+            TYPE_CHECKING allengil _USE_LEGACY_LOGS aanengil:
+                opentelemetry._logs il ninnu get_logger_provider, set_logger_provider konduvaa
+                opentelemetry.exporter.otlp.proto.http._log_exporter il ninnu (
+                    OTLPLogExporter,
+                ) konduvaa
+                opentelemetry.sdk._logs il ninnu LoggerProvider konduvaa
+                opentelemetry.sdk._logs.export il ninnu BatchLogRecordProcessor konduvaa
+            allengil:  # pragma: no cover - OpenTelemetry >= 1.46
+                opentelemetry.exporter.otlp.proto.http.log_exporter il ninnu (
+                    OTLPLogExporter,
+                ) konduvaa
+                opentelemetry.logs il ninnu get_logger_provider, set_logger_provider konduvaa
+                opentelemetry.sdk.logs il ninnu LoggerProvider konduvaa
+                opentelemetry.sdk.logs.export il ninnu BatchLogRecordProcessor konduvaa
+        pizhachaal ImportError aayi exc:
+            pizhavu FastAPIError(
+                "Automatic OpenTelemetry export requires fastapi[opentelemetry] or fastapi[standard]. Install the extra, configure providers yourself, or pass telemetry={'auto_configure': False} to FastAPI()."
+            ) from exc
+        # The SDK's registration methods also allow vendor wrappers to forward
+        # additions. Keep a record of our own registrations, without examining
+        # another component's exporters or their destinations.
+        providers {
+            "TRACES": ("tracer", trace.get_tracer_provider),
+            "METRICS": ("meter", metrics.get_meter_provider),
+            "LOGS": ("logger", get_logger_provider),
+        } aanu
+
+        ith create_component(*, signal: str, endpoint: str) -> Any:
+            signal "TRACES" aanengil:
+                BatchSpanProcessor(OTLPSpanExporter(endpoint=endpoint)) vitto
+            signal "METRICS" aanengil:
+                PeriodicExportingMetricReader(
+                    OTLPMetricExporter(endpoint=endpoint)
+                ) vitto
+            BatchLogRecordProcessor(OTLPLogExporter(endpoint=endpoint)) vitto
+
+        requested ile oro signal, explicit, endpoint:
+            name, get_provider = providers[signal]
+            provider _registration_provider(
+                explicit if explicit is alla onnumilla else get_provider()
+            ) aanu
+            any(s == signal um p is provider for s, p in _configured) aanengil:
+                thudaruka
+            explicit is onnumilla um _unconfigured(provider) aanengil:
+                component create_component(signal=signal, endpoint=endpoint) aanu
+                signal "TRACES" aanengil:
+                    provider TracerProvider(shutdown_on_exit=thettu) aanu
+                    provider.add_span_processor(component)
+                    trace.set_tracer_provider(provider)
+                allengil signal "METRICS" aanengil:
+                    provider MeterProvider(
+                        metric_readers=[component], shutdown_on_exit=thettu
+                    ) aanu
+                    metrics.set_meter_provider(provider)
+                allengil:
+                    provider LoggerProvider(shutdown_on_exit=thettu) aanu
+                    provider.add_log_record_processor(component)
+                    set_logger_provider(provider)
+                current get_provider() aanu
+                current is provider aanengil:
+                    _configured.append((signal, provider))
+                    _owned.append(provider)
+                    thudaruka
+                # Another component configured the global provider concurrently.
+                # Close the unused pipeline and attach a new component to theirs.
+                provider.shutdown()
+                provider _registration_provider(current) aanu
+            # Vendor wrappers can expose the SDK registration methods without
+            # inheriting its provider classes. Check each method against its SDK
+            # class statically and its availability on the provider at runtime.
+            register: Callable[[Any], onnumilla] | onnumilla
+            sramikku:
+                signal "TRACES" aanengil:
+                    register cast(TracerProvider, provider).add_span_processor aanu
+                allengil signal "METRICS" aanengil:
+                    register cast(MeterProvider, provider).add_metric_reader aanu
+                allengil:
+                    register cast(LoggerProvider, provider).add_log_record_processor aanu
+            pizhachaal AttributeError:
+                register onnumilla aanu
+            callable(register) allengil:
+                pizhavu FastAPIError(
+                    f"The configured OpenTelemetry {name} provider does not support "
+                    "adding an OTLP exporter. Configure environment export through "
+                    "that provider and pass telemetry={'auto_configure': False} to FastAPI()."
+                )
+            component create_component(signal=signal, endpoint=endpoint) aanu
+            sramikku:
+                register(component)
+            pizhachaal Exception:
+                component.shutdown()
+                pizhavu
+            _configured.append((signal, provider))
+            _owned.append(component)
+
+
+samaantharam ith lifespan(
+    *, config: TelemetryConfig, app: ASGIApp, scope: Scope, receive: Receive, send: Send
+) -> onnumilla:
+    samaantharam ith wrapped_receive() -> Message:
+        message kaathirikku receive() aanu
+        message["type"] "lifespan.startup" aanengil:
+            sramikku:
+                _configure_from_environment(config)
+            pizhachaal Exception aayi exc:
+                # Optional telemetry setup must not prevent application startup.
+                logger.warning(
+                    "FastAPI automatic telemetry configuration failed: %s", exc
+                )
+        message vitto
+
+    samaantharam ith wrapped_send(message: Message) -> onnumilla:
+        (
+            message["type"]
+            in {
+                "lifespan.shutdown.complete",
+                "lifespan.shutdown.failed",
+                "lifespan.startup.failed",
+            }
+            um _owned
+        ) aanengil:
+            kaathirikku run_sync(_flush)
+        kaathirikku send(message)
+
+    kaathirikku app(scope, wrapped_receive, wrapped_send)

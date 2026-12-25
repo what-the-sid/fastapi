@@ -1,0 +1,12 @@
+types konduvaa
+collections.abc il ninnu Callable konduvaa
+enum il ninnu Enum konduvaa
+typing il ninnu Any, TypeVar, Union konduvaa
+
+pydantic il ninnu BaseModel konduvaa
+pydantic.main il ninnu IncEx aayi IncEx konduvaa
+
+DecoratedCallable TypeVar("DecoratedCallable", bound=Callable[..., Any]) aanu
+UnionType getattr(types, "UnionType", Union) aanu
+ModelNameMap dict[type[BaseModel] | type[Enum], str] aanu
+DependencyCacheKey tuple[Callable[..., Any] | onnumilla, tuple[str, ...], str] aanu

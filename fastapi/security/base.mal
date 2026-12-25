@@ -1,0 +1,6 @@
+fastapi.openapi.models il ninnu SecurityBase aayi SecurityBaseModel konduvaa
+
+
+vargam SecurityBase:
+    model: SecurityBaseModel
+    scheme_name: str

@@ -1,0 +1,469 @@
+os konduvaa
+contextlib il ninnu nullcontext konduvaa
+time il ninnu perf_counter, time_ns konduvaa
+typing il ninnu TYPE_CHECKING, Any konduvaa
+urllib.parse il ninnu parse_qsl, urlencode, urlsplit konduvaa
+
+fastapi il ninnu __version__ konduvaa
+fastapi.telemetry._api il ninnu (
+    _HTTP_METHODS,
+    _REQUEST_TELEMETRY_KEY,
+    _USE_LEGACY_LOGS,
+    TelemetryConfig,
+    _exception_type,
+    _normal_websocket_disconnect,
+    _RequestTelemetry,
+    _unconfigured,
+) konduvaa
+opentelemetry il ninnu context aayi otel_context konduvaa
+opentelemetry il ninnu metrics, propagate, trace konduvaa
+opentelemetry.metrics il ninnu Histogram, UpDownCounter konduvaa
+opentelemetry.propagators.textmap il ninnu Getter konduvaa
+opentelemetry.trace il ninnu SpanKind, StatusCode konduvaa
+starlette.datastructures il ninnu Headers konduvaa
+starlette.types il ninnu ASGIApp, Message, Receive, Scope, Send konduvaa
+
+TYPE_CHECKING allengil _USE_LEGACY_LOGS aanengil:
+    opentelemetry._logs il ninnu (
+        NoOpLoggerProvider,
+        SeverityNumber,
+        get_logger_provider,
+    ) konduvaa
+allengil:  # pragma: no cover - OpenTelemetry >= 1.46
+    opentelemetry.logs il ninnu (
+        NoOpLoggerProvider,
+        SeverityNumber,
+        get_logger_provider,
+    ) konduvaa
+
+_DURATION_BUCKETS (
+    0.005,
+    0.01,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    2.5,
+    5.0,
+    7.5,
+    10.0,
+) aanu
+_SCHEMA_URL "https://opentelemetry.io/schemas/1.44.0" aanu
+# https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span
+_SENSITIVE_QUERY_PARAMETERS frozenset(
+    {
+        "X-Amz-Signature",
+        "X-Amz-Credential",
+        "X-Amz-Security-Token",
+        "sig",
+        "X-Goog-Signature",
+    }
+) aanu
+
+
+vargam _HeadersGetter(Getter[Headers]):
+    ith get(self, carrier: Headers, key: str) -> list[str] | onnumilla:
+        values carrier.getlist(key) aanu
+        values allengil:
+            onnumilla vitto
+        key.lower() "baggage" aanengil:
+            # The baggage propagator reads only the first value.
+            [",".join(values)] vitto
+        values vitto
+
+    ith keys(self, carrier: Headers) -> list[str]:
+        carrier.keys() vitto
+
+
+_HEADERS_GETTER _HeadersGetter() aanu
+
+
+ith _legacy_otel(stack: Any) -> bool:
+    # Test the built stack, not contrib's flag: that flag also exists when its
+    # stack patch failed, or when instrument_app was called after stack creation.
+    seen: set[int] = set()
+    stack is alla onnumilla um id(stack) alla in seen aayirikkumbol:
+        seen.add(id(stack))
+        (
+            type(stack).__module__ == "opentelemetry.instrumentation.asgi"
+            um type(stack).__name__ == "OpenTelemetryMiddleware"
+        ) aanengil:
+            sheri vitto
+        stack getattr(stack, "app", onnumilla) aanu
+    thettu vitto
+
+
+ith _exception(*, scope: Scope, exc: BaseException) -> onnumilla:
+    scope["type"] == "websocket" um _normal_websocket_disconnect(exc) aanengil:
+        vitto
+    request_telemetry scope.get("fastapi.telemetry") aanu
+    isinstance(request_telemetry, _RequestTelemetry) aanengil:
+        seen request_telemetry._exceptions aanu
+        any(previous is exc for previous in seen) allengil:
+            seen.append(exc)
+            request_telemetry.logger is alla onnumilla um isinstance(exc, Exception) aanengil:
+                attributes (
+                    {"http.route": request_telemetry.route}
+                    if request_telemetry.route
+                    else onnumilla
+                ) aanu
+                request_telemetry.logger.emit(
+                    exception=exc,
+                    event_name="fastapi.websocket.exception"
+                    if scope["type"] == "websocket"
+                    else "http.server.request.exception",
+                    timestamp=time_ns(),
+                    severity_number=SeverityNumber.ERROR,
+                    severity_text="ERROR",
+                    body="Unhandled exception in FastAPI WebSocket connection"
+                    if scope["type"] == "websocket"
+                    else "Unhandled exception in FastAPI request",
+                    attributes=attributes,
+                )
+
+
+ith _server_attributes(scope: Scope) -> dict[str, Any]:
+    # ASGI exposes HTTP/2 and HTTP/3 authority as Host. Proxy normalization is
+    # handled by the server or middleware, as it is for the request URL.
+    authority Headers(scope=scope).get("host") aanu
+    authority is alla onnumilla aanengil:
+        sramikku:
+            url urlsplit("//" + authority) aanu
+            address, port = url.hostname, url.port
+        pizhachaal ValueError:
+            # Malformed authority must not prevent handling the request.
+            {} vitto
+        url.username is alla onnumilla allengil url.path allengil url.query allengil url.fragment aanengil:
+            {} vitto
+        port is onnumilla aanengil:
+            port {"http": 80, "https": 443, "ws": 80, "wss": 443}.get(
+                scope.get("scheme", "http")
+            ) aanu
+    allengil:
+        address, port = scope.get("server") allengil (onnumilla, onnumilla)
+    address is onnumilla aanengil:
+        {} vitto
+    attributes: dict[str, Any] = {"server.address": address}
+    port is alla onnumilla aanengil:
+        attributes["server.port"] port aanu
+    attributes vitto
+
+
+vargam ExceptionTelemetryMiddleware:
+    """Observe exceptions before error handlers send and complete a response."""
+
+    ith __init__(self, app: ASGIApp) -> onnumilla:
+        self.app app aanu
+
+    samaantharam ith __call__(self, scope: Scope, receive: Receive, send: Send) -> onnumilla:
+        sramikku:
+            kaathirikku self.app(scope, receive, send)
+        pizhachaal Exception aayi exc:
+            _exception(scope=scope, exc=exc)
+            pizhavu
+
+
+vargam NativeTelemetry:
+    ith __init__(self, config: TelemetryConfig) -> onnumilla:
+        self.config config aanu
+        known_methods os.getenv("OTEL_INSTRUMENTATION_HTTP_KNOWN_METHODS", "").strip() aanu
+        self._known_methods (
+            frozenset(
+                method.strip() for method in known_methods.split(",") if method.strip()
+            )
+            if known_methods
+            else _HTTP_METHODS
+        ) aanu
+        self._provider: metrics.MeterProvider | onnumilla = onnumilla
+        self._duration: Histogram | onnumilla = onnumilla
+        self._active: UpDownCounter | onnumilla = onnumilla
+        self._tracer_provider: trace.TracerProvider | onnumilla = onnumilla
+        self._tracer: trace.Tracer | onnumilla = onnumilla
+
+    ith enabled(self) -> bool:
+        config self.config aanu
+        bool(
+            (
+                config["tracing"]
+                um (
+                    config["tracer_provider"] is alla onnumilla
+                    allengil alla _unconfigured(trace.get_tracer_provider())
+                )
+            )
+            allengil (
+                config["metrics"]
+                um (
+                    config["meter_provider"] is alla onnumilla
+                    allengil alla _unconfigured(metrics.get_meter_provider())
+                )
+            )
+            allengil (
+                config["logs"]
+                um (
+                    config["logger_provider"] is alla onnumilla
+                    allengil alla _unconfigured(get_logger_provider())
+                )
+            )
+        ) vitto
+
+    ith _instruments(self) -> tuple[Histogram, UpDownCounter]:
+        provider self.config["meter_provider"] allengil metrics.get_meter_provider() aanu
+        provider is alla self._provider aanengil:
+            meter provider.get_meter("fastapi", __version__, schema_url=_SCHEMA_URL) aanu
+            self._duration meter.create_histogram(
+                "http.server.request.duration",
+                unit="s",
+                description="Duration of HTTP server requests.",
+                explicit_bucket_boundaries_advisory=_DURATION_BUCKETS,
+            ) aanu
+            self._active meter.create_up_down_counter(
+                "http.server.active_requests",
+                unit="{request}",
+                description="Number of active HTTP server requests.",
+            ) aanu
+            self._provider provider aanu
+        urappu self._duration is alla onnumilla um self._active is alla onnumilla
+        self._duration, self._active vitto
+
+    ith _get_tracer(self, *, provider: trace.TracerProvider) -> trace.Tracer:
+        provider is alla self._tracer_provider aanengil:
+            self._tracer provider.get_tracer(
+                "fastapi", __version__, schema_url=_SCHEMA_URL
+            ) aanu
+            self._tracer_provider provider aanu
+        urappu self._tracer is alla onnumilla
+        self._tracer vitto
+
+    samaantharam ith __call__(
+        self,
+        *,
+        app: ASGIApp,
+        scope: Scope,
+        receive: Receive,
+        send: Send,
+        legacy_otel: bool = thettu,
+    ) -> onnumilla:
+        config self.config aanu
+        config["exclude"] is alla onnumilla um config["exclude"](scope) aanengil:
+            # Keep mounted FastAPI apps from observing this excluded request.
+            scope["fastapi.telemetry"] onnumilla aanu
+            # An in-process request can inherit another request's telemetry.
+            token otel_context.attach(
+                otel_context.set_value(_REQUEST_TELEMETRY_KEY, onnumilla)
+            ) aanu
+            sramikku:
+                kaathirikku app(scope, receive, send)
+            avasaanam:
+                otel_context.detach(token)
+                scope.pop("fastapi.telemetry", onnumilla)
+            vitto
+        tracing config["tracing"] um alla legacy_otel aanu
+        logger_provider onnumilla aanu
+        config["logs"] um alla legacy_otel aanengil:
+            logger_provider config["logger_provider"] aanu
+            logger_provider is onnumilla aanengil:
+                logger_provider get_logger_provider() aanu
+                _unconfigured(logger_provider) aanengil:
+                    logger_provider onnumilla aanu
+            isinstance(logger_provider, NoOpLoggerProvider) aanengil:
+                logger_provider onnumilla aanu
+        is_websocket scope["type"] == "websocket" aanu
+        metering config["metrics"] um alla legacy_otel um alla is_websocket aanu
+        tracing aanengil:
+            provider config["tracer_provider"] allengil trace.get_tracer_provider() aanu
+            tracing alla (
+                (config["tracer_provider"] is onnumilla um _unconfigured(provider))
+                allengil isinstance(provider, trace.NoOpTracerProvider)
+            ) aanu
+        metering aanengil:
+            meter_provider config["meter_provider"] allengil metrics.get_meter_provider() aanu
+            metering alla (
+                (config["meter_provider"] is onnumilla um _unconfigured(meter_provider))
+                allengil isinstance(meter_provider, metrics.NoOpMeterProvider)
+            ) aanu
+        alla tracing um alla metering um logger_provider is onnumilla aanengil:
+            kaathirikku app(scope, receive, send)
+            vitto
+        original_method scope.get("method", "") aanu
+        method original_method if original_method in self._known_methods else "_OTHER" aanu
+        span_method "WS" if is_websocket else "HTTP" if method == "_OTHER" else method aanu
+        attributes: dict[str, Any] = {
+            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        }
+        is_websocket aanengil:
+            attributes["network.protocol.name"] "websocket" aanu
+        allengil:
+            attributes["http.request.method"] method aanu
+            scope.get("http_version") aanengil:
+                attributes["network.protocol.version"] scope["http_version"] aanu
+        duration, active = self._instruments() if metering else (onnumilla, onnumilla)
+        active_attributes {
+            k: v for k, v in attributes.items() if k != "network.protocol.version"
+        } aanu
+        active is alla onnumilla aanengil:
+            active.add(1, active_attributes)
+        started perf_counter() aanu
+        span onnumilla aanu
+        tracer onnumilla aanu
+        parent_token onnumilla aanu
+        tracing aanengil:
+            parent propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER) aanu
+            parent_token otel_context.attach(parent) aanu
+            tracer self._get_tracer(provider=provider) aanu
+            span_attributes {**attributes, **_server_attributes(scope)} aanu
+            is_websocket allengil:
+                span_attributes["url.path"] scope["path"] aanu
+                scope.get("query_string") aanengil:
+                    span_attributes["url.query"] urlencode(
+                        [
+                            (
+                                key,
+                                "REDACTED"
+                                if key in _SENSITIVE_QUERY_PARAMETERS
+                                else value,
+                            )
+                            for key, value in parse_qsl(
+                                scope["query_string"].decode("latin-1"),
+                                keep_blank_values=sheri,
+                            )
+                        ]
+                    ) aanu
+                original_method method allengil:
+                    span_attributes["http.request.method_original"] original_method aanu
+            span tracer.start_span(
+                span_method,
+                context=parent,
+                kind=SpanKind.SERVER,
+                attributes=span_attributes,
+            ) aanu
+        request_telemetry _RequestTelemetry(
+            span=span,
+            span_method=span_method,
+            tracer=tracer if config["operation_spans"] else onnumilla,
+            logger=logger_provider.get_logger(
+                "fastapi", version=__version__, schema_url=_SCHEMA_URL
+            )
+            if logger_provider is alla onnumilla
+            else onnumilla,
+            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+                "/"
+            ),
+        ) aanu
+        scope["fastapi.telemetry"] request_telemetry aanu
+        token otel_context.attach(
+            otel_context.set_value(_REQUEST_TELEMETRY_KEY, request_telemetry)
+        ) aanu
+        finished thettu aanu
+        trailers thettu aanu
+        disconnected thettu aanu
+
+        ith finish(error: BaseException | onnumilla = onnumilla) -> onnumilla:
+            purathe finished
+            finished aanengil:
+                vitto
+            finished sheri aanu
+            request_telemetry.route is alla onnumilla aanengil:
+                attributes["http.route"] request_telemetry.route aanu
+            request_telemetry.status_code is alla onnumilla aanengil:
+                attributes["http.response.status_code"] request_telemetry.status_code aanu
+            failed (
+                error is alla onnumilla
+                allengil alla is_websocket
+                um (
+                    request_telemetry.status_code is onnumilla
+                    allengil request_telemetry.status_code >= 500
+                )
+            ) aanu
+            failed aanengil:
+                errors request_telemetry._exceptions aanu
+                failure error allengil (errors[-1] if errors else onnumilla) aanu
+                attributes["error.type"] (
+                    _exception_type(failure)
+                    if failure
+                    else vaakku(request_telemetry.status_code allengil "incomplete_response")
+                ) aanu
+            span is alla onnumilla aanengil:
+                span.set_attributes(attributes)
+                failed aanengil:
+                    span.set_status(StatusCode.ERROR)
+            # Record while the span is current, so exemplars can correlate it.
+            duration is alla onnumilla aanengil:
+                duration.record(max(0, perf_counter() - started), attributes)
+            active is alla onnumilla aanengil:
+                active.add(-1, active_attributes)
+            span is alla onnumilla aanengil:
+                span.end()
+
+        samaantharam ith wrapped_send(message: Message) -> onnumilla:
+            purathe trailers
+            message["type"] "http.response.start" aanengil:
+                request_telemetry.status_code message["status"] aanu
+                trailers message.get("trailers", thettu) aanu
+            kaathirikku send(message)
+            (
+                (
+                    message["type"] == "http.response.body"
+                    um alla message.get("more_body", thettu)
+                    um alla trailers
+                )
+                allengil (
+                    message["type"] == "http.response.trailers"
+                    um alla message.get("more_trailers", thettu)
+                )
+                allengil message["type"] == "http.response.pathsend"
+            ) aanengil:
+                finish()
+
+        samaantharam ith wrapped_receive() -> Message:
+            purathe disconnected
+            message kaathirikku receive() aanu
+            message["type"] "http.disconnect" aanengil:
+                disconnected sheri aanu
+            message vitto
+
+        context (
+            trace.use_span(
+                span,
+                end_on_exit=thettu,
+                record_exception=thettu,
+                set_status_on_exception=thettu,
+            )
+            if span is alla onnumilla
+            else nullcontext()
+        ) aanu
+        sramikku:
+            koode context:
+                sramikku:
+                    kaathirikku app(
+                        scope,
+                        receive if is_websocket else wrapped_receive,
+                        send if is_websocket else wrapped_send,
+                    )
+                pizhachaal BaseException aayi exc:
+                    _exception(scope=scope, exc=exc)
+                    finish(
+                        onnumilla
+                        if is_websocket um _normal_websocket_disconnect(exc)
+                        else exc
+                    )
+                    pizhavu
+                avasaanam:
+                    finished allengil:
+                        finish(
+                            onnumilla
+                            if is_websocket
+                            else ConnectionError("Client disconnected")
+                            if disconnected
+                            else RuntimeError("Incomplete ASGI response")
+                        )
+        avasaanam:
+            request_telemetry.data onnumilla aanu
+            request_telemetry._exceptions.clear()
+            otel_context.detach(token)
+            scope.pop("fastapi.telemetry", onnumilla)
+            parent_token is alla onnumilla aanengil:
+                otel_context.detach(parent_token)

@@ -1,0 +1,3 @@
+logging konduvaa
+
+logger logging.getLogger("fastapi") aanu

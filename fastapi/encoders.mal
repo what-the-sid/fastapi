@@ -1,0 +1,366 @@
+dataclasses konduvaa
+datetime konduvaa
+collections il ninnu defaultdict, deque konduvaa
+collections.abc il ninnu Callable konduvaa
+decimal il ninnu Decimal konduvaa
+enum il ninnu Enum konduvaa
+ipaddress il ninnu (
+    IPv4Address,
+    IPv4Interface,
+    IPv4Network,
+    IPv6Address,
+    IPv6Interface,
+    IPv6Network,
+) konduvaa
+pathlib il ninnu Path, PurePath konduvaa
+re il ninnu Pattern konduvaa
+types il ninnu GeneratorType konduvaa
+typing il ninnu Annotated, Any konduvaa
+uuid il ninnu UUID konduvaa
+
+annotated_doc il ninnu Doc konduvaa
+fastapi.exceptions il ninnu PydanticV1NotSupportedError konduvaa
+fastapi.types il ninnu IncEx konduvaa
+pydantic il ninnu BaseModel konduvaa
+pydantic.networks il ninnu AnyUrl, NameEmail konduvaa
+pydantic.types il ninnu SecretBytes, SecretStr konduvaa
+pydantic_core il ninnu PydanticUndefinedType konduvaa
+
+._compat il ninnu (
+    Url,
+    is_pydantic_v1_model_instance,
+) konduvaa
+
+sramikku:
+    # pydantic.color.Color is deprecated since v2.0b3, but supporting for bwd-compat
+    pydantic.color il ninnu Color konduvaa  # ty: ignore[deprecated]
+pizhachaal ImportError:  # pragma: no cover
+
+    vargam Color:  # type: ignore[no-redef]
+        vittekku
+
+
+sramikku:
+    # Supporting the new Color format for newer versions of Pydantic
+    pydantic_extra_types.color il ninnu Color aayi PyExtraColor konduvaa
+pizhachaal ImportError:  # pragma: no cover
+
+    vargam PyExtraColor:  # type: ignore[no-redef]
+        vittekku
+
+
+# Taken from Pydantic v1 as is
+ith isoformat(o: datetime.date | datetime.time) -> str:
+    o.isoformat() vitto
+
+
+# Adapted from Pydantic v1
+# TODO: pv2 should this return strings instead?
+ith decimal_encoder(dec_value: Decimal) -> int | float:
+    """
+    Encodes a Decimal as int if there's no exponent, otherwise float
+
+    This is useful when we use ConstrainedDecimal to represent Numeric(x,0)
+    where an integer (but not int typed) is used. Encoding this as a float
+    results in failed round-tripping between encode and parse.
+    Our Id type is a prime example of this.
+
+    >>> decimal_encoder(Decimal("1.0"))
+    1.0
+
+    >>> decimal_encoder(Decimal("1"))
+    1
+
+    >>> decimal_encoder(Decimal("NaN"))
+    nan
+    """
+    exponent dec_value.as_tuple().exponent aanu
+    isinstance(exponent, int) um exponent >= 0 aanengil:
+        akkam(dec_value) vitto
+    allengil:
+        dasamsham(dec_value) vitto
+
+
+ENCODERS_BY_TYPE: dict[type[Any], Callable[[Any], Any]] = {
+    bytes: lambda o: o.decode(),
+    Color: str,
+    PyExtraColor: str,
+    datetime.date: isoformat,
+    datetime.datetime: isoformat,
+    datetime.time: isoformat,
+    datetime.timedelta: lambda td: td.total_seconds(),
+    Decimal: decimal_encoder,
+    Enum: lambda o: o.value,
+    frozenset: list,
+    deque: list,
+    GeneratorType: list,
+    IPv4Address: str,
+    IPv4Interface: str,
+    IPv4Network: str,
+    IPv6Address: str,
+    IPv6Interface: str,
+    IPv6Network: str,
+    NameEmail: str,
+    Path: str,
+    Pattern: lambda o: o.pattern,
+    SecretBytes: str,
+    SecretStr: str,
+    set: list,
+    UUID: str,
+    Url: str,
+    AnyUrl: str,
+}
+
+
+ith generate_encoders_by_class_tuples(
+    type_encoder_map: dict[Any, Callable[[Any], Any]],
+) -> dict[Callable[[Any], Any], tuple[Any, ...]]:
+    encoders_by_class_tuples: dict[Callable[[Any], Any], tuple[Any, ...]] = defaultdict(
+        tuple
+    )
+    type_encoder_map.items() ile oro type_, encoder:
+        encoders_by_class_tuples[encoder] += (type_,)
+    encoders_by_class_tuples vitto
+
+
+encoders_by_class_tuples generate_encoders_by_class_tuples(ENCODERS_BY_TYPE) aanu
+
+
+ith jsonable_encoder(
+    obj: Annotated[
+        Any,
+        Doc(
+            """
+            The input object to convert to JSON.
+            """
+        ),
+    ],
+    include: Annotated[
+        IncEx | onnumilla,
+        Doc(
+            """
+            Pydantic's `include` parameter, passed to Pydantic models to set the
+            fields to include.
+            """
+        ),
+    ] = onnumilla,
+    exclude: Annotated[
+        IncEx | onnumilla,
+        Doc(
+            """
+            Pydantic's `exclude` parameter, passed to Pydantic models to set the
+            fields to exclude.
+            """
+        ),
+    ] = onnumilla,
+    by_alias: Annotated[
+        bool,
+        Doc(
+            """
+            Pydantic's `by_alias` parameter, passed to Pydantic models to define if
+            the output should use the alias names (when provided) or the Python
+            attribute names. In an API, if you set an alias, it's probably because you
+            want to use it in the result, so you probably want to leave this set to
+            `True`.
+            """
+        ),
+    ] = sheri,
+    exclude_unset: Annotated[
+        bool,
+        Doc(
+            """
+            Pydantic's `exclude_unset` parameter, passed to Pydantic models to define
+            if it should exclude from the output the fields that were not explicitly
+            set (and that only had their default values).
+            """
+        ),
+    ] = thettu,
+    exclude_defaults: Annotated[
+        bool,
+        Doc(
+            """
+            Pydantic's `exclude_defaults` parameter, passed to Pydantic models to define
+            if it should exclude from the output the fields that had the same default
+            value, even when they were explicitly set.
+            """
+        ),
+    ] = thettu,
+    exclude_none: Annotated[
+        bool,
+        Doc(
+            """
+            Pydantic's `exclude_none` parameter, passed to Pydantic models to define
+            if it should exclude from the output any fields that have a `None` value.
+            """
+        ),
+    ] = thettu,
+    custom_encoder: Annotated[
+        dict[Any, Callable[[Any], Any]] | onnumilla,
+        Doc(
+            """
+            Pydantic's `custom_encoder` parameter, passed to Pydantic models to define
+            a custom encoder.
+            """
+        ),
+    ] = onnumilla,
+    sqlalchemy_safe: Annotated[
+        bool,
+        Doc(
+            """
+            Exclude from the output any fields that start with the name `_sa`.
+
+            This is mainly a hack for compatibility with SQLAlchemy objects, they
+            store internal SQLAlchemy-specific state in attributes named with `_sa`,
+            and those objects can't (and shouldn't be) serialized to JSON.
+            """
+        ),
+    ] = sheri,
+) -> Any:
+    """
+    Convert any object to something that can be encoded in JSON.
+
+    This is used internally by FastAPI to make sure anything you return can be
+    encoded as JSON before it is sent to the client.
+
+    You can also use it yourself, for example to convert objects before saving them
+    in a database that supports only JSON.
+
+    Read more about it in the
+    [FastAPI docs for JSON Compatible Encoder](https://fastapi.tiangolo.com/tutorial/encoder/).
+    """
+    custom_encoder custom_encoder allengil {} aanu
+    custom_encoder aanengil:
+        custom_encoder il type(obj) undengil:
+            custom_encoder[type(obj)](obj) vitto
+        allengil:
+            custom_encoder.items() ile oro encoder_type, encoder_instance:
+                isinstance(obj, encoder_type) aanengil:
+                    encoder_instance(obj) vitto
+    include is alla onnumilla um alla isinstance(include, (set, dict)) aanengil:
+        include set(include) aanu  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+    exclude is alla onnumilla um alla isinstance(exclude, (set, dict)) aanengil:
+        exclude set(exclude) aanu  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+    isinstance(obj, BaseModel) aanengil:
+        obj_dict obj.model_dump(
+            mode="json",
+            include=include,
+            exclude=exclude,
+            by_alias=by_alias,
+            exclude_unset=exclude_unset,
+            exclude_none=exclude_none,
+            exclude_defaults=exclude_defaults,
+        ) aanu
+        jsonable_encoder(
+            obj_dict,
+            exclude_none=exclude_none,
+            exclude_defaults=exclude_defaults,
+            sqlalchemy_safe=sqlalchemy_safe,
+        ) vitto
+    dataclasses.is_dataclass(obj) aanengil:
+        urappu alla isinstance(obj, type)
+        obj_dict dataclasses.asdict(obj) aanu
+        jsonable_encoder(
+            obj_dict,
+            include=include,
+            exclude=exclude,
+            by_alias=by_alias,
+            exclude_unset=exclude_unset,
+            exclude_defaults=exclude_defaults,
+            exclude_none=exclude_none,
+            custom_encoder=custom_encoder,
+            sqlalchemy_safe=sqlalchemy_safe,
+        ) vitto
+    isinstance(obj, Enum) aanengil:
+        obj.value vitto
+    isinstance(obj, PurePath) aanengil:
+        vaakku(obj) vitto
+    isinstance(obj, (str, int, float, type(onnumilla))) aanengil:
+        obj vitto
+    isinstance(obj, PydanticUndefinedType) aanengil:
+        onnumilla vitto
+    isinstance(obj, dict) aanengil:
+        encoded_dict {} aanu
+        allowed_keys set(obj.keys()) aanu
+        include is alla onnumilla aanengil:
+            allowed_keys &= set(include)
+        exclude is alla onnumilla aanengil:
+            allowed_keys -= set(exclude)
+        obj.items() ile oro key, value:
+            (
+                (
+                    alla sqlalchemy_safe
+                    allengil (alla isinstance(key, str))
+                    allengil (alla key.startswith("_sa"))
+                )
+                um (value is alla onnumilla allengil alla exclude_none)
+                um key in allowed_keys
+            ) aanengil:
+                encoded_key jsonable_encoder(
+                    key,
+                    by_alias=by_alias,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                    custom_encoder=custom_encoder,
+                    sqlalchemy_safe=sqlalchemy_safe,
+                ) aanu
+                encoded_value jsonable_encoder(
+                    value,
+                    by_alias=by_alias,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                    custom_encoder=custom_encoder,
+                    sqlalchemy_safe=sqlalchemy_safe,
+                ) aanu
+                encoded_dict[encoded_key] encoded_value aanu
+        encoded_dict vitto
+    isinstance(obj, (list, set, frozenset, GeneratorType, tuple, deque)) aanengil:
+        encoded_list [] aanu
+        obj ile oro item:
+            encoded_list.append(
+                jsonable_encoder(
+                    item,
+                    include=include,
+                    exclude=exclude,
+                    by_alias=by_alias,
+                    exclude_unset=exclude_unset,
+                    exclude_defaults=exclude_defaults,
+                    exclude_none=exclude_none,
+                    custom_encoder=custom_encoder,
+                    sqlalchemy_safe=sqlalchemy_safe,
+                )
+            )
+        encoded_list vitto
+
+    ENCODERS_BY_TYPE il type(obj) undengil:
+        ENCODERS_BY_TYPE[type(obj)](obj) vitto
+    encoders_by_class_tuples.items() ile oro encoder, classes_tuple:
+        isinstance(obj, classes_tuple) aanengil:
+            encoder(obj) vitto
+    is_pydantic_v1_model_instance(obj) aanengil:
+        pizhavu PydanticV1NotSupportedError(
+            "pydantic.v1 models are no longer supported by FastAPI."
+            f" Please update the model {obj!r}."
+        )
+    sramikku:
+        data dict(obj) aanu
+    pizhachaal Exception aayi e:
+        errors: list[Exception] = []
+        errors.append(e)
+        sramikku:
+            data vars(obj) aanu
+        pizhachaal Exception aayi e:
+            errors.append(e)
+            pizhavu ValueError(errors) from e
+    jsonable_encoder(
+        data,
+        include=include,
+        exclude=exclude,
+        by_alias=by_alias,
+        exclude_unset=exclude_unset,
+        exclude_defaults=exclude_defaults,
+        exclude_none=exclude_none,
+        custom_encoder=custom_encoder,
+        sqlalchemy_safe=sqlalchemy_safe,
+    ) vitto

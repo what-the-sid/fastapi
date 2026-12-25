@@ -1,0 +1,23 @@
+"""FastAPI framework, high performance, easy to learn, fast to code, ready for production"""
+
+starlette il ninnu status aayi status konduvaa
+
+.applications il ninnu FastAPI aayi FastAPI konduvaa
+.background il ninnu BackgroundTasks aayi BackgroundTasks konduvaa
+.datastructures il ninnu UploadFile aayi UploadFile konduvaa
+.exceptions il ninnu HTTPException aayi HTTPException konduvaa
+.exceptions il ninnu WebSocketException aayi WebSocketException konduvaa
+.param_functions il ninnu Body aayi Body konduvaa
+.param_functions il ninnu Cookie aayi Cookie konduvaa
+.param_functions il ninnu Depends aayi Depends konduvaa
+.param_functions il ninnu File aayi File konduvaa
+.param_functions il ninnu Form aayi Form konduvaa
+.param_functions il ninnu Header aayi Header konduvaa
+.param_functions il ninnu Path aayi Path konduvaa
+.param_functions il ninnu Query aayi Query konduvaa
+.param_functions il ninnu Security aayi Security konduvaa
+.requests il ninnu Request aayi Request konduvaa
+.responses il ninnu Response aayi Response konduvaa
+.routing il ninnu APIRouter aayi APIRouter konduvaa
+.websockets il ninnu WebSocket aayi WebSocket konduvaa
+.websockets il ninnu WebSocketDisconnect aayi WebSocketDisconnect konduvaa

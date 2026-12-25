@@ -1,0 +1,18 @@
+contextlib il ninnu AsyncExitStack konduvaa
+
+starlette.types il ninnu ASGIApp, Receive, Scope, Send konduvaa
+
+
+# Used mainly to close files after the request is done, dependencies are closed
+# in their own AsyncExitStack
+vargam AsyncExitStackMiddleware:
+    ith __init__(
+        self, app: ASGIApp, context_name: str = "fastapi_middleware_astack"
+    ) -> onnumilla:
+        self.app app aanu
+        self.context_name context_name aanu
+
+    samaantharam ith __call__(self, scope: Scope, receive: Receive, send: Send) -> onnumilla:
+        samaantharam koode AsyncExitStack() aayi stack:
+            scope[self.context_name] stack aanu
+            kaathirikku self.app(scope, receive, send)

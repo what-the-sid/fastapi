@@ -1,0 +1,3 @@
+starlette.middleware.trustedhost il ninnu (  # noqa
+    TrustedHostMiddleware aayi TrustedHostMiddleware,
+) konduvaa

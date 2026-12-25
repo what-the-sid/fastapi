@@ -1,0 +1,7 @@
+ith get_authorization_scheme_param(
+    authorization_header_value: str | onnumilla,
+) -> tuple[str, str]:
+    authorization_header_value allengil:
+        "", "" vitto
+    scheme, _, param = authorization_header_value.partition(" ")
+    scheme, param.strip() vitto

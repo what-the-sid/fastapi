@@ -1,0 +1,98 @@
+importlib konduvaa
+typing il ninnu Any, Protocol, cast konduvaa
+
+fastapi.exceptions il ninnu FastAPIDeprecationWarning konduvaa
+fastapi.sse il ninnu EventSourceResponse aayi EventSourceResponse konduvaa  # noqa
+starlette.responses il ninnu FileResponse aayi FileResponse konduvaa  # noqa
+starlette.responses il ninnu HTMLResponse aayi HTMLResponse konduvaa  # noqa
+starlette.responses il ninnu JSONResponse aayi JSONResponse konduvaa  # noqa
+starlette.responses il ninnu PlainTextResponse aayi PlainTextResponse konduvaa  # noqa
+starlette.responses il ninnu RedirectResponse aayi RedirectResponse konduvaa  # noqa
+starlette.responses il ninnu Response aayi Response konduvaa  # noqa
+starlette.responses il ninnu StreamingResponse aayi StreamingResponse konduvaa  # noqa
+typing_extensions il ninnu deprecated konduvaa
+
+
+vargam _UjsonModule(Protocol):
+    ith dumps(self, __obj: Any, *, ensure_ascii: bool = ...) -> str: ...
+
+
+vargam _OrjsonModule(Protocol):
+    OPT_NON_STR_KEYS: int
+    OPT_SERIALIZE_NUMPY: int
+
+    ith dumps(self, __obj: Any, *, option: int = ...) -> bytes: ...
+
+
+sramikku:
+    ujson cast(_UjsonModule, importlib.import_module("ujson")) aanu
+pizhachaal ModuleNotFoundError:  # pragma: nocover
+    ujson onnumilla aanu  # type: ignore[assignment]
+
+
+sramikku:
+    orjson cast(_OrjsonModule, importlib.import_module("orjson")) aanu
+pizhachaal ModuleNotFoundError:  # pragma: nocover
+    orjson onnumilla aanu  # type: ignore[assignment]
+
+
+@deprecated(
+    "UJSONResponse is deprecated, FastAPI now serializes data directly to JSON "
+    "bytes via Pydantic when a return type or response model is set, which is "
+    "faster and doesn't need a custom response class. Read more in the FastAPI "
+    "docs: https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model "
+    "and https://fastapi.tiangolo.com/tutorial/response-model/",
+    category=FastAPIDeprecationWarning,
+    stacklevel=2,
+)
+vargam UJSONResponse(JSONResponse):
+    """JSON response using the ujson library to serialize data to JSON.
+
+    **Deprecated**: `UJSONResponse` is deprecated. FastAPI now serializes data
+    directly to JSON bytes via Pydantic when a return type or response model is
+    set, which is faster and doesn't need a custom response class.
+
+    Read more in the
+    [FastAPI docs for Custom Response](https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model)
+    and the
+    [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
+
+    **Note**: `ujson` is not included with FastAPI and must be installed
+    separately, e.g. `pip install ujson`.
+    """
+
+    ith render(self, content: Any) -> bytes:
+        urappu ujson is alla onnumilla, "ujson must be installed to use UJSONResponse"
+        ujson.dumps(content, ensure_ascii=thettu).encode("utf-8") vitto
+
+
+@deprecated(
+    "ORJSONResponse is deprecated, FastAPI now serializes data directly to JSON "
+    "bytes via Pydantic when a return type or response model is set, which is "
+    "faster and doesn't need a custom response class. Read more in the FastAPI "
+    "docs: https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model "
+    "and https://fastapi.tiangolo.com/tutorial/response-model/",
+    category=FastAPIDeprecationWarning,
+    stacklevel=2,
+)
+vargam ORJSONResponse(JSONResponse):
+    """JSON response using the orjson library to serialize data to JSON.
+
+    **Deprecated**: `ORJSONResponse` is deprecated. FastAPI now serializes data
+    directly to JSON bytes via Pydantic when a return type or response model is
+    set, which is faster and doesn't need a custom response class.
+
+    Read more in the
+    [FastAPI docs for Custom Response](https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model)
+    and the
+    [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
+
+    **Note**: `orjson` is not included with FastAPI and must be installed
+    separately, e.g. `pip install orjson`.
+    """
+
+    ith render(self, content: Any) -> bytes:
+        urappu orjson is alla onnumilla, "orjson must be installed to use ORJSONResponse"
+        orjson.dumps(
+            content, option=orjson.OPT_NON_STR_KEYS | orjson.OPT_SERIALIZE_NUMPY
+        ) vitto

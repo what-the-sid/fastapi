@@ -753,6 +753,7 @@ source = { editable = "." }
 dependencies = [
     { name = "annotated-doc" },
     { name = "anyio" },
+    { name = "malpy" },
     { name = "opentelemetry-api" },
     { name = "pydantic" },
     { name = "starlette" },
@@ -945,6 +946,7 @@ requires-dist = [
     { name = "jinja2", marker = "extra == 'all'", specifier = ">=3.1.5" },
     { name = "jinja2", marker = "extra == 'standard'", specifier = ">=3.1.5" },
     { name = "jinja2", marker = "extra == 'standard-no-fastapi-cloud-cli'", specifier = ">=3.1.5" },
+    { name = "malpy", git = "https://github.com/what-the-sid/malpy" },
     { name = "opentelemetry-api", specifier = ">=1.44.0" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'all'", specifier = ">=1.44.0" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'opentelemetry'", specifier = ">=1.44.0" },
@@ -1969,6 +1971,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/19/50/4e37c8d1328ce0358
 wheels = [
     { url = "https://files.pythonhosted.org/packages/94/ef/79f2c420df2057b8db6bcfadc3253cb1c2678073a919ca47887bc7f1d372/logfire_sdk-6.0.1-py3-none-any.whl", hash = "sha256:30c658a0efb338d1c6cb5b7a9f65744fd1422ace88f9ddb9ee6e2729176e2d56", size = 1044680, upload-time = "2026-11-23T15:31:16.897Z" },
 ]
+
+[[package]]
+name = "malpy"
+version = "2.0.0"
+source = { git = "https://github.com/what-the-sid/malpy#5686e9cb8bf1048b9118b0ed4a0cf4c661406fab" }
 
 [[package]]
 name = "markdown"

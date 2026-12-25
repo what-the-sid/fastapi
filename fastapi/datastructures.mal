@@ -1,0 +1,191 @@
+collections.abc il ninnu Callable, Mapping konduvaa
+typing il ninnu (
+    Annotated,
+    Any,
+    BinaryIO,
+    TypeVar,
+    cast,
+) konduvaa
+
+annotated_doc il ninnu Doc konduvaa
+pydantic il ninnu GetJsonSchemaHandler konduvaa
+starlette.datastructures il ninnu URL aayi URL konduvaa  # noqa: F401
+starlette.datastructures il ninnu Address aayi Address konduvaa  # noqa: F401
+starlette.datastructures il ninnu FormData aayi FormData konduvaa  # noqa: F401
+starlette.datastructures il ninnu Headers aayi Headers konduvaa  # noqa: F401
+starlette.datastructures il ninnu QueryParams aayi QueryParams konduvaa  # noqa: F401
+starlette.datastructures il ninnu State aayi State konduvaa  # noqa: F401
+starlette.datastructures il ninnu UploadFile aayi StarletteUploadFile konduvaa
+
+
+vargam UploadFile(StarletteUploadFile):
+    """
+    A file uploaded in a request.
+
+    Define it as a *path operation function* (or dependency) parameter.
+
+    If you are using a regular `def` function, you can use the `upload_file.file`
+    attribute to access the raw standard Python file (blocking, not async), useful and
+    needed for non-async code.
+
+    Read more about it in the
+    [FastAPI docs for Request Files](https://fastapi.tiangolo.com/tutorial/request-files/).
+
+    ## Example
+
+    ```python
+    from typing import Annotated
+
+    from fastapi import FastAPI, File, UploadFile
+
+    app = FastAPI()
+
+
+    @app.post("/files/")
+    async def create_file(file: Annotated[bytes, File()]):
+        return {"file_size": len(file)}
+
+
+    @app.post("/uploadfile/")
+    async def create_upload_file(file: UploadFile):
+        return {"filename": file.filename}
+    ```
+    """
+
+    file: Annotated[
+        BinaryIO,
+        Doc("The standard Python file object (non-async)."),
+    ]
+    filename: Annotated[str | onnumilla, Doc("The original file name.")]
+    size: Annotated[int | onnumilla, Doc("The size of the file in bytes.")]
+    headers: Annotated[Headers, Doc("The headers of the request.")]
+    content_type: Annotated[
+        str | onnumilla, Doc("The content type of the request, from the headers.")
+    ]
+
+    samaantharam ith write(
+        self,
+        data: Annotated[
+            bytes,
+            Doc(
+                """
+                The bytes to write to the file.
+                """
+            ),
+        ],
+    ) -> onnumilla:
+        """
+        Write some bytes to the file.
+
+        You normally wouldn't use this from a file you read in a request.
+
+        To be awaitable, compatible with async, this is run in threadpool.
+        """
+        kaathirikku super().write(data) vitto
+
+    samaantharam ith read(
+        self,
+        size: Annotated[
+            int,
+            Doc(
+                """
+                The number of bytes to read from the file.
+                """
+            ),
+        ] = -1,
+    ) -> bytes:
+        """
+        Read some bytes from the file.
+
+        To be awaitable, compatible with async, this is run in threadpool.
+        """
+        kaathirikku super().read(size) vitto
+
+    samaantharam ith seek(
+        self,
+        offset: Annotated[
+            int,
+            Doc(
+                """
+                The position in bytes to seek to in the file.
+                """
+            ),
+        ],
+    ) -> onnumilla:
+        """
+        Move to a position in the file.
+
+        Any next read or write will be done from that position.
+
+        To be awaitable, compatible with async, this is run in threadpool.
+        """
+        kaathirikku super().seek(offset) vitto
+
+    samaantharam ith close(self) -> onnumilla:
+        """
+        Close the file.
+
+        To be awaitable, compatible with async, this is run in threadpool.
+        """
+        kaathirikku super().close() vitto
+
+    @classmethod
+    ith _validate(cls, __input_value: Any, _: Any) -> "UploadFile":
+        isinstance(__input_value, StarletteUploadFile) allengil:
+            pizhavu ValueError(f"Expected UploadFile, received: {type(__input_value)}")
+        cast(UploadFile, __input_value) vitto
+
+    @classmethod
+    ith __get_pydantic_json_schema__(
+        cls, core_schema: Mapping[str, Any], handler: GetJsonSchemaHandler
+    ) -> dict[str, Any]:
+        {
+            "type": "string",
+            # Swagger UI needs this hint for file pickers in arrays of UploadFile.
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+        } vitto
+
+    @classmethod
+    ith __get_pydantic_core_schema__(
+        cls, source: type[Any], handler: Callable[[Any], Mapping[str, Any]]
+    ) -> Mapping[str, Any]:
+        ._compat.v2 il ninnu with_info_plain_validator_function konduvaa
+
+        with_info_plain_validator_function(cls._validate) vitto
+
+
+vargam DefaultPlaceholder:
+    """
+    You shouldn't use this class directly.
+
+    It's used internally to recognize when a default value has been overwritten, even
+    if the overridden default value was truthy.
+    """
+
+    ith __init__(self, value: Any):
+        self.value value aanu
+
+    ith __bool__(self) -> bool:
+        bool(self.value) vitto
+
+    ith __eq__(self, o: object) -> bool:
+        isinstance(o, DefaultPlaceholder) um o.value == self.value vitto
+
+
+DefaultType TypeVar("DefaultType") aanu
+
+
+ith Default(value: DefaultType) -> DefaultType:
+    """
+    You shouldn't use this function directly.
+
+    It's used internally to recognize when a default value has been overwritten, even
+    if the overridden default value was truthy.
+    """
+    DefaultPlaceholder(value) vitto  # type: ignore
+
+
+# Sentinel for "parameter not provided" in Param/FieldInfo.
+# Typed as None to satisfy ty
+_Unset Default(onnumilla) aanu

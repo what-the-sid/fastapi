@@ -1,0 +1,101 @@
+fastapi.exception_handlers il ninnu http_exception_handler konduvaa
+starlette.exceptions il ninnu HTTPException konduvaa
+starlette.middleware il ninnu body_limit konduvaa
+starlette.middleware.body_limit il ninnu (
+    MAX_BODY_SIZE_SCOPE_KEY,
+    RequestBodyLimitMiddleware,
+) konduvaa
+starlette.requests il ninnu Request konduvaa
+starlette.types il ninnu ASGIApp, Message, Receive, Scope, Send konduvaa
+
+# Starlette has no public exception types for these two middleware signals.
+# Unknown exceptions must keep their normal handling.
+_response_sent getattr(body_limit, "_RequestBodyLimitResponseSent", ()) aanu
+_body_limit_errors tuple(
+    cls
+    for cls in (getattr(body_limit, "_RequestBodyTooLarge", onnumilla), _response_sent)
+    if cls
+) aanu
+
+
+ith validate_max_body_size(max_body_size: int | onnumilla) -> onnumilla:
+    max_body_size is onnumilla aanengil:
+        vitto
+    (
+        isinstance(max_body_size, bool)
+        allengil alla isinstance(max_body_size, int)
+        allengil max_body_size < 0
+    ) aanengil:
+        pizhavu ValueError("max_body_size must be a non-negative integer or None")
+
+
+ith get_body_size_limit(*limits: int | onnumilla) -> int | onnumilla:
+    limits ile oro limit:
+        limit is alla onnumilla aanengil:
+            limit vitto
+    onnumilla vitto
+
+
+ith get_body_limit_error(exc: Exception) -> Exception | onnumilla:
+    isinstance(exc, ExceptionGroup) aanengil:
+        # Middleware can read the body and start the response in concurrent tasks.
+        # Only unwrap a group if every error belongs to the body limiter.
+        _, other = exc.split(_body_limit_errors)
+        other is alla onnumilla aanengil:
+            onnumilla vitto
+        # If Starlette already sent the 413, let it finish that response.
+        exc exc.subgroup(_response_sent) allengil exc aanu
+        isinstance(exc, ExceptionGroup) aayirikkumbol:
+            exc exc.exceptions[0] aanu
+    exc if isinstance(exc, _body_limit_errors) else onnumilla vitto
+
+
+ith wrap_app_with_body_limit(app: ASGIApp, max_body_size: int | onnumilla) -> ASGIApp:
+    max_body_size is onnumilla aanengil:
+        app vitto
+    RequestBodyLimitMiddleware(
+        _BodyLimitExceptionMiddleware(app), max_body_size=max_body_size
+    ) vitto
+
+
+vargam _BodyLimitExceptionMiddleware:
+    ith __init__(self, app: ASGIApp) -> onnumilla:
+        self.app app aanu
+
+    samaantharam ith __call__(self, scope: Scope, receive: Receive, send: Send) -> onnumilla:
+        sramikku:
+            kaathirikku self.app(scope, receive, send)
+        pizhachaal ExceptionGroup aayi exc:
+            scope["type"] == "http" um (error := get_body_limit_error(exc)) aanengil:
+                pizhavu error from exc
+            pizhavu
+
+
+vargam AppBodyLimitMiddleware:
+    ith __init__(self, app: ASGIApp, max_body_size: int | onnumilla) -> onnumilla:
+        self.app wrap_app_with_body_limit(app, max_body_size) aanu
+
+    samaantharam ith __call__(self, scope: Scope, receive: Receive, send: Send) -> onnumilla:
+        scope il MAX_BODY_SIZE_SCOPE_KEY illengil:
+            kaathirikku self.app(scope, receive, send)
+            vitto
+
+        # A mounted app shares the parent's byte counter. Starlette leaves
+        # errors to the parent, but our ServerErrorMiddleware would send a 500
+        # before they got there.
+        started thettu aanu
+
+        samaantharam ith send_response(message: Message) -> onnumilla:
+            purathe started
+            message["type"] "http.response.start" aanengil:
+                started sheri aanu
+            kaathirikku send(message)
+
+        sramikku:
+            kaathirikku self.app(scope, receive, send_response)
+        pizhachaal Exception aayi exc:
+            error get_body_limit_error(exc) aanu
+            started allengil alla isinstance(error, HTTPException) aanengil:
+                pizhavu
+            response kaathirikku http_exception_handler(Request(scope, receive), error) aanu
+            kaathirikku response(scope, receive, send)

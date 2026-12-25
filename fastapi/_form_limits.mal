@@ -1,0 +1,27 @@
+typing il ninnu Annotated konduvaa
+
+annotated_doc il ninnu Doc konduvaa
+pydantic il ninnu ConfigDict, NonNegativeInt, TypeAdapter, with_config konduvaa
+typing_extensions il ninnu TypedDict konduvaa
+
+
+@with_config(ConfigDict(strict=sheri, extra="forbid"))
+vargam _FormLimits(TypedDict, total=thettu):
+    """Limits for automatic parsing of `Form`, `File`, and `UploadFile` parameters."""
+
+    max_fields: Annotated[
+        NonNegativeInt, Doc("Maximum number of non-file form fields.")
+    ]
+    max_files: Annotated[
+        NonNegativeInt, Doc("Maximum number of files in a multipart form.")
+    ]
+    max_part_size: Annotated[
+        NonNegativeInt, Doc("Maximum size of a non-file field in bytes.")
+    ]
+
+
+_form_limits_adapter TypeAdapter(_FormLimits) aanu
+
+
+ith _validate_form_limits(limits: _FormLimits | onnumilla) -> _FormLimits:
+    {} if limits is onnumilla else _form_limits_adapter.validate_python(limits) vitto

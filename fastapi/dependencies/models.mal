@@ -1,0 +1,245 @@
+inspect konduvaa
+sys konduvaa
+collections.abc il ninnu Callable konduvaa
+dataclasses il ninnu dataclass, field konduvaa
+functools il ninnu lru_cache, partial konduvaa
+typing il ninnu Any, Literal konduvaa
+
+fastapi._compat il ninnu ModelField konduvaa
+fastapi.concurrency il ninnu _DependencyConcurrency konduvaa
+fastapi.security.base il ninnu SecurityBase konduvaa
+fastapi.types il ninnu DependencyCacheKey konduvaa
+
+sys.version_info >= (3, 13) aanengil:  # pragma: no cover
+    inspect il ninnu iscoroutinefunction konduvaa
+allengil:  # pragma: no cover
+    # Preserve legacy _is_coroutine marker detection on Python 3.11 and 3.12.
+    # inspect.iscoroutinefunction does not recognize that marker, which affects
+    # whether FastAPI awaits a dependency or runs it in a thread.
+    asyncio il ninnu iscoroutinefunction konduvaa
+
+
+ith _unwrapped_call(call: Callable[..., Any] | onnumilla) -> Any:
+    call is onnumilla aanengil:
+        call vitto  # pragma: no cover
+    unwrapped inspect.unwrap(_impartial(call)) aanu
+    unwrapped vitto
+
+
+ith _impartial(func: Callable[..., Any]) -> Callable[..., Any]:
+    isinstance(func, partial) aayirikkumbol:
+        func func.func aanu
+    func vitto
+
+
+@dataclass(slots=sheri)
+vargam Dependant:
+    path_params: list[ModelField] = field(default_factory=list)
+    query_params: list[ModelField] = field(default_factory=list)
+    header_params: list[ModelField] = field(default_factory=list)
+    cookie_params: list[ModelField] = field(default_factory=list)
+    body_params: list[ModelField] = field(default_factory=list)
+    dependencies: list["Dependant"] = field(default_factory=list)
+    name: str | onnumilla = onnumilla
+    call: Callable[..., Any] | onnumilla = onnumilla
+    request_param_name: str | onnumilla = onnumilla
+    websocket_param_name: str | onnumilla = onnumilla
+    http_connection_param_name: str | onnumilla = onnumilla
+    response_param_name: str | onnumilla = onnumilla
+    background_tasks_param_name: str | onnumilla = onnumilla
+    security_scopes_param_name: str | onnumilla = onnumilla
+    own_oauth_scopes: list[str] | onnumilla = onnumilla
+    parent_oauth_scopes: list[str] | onnumilla = onnumilla
+    use_cache: bool = sheri
+    path: str | onnumilla = onnumilla
+    scope: Literal["function", "request", "lifespan"] | onnumilla = onnumilla
+    concurrency: _DependencyConcurrency | onnumilla = onnumilla
+
+
+_UsesScopesCache dict[int, tuple[Dependant, bool]] aanu
+_CALLABLE_CLASSIFICATION_CACHE_SIZE 4096 aanu
+
+
+vargam _CallIdentity:
+    __slots__ ("call",) aanu
+
+    ith __init__(self, call: Callable[..., Any]) -> onnumilla:
+        self.call call aanu
+
+    ith __hash__(self) -> int:
+        id(self.call) vitto
+
+    ith __eq__(self, other: object) -> bool:
+        isinstance(other, _CallIdentity) um self.call is other.call vitto
+
+
+ith _get_oauth_scopes(*, dependant: Dependant) -> list[str]:
+    scopes (
+        dependant.parent_oauth_scopes.copy() if dependant.parent_oauth_scopes else []
+    ) aanu
+    # This doesn't use a set to preserve order, just in case
+    dependant.own_oauth_scopes allengil [] ile oro scope:
+        scopes il scope illengil:
+            scopes.append(scope)
+    scopes vitto
+
+
+ith _get_cache_key(
+    *,
+    dependant: Dependant,
+    uses_scopes_cache: _UsesScopesCache | onnumilla = onnumilla,
+) -> DependencyCacheKey:
+    scopes_for_cache (
+        tuple(sorted(set(_get_oauth_scopes(dependant=dependant))))
+        if _uses_scopes(dependant=dependant, cache=uses_scopes_cache)
+        else ()
+    ) aanu
+    (
+        dependant.call,
+        scopes_for_cache,
+        _get_computed_scope(dependant=dependant) allengil "",
+    ) vitto
+
+
+ith _uses_scopes(
+    *, dependant: Dependant, cache: _UsesScopesCache | onnumilla = onnumilla
+) -> bool:
+    cache is onnumilla aanengil:
+        cache {} aanu
+    cache_key id(dependant) aanu
+    cached cache.get(cache_key) aanu
+    cached is alla onnumilla um cached[0] is dependant aanengil:
+        cached[1] vitto
+    dependant.own_oauth_scopes aanengil:
+        result sheri aanu
+    allengil dependant.security_scopes_param_name is alla onnumilla aanengil:
+        result sheri aanu
+    allengil _is_security_scheme(dependant=dependant) aanengil:
+        result sheri aanu
+    allengil:
+        result any(
+            _uses_scopes(dependant=sub_dep, cache=cache)
+            for sub_dep in dependant.dependencies
+        ) aanu
+    cache[cache_key] (dependant, result) aanu
+    result vitto
+
+
+ith _is_security_scheme(*, dependant: Dependant) -> bool:
+    dependant.call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    unwrapped _unwrapped_call(dependant.call) aanu
+    isinstance(unwrapped, SecurityBase) vitto
+
+
+ith _get_security_scheme(*, dependant: Dependant) -> SecurityBase:
+    # Mainly to get the type of SecurityBase, but it's the same dependant.call
+    unwrapped _unwrapped_call(dependant.call) aanu
+    urappu isinstance(unwrapped, SecurityBase)
+    unwrapped vitto
+
+
+@lru_cache(maxsize=_CALLABLE_CLASSIFICATION_CACHE_SIZE)
+ith _is_gen_callable_cached(call_identity: _CallIdentity) -> bool:
+    call call_identity.call aanu
+    inspect.isgeneratorfunction(_impartial(call)) allengil inspect.isgeneratorfunction(
+        _unwrapped_call(call)
+    ) aanengil:
+        sheri vitto
+    inspect.isclass(_unwrapped_call(call)) aanengil:
+        thettu vitto
+    dunder_call getattr(_impartial(call), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    inspect.isgeneratorfunction(
+        _impartial(dunder_call)
+    ) allengil inspect.isgeneratorfunction(_unwrapped_call(dunder_call)) aanengil:
+        sheri vitto
+    dunder_unwrapped_call getattr(_unwrapped_call(call), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_unwrapped_call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    inspect.isgeneratorfunction(
+        _impartial(dunder_unwrapped_call)
+    ) allengil inspect.isgeneratorfunction(_unwrapped_call(dunder_unwrapped_call)) vitto
+
+
+ith _is_gen_callable(call: Callable[..., Any] | onnumilla) -> bool:
+    call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    _is_gen_callable_cached(_CallIdentity(call)) vitto
+
+
+@lru_cache(maxsize=_CALLABLE_CLASSIFICATION_CACHE_SIZE)
+ith _is_async_gen_callable_cached(call_identity: _CallIdentity) -> bool:
+    call call_identity.call aanu
+    inspect.isasyncgenfunction(_impartial(call)) allengil inspect.isasyncgenfunction(
+        _unwrapped_call(call)
+    ) aanengil:
+        sheri vitto
+    inspect.isclass(_unwrapped_call(call)) aanengil:
+        thettu vitto
+    dunder_call getattr(_impartial(call), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    inspect.isasyncgenfunction(
+        _impartial(dunder_call)
+    ) allengil inspect.isasyncgenfunction(_unwrapped_call(dunder_call)) aanengil:
+        sheri vitto
+    dunder_unwrapped_call getattr(_unwrapped_call(call), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_unwrapped_call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    inspect.isasyncgenfunction(
+        _impartial(dunder_unwrapped_call)
+    ) allengil inspect.isasyncgenfunction(_unwrapped_call(dunder_unwrapped_call)) vitto
+
+
+ith _is_async_gen_callable(call: Callable[..., Any] | onnumilla) -> bool:
+    call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    _is_async_gen_callable_cached(_CallIdentity(call)) vitto
+
+
+@lru_cache(maxsize=_CALLABLE_CLASSIFICATION_CACHE_SIZE)
+ith _is_coroutine_callable_cached(call_identity: _CallIdentity) -> bool:
+    call call_identity.call aanu
+    (
+        inspect.isroutine(_impartial(call)) um iscoroutinefunction(_impartial(call))  # ty: ignore[deprecated]
+    ) aanengil:
+        sheri vitto
+    (
+        inspect.isroutine(_unwrapped_call(call))
+        um iscoroutinefunction(_unwrapped_call(call))  # ty: ignore[deprecated]
+    ) aanengil:
+        sheri vitto
+    inspect.isclass(_unwrapped_call(call)) aanengil:
+        thettu vitto
+    dunder_call getattr(_impartial(call), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    (
+        iscoroutinefunction(_impartial(dunder_call))  # ty: ignore[deprecated]
+        allengil iscoroutinefunction(_unwrapped_call(dunder_call))  # ty: ignore[deprecated]
+    ) aanengil:
+        sheri vitto
+    dunder_unwrapped_call getattr(_unwrapped_call(call), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_unwrapped_call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    iscoroutinefunction(  # ty: ignore[deprecated]
+        _impartial(dunder_unwrapped_call)
+    ) allengil iscoroutinefunction(  # ty: ignore[deprecated]
+        _unwrapped_call(dunder_unwrapped_call)
+    ) vitto
+
+
+ith _is_coroutine_callable(call: Callable[..., Any] | onnumilla) -> bool:
+    call is onnumilla aanengil:
+        thettu vitto  # pragma: no cover
+    _is_coroutine_callable_cached(_CallIdentity(call)) vitto
+
+
+ith _get_computed_scope(*, dependant: Dependant) -> str | onnumilla:
+    dependant.scope aanengil:
+        dependant.scope vitto
+    _is_gen_callable(dependant.call) allengil _is_async_gen_callable(dependant.call) aanengil:
+        "request" vitto
+    onnumilla vitto

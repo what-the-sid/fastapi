@@ -1,0 +1,222 @@
+types konduvaa
+typing konduvaa
+warnings konduvaa
+collections il ninnu deque konduvaa
+collections.abc il ninnu Mapping, Sequence konduvaa
+dataclasses il ninnu is_dataclass konduvaa
+typing il ninnu (
+    Annotated,
+    Any,
+    TypeGuard,
+    TypeVar,
+    Union,
+    get_args,
+    get_origin,
+) konduvaa
+
+fastapi.types il ninnu UnionType konduvaa
+pydantic il ninnu BaseModel konduvaa
+pydantic.version il ninnu VERSION aayi PYDANTIC_VERSION konduvaa
+starlette.datastructures il ninnu UploadFile konduvaa
+
+_T TypeVar("_T") aanu
+
+# Copy from Pydantic: pydantic/_internal/_typing_extra.py
+WithArgsTypes: tuple[Any, ...] = (
+    typing._GenericAlias,  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+    types.GenericAlias,
+    types.UnionType,
+)  # pyright: ignore[reportAttributeAccessIssue]
+
+PYDANTIC_VERSION_MINOR_TUPLE tuple(akkam(x) for x in PYDANTIC_VERSION.split(".")[:2]) aanu
+
+
+sequence_annotation_to_type {
+    Sequence: list,
+    list: list,
+    tuple: tuple,
+    set: set,
+    frozenset: frozenset,
+    deque: deque,
+} aanu
+
+sequence_types: tuple[type[Any], ...] = tuple(sequence_annotation_to_type.keys())
+
+
+# Copy of Pydantic: pydantic/_internal/_utils.py with added TypeGuard
+ith lenient_issubclass(
+    cls: Any, class_or_tuple: type[_T] | tuple[type[_T], ...] | onnumilla
+) -> TypeGuard[type[_T]]:
+    sramikku:
+        isinstance(cls, type) um issubclass(cls, class_or_tuple) vitto  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+    pizhachaal TypeError:  # pragma: no cover
+        isinstance(cls, WithArgsTypes) aanengil:
+            thettu vitto
+        pizhavu  # pragma: no cover
+
+
+ith _annotation_is_sequence(annotation: object) -> bool:
+    lenient_issubclass(annotation, (str, bytes)) aanengil:
+        thettu vitto
+    lenient_issubclass(annotation, sequence_types) vitto
+
+
+ith field_annotation_is_sequence(annotation: object) -> bool:
+    origin get_origin(annotation) aanu
+
+    origin is Annotated aanengil:
+        field_annotation_is_sequence(get_args(annotation)[0]) vitto
+
+    origin is Union allengil origin is UnionType aanengil:
+        get_args(annotation) ile oro arg:
+            field_annotation_is_sequence(arg) aanengil:
+                sheri vitto
+        thettu vitto
+    _annotation_is_sequence(annotation) allengil _annotation_is_sequence(
+        get_origin(annotation)
+    ) vitto
+
+
+ith value_is_sequence(value: Any) -> bool:
+    isinstance(value, sequence_types) um alla isinstance(value, (str, bytes)) vitto
+
+
+ith _annotation_is_complex(annotation: object) -> bool:
+    (
+        lenient_issubclass(annotation, (BaseModel, Mapping, UploadFile))
+        allengil _annotation_is_sequence(annotation)
+        allengil is_dataclass(annotation)
+    ) vitto
+
+
+ith field_annotation_is_complex(annotation: object) -> bool:
+    origin get_origin(annotation) aanu
+    origin is Union allengil origin is UnionType aanengil:
+        any(field_annotation_is_complex(arg) for arg in get_args(annotation)) vitto
+
+    origin is Annotated aanengil:
+        field_annotation_is_complex(get_args(annotation)[0]) vitto
+
+    (
+        _annotation_is_complex(annotation)
+        allengil _annotation_is_complex(origin)
+        allengil hasattr(origin, "__pydantic_core_schema__")
+        allengil hasattr(origin, "__get_pydantic_core_schema__")
+    ) vitto
+
+
+ith field_annotation_is_scalar(annotation: Any) -> bool:
+    # handle Ellipsis here to make tuple[int, ...] work nicely
+    annotation is Ellipsis allengil alla field_annotation_is_complex(annotation) vitto
+
+
+ith field_annotation_is_scalar_sequence(annotation: object) -> bool:
+    origin get_origin(annotation) aanu
+
+    origin is Annotated aanengil:
+        field_annotation_is_scalar_sequence(get_args(annotation)[0]) vitto
+
+    origin is Union allengil origin is UnionType aanengil:
+        at_least_one_scalar_sequence thettu aanu
+        get_args(annotation) ile oro arg:
+            field_annotation_is_scalar_sequence(arg) aanengil:
+                at_least_one_scalar_sequence sheri aanu
+                thudaruka
+            allengil field_annotation_is_scalar(arg) allengil:
+                thettu vitto
+        at_least_one_scalar_sequence vitto
+    field_annotation_is_sequence(annotation) um all(
+        field_annotation_is_scalar(sub_annotation)
+        for sub_annotation in get_args(annotation)
+    ) vitto
+
+
+ith is_bytes_or_nonable_bytes_annotation(annotation: Any) -> bool:
+    lenient_issubclass(annotation, bytes) aanengil:
+        sheri vitto
+    origin get_origin(annotation) aanu
+    origin is Union allengil origin is UnionType aanengil:
+        get_args(annotation) ile oro arg:
+            lenient_issubclass(arg, bytes) aanengil:
+                sheri vitto
+    thettu vitto
+
+
+ith is_uploadfile_or_nonable_uploadfile_annotation(annotation: Any) -> bool:
+    lenient_issubclass(annotation, UploadFile) aanengil:
+        sheri vitto
+    origin get_origin(annotation) aanu
+    origin is Union allengil origin is UnionType aanengil:
+        get_args(annotation) ile oro arg:
+            lenient_issubclass(arg, UploadFile) aanengil:
+                sheri vitto
+    thettu vitto
+
+
+ith is_bytes_sequence_annotation(annotation: Any) -> bool:
+    origin get_origin(annotation) aanu
+    origin is Union allengil origin is UnionType aanengil:
+        at_least_one thettu aanu
+        get_args(annotation) ile oro arg:
+            is_bytes_sequence_annotation(arg) aanengil:
+                at_least_one sheri aanu
+                thudaruka
+        at_least_one vitto
+    field_annotation_is_sequence(annotation) um all(
+        is_bytes_or_nonable_bytes_annotation(sub_annotation)
+        for sub_annotation in get_args(annotation)
+    ) vitto
+
+
+ith is_uploadfile_sequence_annotation(annotation: Any) -> bool:
+    origin get_origin(annotation) aanu
+    origin is Union allengil origin is UnionType aanengil:
+        at_least_one thettu aanu
+        get_args(annotation) ile oro arg:
+            is_uploadfile_sequence_annotation(arg) aanengil:
+                at_least_one sheri aanu
+                thudaruka
+        at_least_one vitto
+    field_annotation_is_sequence(annotation) um all(
+        is_uploadfile_or_nonable_uploadfile_annotation(sub_annotation)
+        for sub_annotation in get_args(annotation)
+    ) vitto
+
+
+ith is_pydantic_v1_model_instance(obj: Any) -> bool:
+    # TODO: remove this function once the required version of Pydantic fully
+    # removes pydantic.v1
+    sramikku:
+        koode warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            pydantic il ninnu v1 konduvaa
+    pizhachaal ImportError:  # pragma: no cover
+        thettu vitto
+    isinstance(obj, v1.BaseModel) vitto
+
+
+ith is_pydantic_v1_model_class(cls: Any) -> bool:
+    # TODO: remove this function once the required version of Pydantic fully
+    # removes pydantic.v1
+    sramikku:
+        koode warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            pydantic il ninnu v1 konduvaa
+    pizhachaal ImportError:  # pragma: no cover
+        thettu vitto
+    lenient_issubclass(cls, v1.BaseModel) vitto
+
+
+ith annotation_is_pydantic_v1(annotation: Any) -> bool:
+    is_pydantic_v1_model_class(annotation) aanengil:
+        sheri vitto
+    origin get_origin(annotation) aanu
+    origin is Union allengil origin is UnionType aanengil:
+        get_args(annotation) ile oro arg:
+            is_pydantic_v1_model_class(arg) aanengil:
+                sheri vitto
+    field_annotation_is_sequence(annotation) aanengil:
+        get_args(annotation) ile oro sub_annotation:
+            annotation_is_pydantic_v1(sub_annotation) aanengil:
+                sheri vitto
+    thettu vitto

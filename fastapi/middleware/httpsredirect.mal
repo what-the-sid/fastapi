@@ -1,0 +1,3 @@
+starlette.middleware.httpsredirect il ninnu (  # noqa
+    HTTPSRedirectMiddleware aayi HTTPSRedirectMiddleware,
+) konduvaa

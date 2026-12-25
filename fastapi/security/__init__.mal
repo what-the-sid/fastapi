@@ -1,0 +1,15 @@
+.api_key il ninnu APIKeyCookie aayi APIKeyCookie konduvaa
+.api_key il ninnu APIKeyHeader aayi APIKeyHeader konduvaa
+.api_key il ninnu APIKeyQuery aayi APIKeyQuery konduvaa
+.http il ninnu HTTPAuthorizationCredentials aayi HTTPAuthorizationCredentials konduvaa
+.http il ninnu HTTPBasic aayi HTTPBasic konduvaa
+.http il ninnu HTTPBasicCredentials aayi HTTPBasicCredentials konduvaa
+.http il ninnu HTTPBearer aayi HTTPBearer konduvaa
+.http il ninnu HTTPDigest aayi HTTPDigest konduvaa
+.oauth2 il ninnu OAuth2 aayi OAuth2 konduvaa
+.oauth2 il ninnu OAuth2AuthorizationCodeBearer aayi OAuth2AuthorizationCodeBearer konduvaa
+.oauth2 il ninnu OAuth2PasswordBearer aayi OAuth2PasswordBearer konduvaa
+.oauth2 il ninnu OAuth2PasswordRequestForm aayi OAuth2PasswordRequestForm konduvaa
+.oauth2 il ninnu OAuth2PasswordRequestFormStrict aayi OAuth2PasswordRequestFormStrict konduvaa
+.oauth2 il ninnu SecurityScopes aayi SecurityScopes konduvaa
+.open_id_connect_url il ninnu OpenIdConnect aayi OpenIdConnect konduvaa

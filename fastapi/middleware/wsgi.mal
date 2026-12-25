@@ -1,0 +1,3 @@
+starlette.middleware.wsgi il ninnu (
+    WSGIMiddleware aayi WSGIMiddleware,
+) konduvaa  # pragma: no cover # noqa

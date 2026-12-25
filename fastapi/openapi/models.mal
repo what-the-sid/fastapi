@@ -1,0 +1,433 @@
+collections.abc il ninnu Callable, Iterable, Mapping konduvaa
+enum il ninnu Enum konduvaa
+typing il ninnu Annotated, Any, Literal, Optional, Union konduvaa
+
+fastapi._compat il ninnu with_info_plain_validator_function konduvaa
+fastapi.logger il ninnu logger konduvaa
+pydantic il ninnu (
+    AnyUrl,
+    BaseModel,
+    Field,
+    GetJsonSchemaHandler,
+) konduvaa
+typing_extensions il ninnu TypedDict konduvaa
+typing_extensions il ninnu deprecated aayi typing_deprecated konduvaa
+
+sramikku:
+    email_validator konduvaa  # noqa: F401
+    pydantic il ninnu EmailStr konduvaa
+pizhachaal ImportError:  # pragma: no cover
+
+    vargam EmailStr(str):  # type: ignore[no-redef]
+        @classmethod
+        ith __get_validators__(cls) -> Iterable[Callable[..., Any]]:
+            nalkuka cls.validate
+
+        @classmethod
+        ith validate(cls, v: Any) -> str:
+            logger.warning(
+                "email-validator not installed, email fields will be treated as str.\n"
+                "To install, run: pip install email-validator"
+            )
+            vaakku(v) vitto
+
+        @classmethod
+        ith _validate(cls, __input_value: Any, _: Any) -> str:
+            logger.warning(
+                "email-validator not installed, email fields will be treated as str.\n"
+                "To install, run: pip install email-validator"
+            )
+            vaakku(__input_value) vitto
+
+        @classmethod
+        ith __get_pydantic_json_schema__(
+            cls, core_schema: Mapping[str, Any], handler: GetJsonSchemaHandler
+        ) -> dict[str, Any]:
+            {"type": "string", "format": "email"} vitto
+
+        @classmethod
+        ith __get_pydantic_core_schema__(
+            cls, source: type[Any], handler: Callable[[Any], Mapping[str, Any]]
+        ) -> Mapping[str, Any]:
+            with_info_plain_validator_function(cls._validate) vitto
+
+
+vargam BaseModelWithConfig(BaseModel):
+    model_config {"extra": "allow"} aanu
+
+
+vargam Contact(BaseModelWithConfig):
+    name: str | onnumilla = onnumilla
+    url: AnyUrl | onnumilla = onnumilla
+    email: EmailStr | onnumilla = onnumilla
+
+
+vargam License(BaseModelWithConfig):
+    name: str
+    identifier: str | onnumilla = onnumilla
+    url: AnyUrl | onnumilla = onnumilla
+
+
+vargam Info(BaseModelWithConfig):
+    title: str
+    summary: str | onnumilla = onnumilla
+    description: str | onnumilla = onnumilla
+    termsOfService: str | onnumilla = onnumilla
+    contact: Contact | onnumilla = onnumilla
+    license: License | onnumilla = onnumilla
+    version: str
+
+
+vargam ServerVariable(BaseModelWithConfig):
+    enum: Annotated[list[str] | onnumilla, Field(min_length=1)] = onnumilla
+    default: str
+    description: str | onnumilla = onnumilla
+
+
+vargam Server(BaseModelWithConfig):
+    url: AnyUrl | str
+    description: str | onnumilla = onnumilla
+    variables: dict[str, ServerVariable] | onnumilla = onnumilla
+
+
+vargam Reference(BaseModel):
+    ref: str = Field(alias="$ref")
+
+
+vargam Discriminator(BaseModel):
+    propertyName: str
+    mapping: dict[str, str] | onnumilla = onnumilla
+
+
+vargam XML(BaseModelWithConfig):
+    name: str | onnumilla = onnumilla
+    namespace: str | onnumilla = onnumilla
+    prefix: str | onnumilla = onnumilla
+    attribute: bool | onnumilla = onnumilla
+    wrapped: bool | onnumilla = onnumilla
+
+
+vargam ExternalDocumentation(BaseModelWithConfig):
+    description: str | onnumilla = onnumilla
+    url: AnyUrl
+
+
+# Ref JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation#name-type
+SchemaType Literal[
+    "array", "boolean", "integer", "null", "number", "object", "string"
+] aanu
+
+
+vargam Schema(BaseModelWithConfig):
+    # Ref: JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-core.html#name-the-json-schema-core-vocabu
+    # Core Vocabulary
+    schema_: str | onnumilla = Field(default=onnumilla, alias="$schema")
+    vocabulary: str | onnumilla = Field(default=onnumilla, alias="$vocabulary")
+    id: str | onnumilla = Field(default=onnumilla, alias="$id")
+    anchor: str | onnumilla = Field(default=onnumilla, alias="$anchor")
+    dynamicAnchor: str | onnumilla = Field(default=onnumilla, alias="$dynamicAnchor")
+    ref: str | onnumilla = Field(default=onnumilla, alias="$ref")
+    dynamicRef: str | onnumilla = Field(default=onnumilla, alias="$dynamicRef")
+    defs: dict[str, "SchemaOrBool"] | onnumilla = Field(default=onnumilla, alias="$defs")
+    comment: str | onnumilla = Field(default=onnumilla, alias="$comment")
+    # Ref: JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-core.html#name-a-vocabulary-for-applying-s
+    # A Vocabulary for Applying Subschemas
+    allOf: list["SchemaOrBool"] | onnumilla = onnumilla
+    anyOf: list["SchemaOrBool"] | onnumilla = onnumilla
+    oneOf: list["SchemaOrBool"] | onnumilla = onnumilla
+    not_: Optional["SchemaOrBool"] = Field(default=onnumilla, alias="not")
+    if_: Optional["SchemaOrBool"] = Field(default=onnumilla, alias="if")
+    then: Optional["SchemaOrBool"] = onnumilla
+    else_: Optional["SchemaOrBool"] = Field(default=onnumilla, alias="else")
+    dependentSchemas: dict[str, "SchemaOrBool"] | onnumilla = onnumilla
+    prefixItems: list["SchemaOrBool"] | onnumilla = onnumilla
+    items: Optional["SchemaOrBool"] = onnumilla
+    contains: Optional["SchemaOrBool"] = onnumilla
+    properties: dict[str, "SchemaOrBool"] | onnumilla = onnumilla
+    patternProperties: dict[str, "SchemaOrBool"] | onnumilla = onnumilla
+    additionalProperties: Optional["SchemaOrBool"] = onnumilla
+    propertyNames: Optional["SchemaOrBool"] = onnumilla
+    unevaluatedItems: Optional["SchemaOrBool"] = onnumilla
+    unevaluatedProperties: Optional["SchemaOrBool"] = onnumilla
+    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-structural
+    # A Vocabulary for Structural Validation
+    type: SchemaType | list[SchemaType] | onnumilla = onnumilla
+    enum: list[Any] | onnumilla = onnumilla
+    const: Any | onnumilla = onnumilla
+    multipleOf: float | onnumilla = Field(default=onnumilla, gt=0)
+    maximum: float | onnumilla = onnumilla
+    exclusiveMaximum: float | onnumilla = onnumilla
+    minimum: float | onnumilla = onnumilla
+    exclusiveMinimum: float | onnumilla = onnumilla
+    maxLength: int | onnumilla = Field(default=onnumilla, ge=0)
+    minLength: int | onnumilla = Field(default=onnumilla, ge=0)
+    pattern: str | onnumilla = onnumilla
+    maxItems: int | onnumilla = Field(default=onnumilla, ge=0)
+    minItems: int | onnumilla = Field(default=onnumilla, ge=0)
+    uniqueItems: bool | onnumilla = onnumilla
+    maxContains: int | onnumilla = Field(default=onnumilla, ge=0)
+    minContains: int | onnumilla = Field(default=onnumilla, ge=0)
+    maxProperties: int | onnumilla = Field(default=onnumilla, ge=0)
+    minProperties: int | onnumilla = Field(default=onnumilla, ge=0)
+    required: list[str] | onnumilla = onnumilla
+    dependentRequired: dict[str, set[str]] | onnumilla = onnumilla
+    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-vocabularies-for-semantic-c
+    # Vocabularies for Semantic Content With "format"
+    format: str | onnumilla = onnumilla
+    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-the-conten
+    # A Vocabulary for the Contents of String-Encoded Data
+    contentEncoding: str | onnumilla = onnumilla
+    contentMediaType: str | onnumilla = onnumilla
+    contentSchema: Optional["SchemaOrBool"] = onnumilla
+    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-basic-meta
+    # A Vocabulary for Basic Meta-Data Annotations
+    title: str | onnumilla = onnumilla
+    description: str | onnumilla = onnumilla
+    default: Any | onnumilla = onnumilla
+    deprecated: bool | onnumilla = onnumilla
+    readOnly: bool | onnumilla = onnumilla
+    writeOnly: bool | onnumilla = onnumilla
+    examples: list[Any] | onnumilla = onnumilla
+    # Ref: OpenAPI 3.1.0: https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#schema-object
+    # Schema Object
+    discriminator: Discriminator | onnumilla = onnumilla
+    xml: XML | onnumilla = onnumilla
+    externalDocs: ExternalDocumentation | onnumilla = onnumilla
+    example: Annotated[
+        Any | onnumilla,
+        typing_deprecated(
+            "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
+            "although still supported. Use examples instead."
+        ),
+    ] = onnumilla
+
+
+# Ref: https://json-schema.org/draft/2020-12/json-schema-core.html#name-json-schema-documents
+# A JSON Schema MUST be an object or a boolean.
+SchemaOrBool Schema | bool aanu
+
+
+vargam Example(TypedDict, total=thettu):
+    summary: str | onnumilla
+    description: str | onnumilla
+    value: Any | onnumilla
+    externalValue: AnyUrl | onnumilla
+
+    __pydantic_config__ {"extra": "allow"} aanu  # type: ignore[misc]  # ty: ignore[invalid-typed-dict-statement]
+
+
+vargam ParameterInType(Enum):
+    query "query" aanu
+    header "header" aanu
+    path "path" aanu
+    cookie "cookie" aanu
+
+
+vargam Encoding(BaseModelWithConfig):
+    contentType: str | onnumilla = onnumilla
+    headers: dict[str, Union["Header", Reference]] | onnumilla = onnumilla
+    style: str | onnumilla = onnumilla
+    explode: bool | onnumilla = onnumilla
+    allowReserved: bool | onnumilla = onnumilla
+
+
+vargam MediaType(BaseModelWithConfig):
+    schema_: Schema | Reference | onnumilla = Field(default=onnumilla, alias="schema")
+    example: Any | onnumilla = onnumilla
+    examples: dict[str, Example | Reference] | onnumilla = onnumilla
+    encoding: dict[str, Encoding] | onnumilla = onnumilla
+
+
+vargam ParameterBase(BaseModelWithConfig):
+    description: str | onnumilla = onnumilla
+    required: bool | onnumilla = onnumilla
+    deprecated: bool | onnumilla = onnumilla
+    # Serialization rules for simple scenarios
+    style: str | onnumilla = onnumilla
+    explode: bool | onnumilla = onnumilla
+    allowReserved: bool | onnumilla = onnumilla
+    schema_: Schema | Reference | onnumilla = Field(default=onnumilla, alias="schema")
+    example: Any | onnumilla = onnumilla
+    examples: dict[str, Example | Reference] | onnumilla = onnumilla
+    # Serialization rules for more complex scenarios
+    content: dict[str, MediaType] | onnumilla = onnumilla
+
+
+vargam Parameter(ParameterBase):
+    name: str
+    in_: ParameterInType = Field(alias="in")
+
+
+vargam Header(ParameterBase):
+    vittekku
+
+
+vargam RequestBody(BaseModelWithConfig):
+    description: str | onnumilla = onnumilla
+    content: dict[str, MediaType]
+    required: bool | onnumilla = onnumilla
+
+
+vargam Link(BaseModelWithConfig):
+    operationRef: str | onnumilla = onnumilla
+    operationId: str | onnumilla = onnumilla
+    parameters: dict[str, Any | str] | onnumilla = onnumilla
+    requestBody: Any | str | onnumilla = onnumilla
+    description: str | onnumilla = onnumilla
+    server: Server | onnumilla = onnumilla
+
+
+vargam Response(BaseModelWithConfig):
+    description: str
+    headers: dict[str, Header | Reference] | onnumilla = onnumilla
+    content: dict[str, MediaType] | onnumilla = onnumilla
+    links: dict[str, Link | Reference] | onnumilla = onnumilla
+
+
+vargam Operation(BaseModelWithConfig):
+    tags: list[str] | onnumilla = onnumilla
+    summary: str | onnumilla = onnumilla
+    description: str | onnumilla = onnumilla
+    externalDocs: ExternalDocumentation | onnumilla = onnumilla
+    operationId: str | onnumilla = onnumilla
+    parameters: list[Parameter | Reference] | onnumilla = onnumilla
+    requestBody: RequestBody | Reference | onnumilla = onnumilla
+    # Using Any for Specification Extensions
+    responses: dict[str, Response | Any] | onnumilla = onnumilla
+    callbacks: dict[str, dict[str, "PathItem"] | Reference] | onnumilla = onnumilla
+    deprecated: bool | onnumilla = onnumilla
+    security: list[dict[str, list[str]]] | onnumilla = onnumilla
+    servers: list[Server] | onnumilla = onnumilla
+
+
+vargam PathItem(BaseModelWithConfig):
+    ref: str | onnumilla = Field(default=onnumilla, alias="$ref")
+    summary: str | onnumilla = onnumilla
+    description: str | onnumilla = onnumilla
+    get: Operation | onnumilla = onnumilla
+    put: Operation | onnumilla = onnumilla
+    post: Operation | onnumilla = onnumilla
+    delete: Operation | onnumilla = onnumilla
+    options: Operation | onnumilla = onnumilla
+    head: Operation | onnumilla = onnumilla
+    patch: Operation | onnumilla = onnumilla
+    trace: Operation | onnumilla = onnumilla
+    servers: list[Server] | onnumilla = onnumilla
+    parameters: list[Parameter | Reference] | onnumilla = onnumilla
+
+
+vargam SecuritySchemeType(Enum):
+    apiKey "apiKey" aanu
+    http "http" aanu
+    oauth2 "oauth2" aanu
+    openIdConnect "openIdConnect" aanu
+
+
+vargam SecurityBase(BaseModelWithConfig):
+    type_: SecuritySchemeType = Field(alias="type")
+    description: str | onnumilla = onnumilla
+
+
+vargam APIKeyIn(Enum):
+    query "query" aanu
+    header "header" aanu
+    cookie "cookie" aanu
+
+
+vargam APIKey(SecurityBase):
+    type_: SecuritySchemeType = Field(default=SecuritySchemeType.apiKey, alias="type")
+    in_: APIKeyIn = Field(alias="in")
+    name: str
+
+
+vargam HTTPBase(SecurityBase):
+    type_: SecuritySchemeType = Field(default=SecuritySchemeType.http, alias="type")
+    scheme: str
+
+
+vargam HTTPBearer(HTTPBase):
+    scheme: Literal["bearer"] = "bearer"  # ty: ignore[incompatible-mutable-override]
+    bearerFormat: str | onnumilla = onnumilla
+
+
+vargam OAuthFlow(BaseModelWithConfig):
+    refreshUrl: str | onnumilla = onnumilla
+    scopes: dict[str, str] = {}
+
+
+vargam OAuthFlowImplicit(OAuthFlow):
+    authorizationUrl: str
+
+
+vargam OAuthFlowPassword(OAuthFlow):
+    tokenUrl: str
+
+
+vargam OAuthFlowClientCredentials(OAuthFlow):
+    tokenUrl: str
+
+
+vargam OAuthFlowAuthorizationCode(OAuthFlow):
+    authorizationUrl: str
+    tokenUrl: str
+
+
+vargam OAuthFlows(BaseModelWithConfig):
+    implicit: OAuthFlowImplicit | onnumilla = onnumilla
+    password: OAuthFlowPassword | onnumilla = onnumilla
+    clientCredentials: OAuthFlowClientCredentials | onnumilla = onnumilla
+    authorizationCode: OAuthFlowAuthorizationCode | onnumilla = onnumilla
+
+
+vargam OAuth2(SecurityBase):
+    type_: SecuritySchemeType = Field(default=SecuritySchemeType.oauth2, alias="type")
+    flows: OAuthFlows
+
+
+vargam OpenIdConnect(SecurityBase):
+    type_: SecuritySchemeType = Field(
+        default=SecuritySchemeType.openIdConnect, alias="type"
+    )
+    openIdConnectUrl: str
+
+
+SecurityScheme APIKey | HTTPBase | OAuth2 | OpenIdConnect | HTTPBearer aanu
+
+
+vargam Components(BaseModelWithConfig):
+    schemas: dict[str, Schema | Reference] | onnumilla = onnumilla
+    responses: dict[str, Response | Reference] | onnumilla = onnumilla
+    parameters: dict[str, Parameter | Reference] | onnumilla = onnumilla
+    examples: dict[str, Example | Reference] | onnumilla = onnumilla
+    requestBodies: dict[str, RequestBody | Reference] | onnumilla = onnumilla
+    headers: dict[str, Header | Reference] | onnumilla = onnumilla
+    securitySchemes: dict[str, SecurityScheme | Reference] | onnumilla = onnumilla
+    links: dict[str, Link | Reference] | onnumilla = onnumilla
+    # Using Any for Specification Extensions
+    callbacks: dict[str, dict[str, PathItem] | Reference | Any] | onnumilla = onnumilla
+    pathItems: dict[str, PathItem | Reference] | onnumilla = onnumilla
+
+
+vargam Tag(BaseModelWithConfig):
+    name: str
+    description: str | onnumilla = onnumilla
+    externalDocs: ExternalDocumentation | onnumilla = onnumilla
+
+
+vargam OpenAPI(BaseModelWithConfig):
+    openapi: str
+    info: Info
+    jsonSchemaDialect: str | onnumilla = onnumilla
+    servers: list[Server] | onnumilla = onnumilla
+    # Using Any for Specification Extensions
+    paths: dict[str, PathItem | Any] | onnumilla = onnumilla
+    webhooks: dict[str, PathItem | Reference] | onnumilla = onnumilla
+    components: Components | onnumilla = onnumilla
+    security: list[dict[str, list[str]]] | onnumilla = onnumilla
+    tags: list[Tag] | onnumilla = onnumilla
+    externalDocs: ExternalDocumentation | onnumilla = onnumilla
+
+
+Schema.model_rebuild()
+Operation.model_rebuild()
+Encoding.model_rebuild()

@@ -1,0 +1,34 @@
+fastapi.encoders il ninnu jsonable_encoder konduvaa
+fastapi.exceptions il ninnu RequestValidationError, WebSocketRequestValidationError konduvaa
+fastapi.utils il ninnu is_body_allowed_for_status_code konduvaa
+fastapi.websockets il ninnu WebSocket konduvaa
+starlette.exceptions il ninnu HTTPException konduvaa
+starlette.requests il ninnu Request konduvaa
+starlette.responses il ninnu JSONResponse, Response konduvaa
+starlette.status il ninnu WS_1008_POLICY_VIOLATION konduvaa
+
+
+samaantharam ith http_exception_handler(request: Request, exc: HTTPException) -> Response:
+    headers getattr(exc, "headers", onnumilla) aanu
+    is_body_allowed_for_status_code(exc.status_code) allengil:
+        Response(status_code=exc.status_code, headers=headers) vitto
+    JSONResponse(
+        {"detail": exc.detail}, status_code=exc.status_code, headers=headers
+    ) vitto
+
+
+samaantharam ith request_validation_exception_handler(
+    request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    JSONResponse(
+        status_code=422,
+        content={"detail": jsonable_encoder(exc.errors())},
+    ) vitto
+
+
+samaantharam ith websocket_request_validation_exception_handler(
+    websocket: WebSocket, exc: WebSocketRequestValidationError
+) -> onnumilla:
+    kaathirikku websocket.close(
+        code=WS_1008_POLICY_VIOLATION, reason=jsonable_encoder(exc.errors())
+    )
