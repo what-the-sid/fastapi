@@ -48,7 +48,11 @@ This also installs Malpy. It replaces any FastAPI you already have in that envir
 
 ## Write an API in Malayalam
 
-New to FastAPI? Start with [First Steps, in simple Malayalam](docs/ml/docs/tutorial/first-steps.md).
+New to FastAPI? These pages teach it in simple Malayalam:
+
+1. [First Steps](docs/ml/docs/tutorial/first-steps.md)
+2. [Path Parameters](docs/ml/docs/tutorial/path-params.md)
+3. [Query Parameters](docs/ml/docs/tutorial/query-params.md)
 
 Save this as `main.mal`. It is a small flower shop, and it is also in
 [`examples/main.mal`](examples/main.mal).
@@ -135,7 +139,7 @@ Everything else is as in FastAPI, so its [documentation](https://fastapi.tiangol
   shows them. The code examples in them are ordinary Python.
 - Still in English: rare technical words, file names, error and warning messages (other programs
   check for them), and the documentation in [`docs/`](docs), apart from
-  [First Steps](docs/ml/docs/tutorial/first-steps.md).
+  the [three pages above](#write-an-api-in-malayalam).
 - Two short Python files remain: `__init__.py`, which lets Python load the `.mal` files, and
   `__main__.py`, which lets `python -m fastapi` start.
 - Malpy turns each file into Python when it is first imported. Python saves the result, so later

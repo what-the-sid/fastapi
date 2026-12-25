@@ -393,3 +393,5 @@ ningalkk app idaam. Aa company yude guide nokkuka.
 
 Ini vere oru vilaasam cherthu nokku, udaaharanatthinu `@app.edukku("/peru")`. Server nirutthi veendum
 odikkaan marakkaruth.
+
+**Aduttath**: [Vilaasatthile parameters](path-params.md)
