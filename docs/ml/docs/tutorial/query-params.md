@@ -204,3 +204,5 @@ Ivide moonnu thirachil parameters und:
 | `niram: vaakku` | nirbandham |
 | `vidu: akkam = 0` | kodutthillenkil `0` |
 | `niram: vaakku \| onnumilla = onnumilla` | venamenkil maathram |
+
+**Aduttath**: [Chodyatthinte kaaryam](body.md)
