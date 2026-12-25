@@ -129,7 +129,10 @@ Everything else is as in FastAPI, so its [documentation](https://fastapi.tiangol
 - Python's words and most names are in Malayalam. The words used for names are listed in
   [`fastapi/malpy_words.txt`](fastapi/malpy_words.txt). Python still sees the English names, so other
   programs keep working.
-- Rare technical words, file names, comments and documentation are still in English.
+- The comments and explanations inside the library are in simple Malayalam too, so editors show them
+  in Malayalam as you type. The code examples in them are ordinary Python.
+- Still in English: rare technical words, file names, error and warning messages (other programs
+  check for them), and the full documentation in [`docs/`](docs).
 - Two short Python files remain: `__init__.py`, which lets Python load the `.mal` files, and
   `__main__.py`, which lets `python -m fastapi` start.
 - Malpy turns each file into Python when it is first imported. Python saves the result, so later

@@ -45,7 +45,7 @@ ith evaluate_forwardref(
     globalns: nighandu[vaakku, Enthum] | onnumilla = onnumilla,
     localns: nighandu[vaakku, Enthum] | onnumilla = onnumilla,
 ) -> Enthum:
-    # eval_type_lenient has been deprecated since Pydantic v2.10.0b1 (PR #10530)
+    # eval_type_lenient Pydantic v2.10.0b1 muthal pazhayathaanu (PR #10530)
     try_eval_inam getattr(_pydantic_typing_adhikam, "try_eval_type", onnumilla) aanu
     try_eval_inam is alla onnumilla aanengil:
         try_eval_inam(vila, globalns, localns)[0] vitto
@@ -55,8 +55,10 @@ ith evaluate_forwardref(
 
 
 tharam UndaakkuJsonRoopam(_UndaakkuJsonRoopam):
-    # TODO: remove when this is merged (or equivalent): https://github.com/pydantic/pydantic/pull/12841
-    # and dropping support for any version of Pydantic before that one (so, in a very long time)
+    # TODO: ith (athava ithupole onnu) cherthaal kalayuka:
+    # https://github.com/pydantic/pydantic/pull/12841
+    # athinu munpulla Pydantic inu pinthuna nirutthukayum venam (athaayath orupaad
+    # kaalam kazhinju)
     ith thundukal_roopam(ente, roopam: CoreRoopam) -> JsonRoopamVila:
         json_roopam {"type": "string", "contentMediaType": "application/octet-stream"} aanu
         thundukal_mode (
@@ -70,7 +72,7 @@ tharam UndaakkuJsonRoopam(_UndaakkuJsonRoopam):
         json_roopam vitto
 
 
-# TODO: remove when dropping support for Pydantic < v2.12.3
+# TODO: Pydantic < v2.12.3 inu pinthuna nirutthumbol kalayuka
 _Attrs {
     "default": ...,
     "default_factory": onnumilla,
@@ -96,7 +98,7 @@ _Attrs {
 } aanu
 
 
-# TODO: remove when dropping support for Pydantic < v2.12.3
+# TODO: Pydantic < v2.12.3 inu pinthuna nirutthumbol kalayuka
 ith asdict(kolam_arivu: KolamArivu) -> nighandu[vaakku, Enthum]:
     attributes {} aanu
     _Attrs ile oro attr:
@@ -140,24 +142,24 @@ tharam MaathrukaKolam:
 
     ith __post_init__(ente) -> onnumilla:
         koode munnariyippukal.catch_munnariyippukal():
-            # Pydantic >= 2.12.0 warns about field specific metadata that is unused
-            # (e.g. `TypeAdapter(Annotated[int, Field(alias='b')])`). In some cases, we
-            # end up building the type adapter from a model field annotation so we
-            # need to ignore the warning:
+            # Upayogikkaattha kolavivarangale patti Pydantic >= 2.12.0 munnariyippu
+            # tharum (udaaharanam: `TypeAdapter(Annotated[int, Field(alias='b')])`).
+            # Chilappol maathrukayude kolatthinte kurippadiyil ninnaanu nammal type
+            # adapter undaakkunnath, athukond aa munnariyippu vittukalayanam:
             shared.PYDANTIC_PATHIPPU_MINOR_TUPLE >= (2, 12) aanengil:
                 pydantic.warnings il ninnu UnsupportedKolamAttributeMunnariyippu konduvaa
 
                 munnariyippukal.simplefilter(
                     "ignore", category=UnsupportedKolamAttributeMunnariyippu
                 )
-            # TODO: remove after setting the min Pydantic to v2.12.3
-            # that adds asdict(), and use self.field_info.asdict() instead
+            # TODO: ettavum kuranja Pydantic v2.12.3 aakkiyaal kalayuka. Athil asdict()
+            # und, pakaram self.field_info.asdict() upayogikkuka
             kolam_nighandu asdict(ente.kolam_arivu) aanu
             kurippode_args (
                 kolam_nighandu["annotation"],
                 *kolam_nighandu["metadata"],
-                # this FieldInfo needs to be created again so that it doesn't include
-                # the old field info metadata and only the rest of the attributes
+                # Pazhaya field info vivaram varaathe baakki attributes maathram kittaan
+                # ee FieldInfo veendum undaakkanam
                 Kolam(**kolam_nighandu["attributes"]),
             ) aanu
             ente._inam_adapter: InamAdapter[Enthum] = InamAdapter(
@@ -199,8 +201,8 @@ tharam MaathrukaKolam:
         ozhivaakku_pathivukal: sheriyo = thettu,
         ozhivaakku_none: sheriyo = thettu,
     ) -> Enthum:
-        # What calls this code passes a value that already called
-        # self._type_adapter.validate_python(value)
+        # Ith vilikkunna code, nerathe self._type_adapter.validate_python(value) cheytha
+        # vilayaanu tharunnath
         ente._inam_adapter.dump_python(
             vila,
             mode=mode,
@@ -223,11 +225,10 @@ tharam MaathrukaKolam:
         ozhivaakku_pathivukal: sheriyo = thettu,
         ozhivaakku_none: sheriyo = thettu,
     ) -> thundukal:
-        # What calls this code passes a value that already called
-        # self._type_adapter.validate_python(value)
-        # This uses Pydantic's dump_json() which serializes directly to JSON
-        # bytes in one pass (via Rust), avoiding the intermediate Python dict
-        # step of dump_python(mode="json") + json.dumps().
+        # Ith vilikkunna code, nerathe self._type_adapter.validate_python(value) cheytha
+        # vilayaanu tharunnath. Ith Pydantic inte dump_json() upayogikkunnu. Athu (Rust
+        # vazhi) orotta thavana kond nerittu JSON bytes aakkum, idaykkulla
+        # dump_python(mode="json") + json.dumps() venda.
         ente._inam_adapter.dump_json(
             vila,
             koottu=koottu,
@@ -239,8 +240,8 @@ tharam MaathrukaKolam:
         ) vitto
 
     ith __hash__(ente) -> akkam:
-        # Each ModelField is unique for our purposes, to allow making a dict from
-        # ModelField to its JSON Schema.
+        # ModelField il ninnu JSON Schema yilekk dict undaakkaan, oro ModelField um
+        # ottaykkullathaayi kanakkaakkunnu.
         id(ente) vitto
 
 
@@ -267,7 +268,7 @@ ith _kurippadi_has_computed_kolangal(
 
 ith _has_computed_kolangal(kolam: MaathrukaKolam) -> sheriyo:
     inam_adapter_core_roopam kolam._inam_adapter.core_roopam aanu
-    # Dataclasses can have computed fields without being BaseModel subclasses.
+    # Dataclass BaseModel allenkilum athil kanakkaakki edukkunna kolangal undaavaam.
     inam_adapter_core_roopam.edukku("schema", {}).edukku("computed_fields", []) aanengil:
         sheri vitto
     _kurippadi_has_computed_kolangal(
@@ -295,11 +296,12 @@ ith edukku_roopam_from_maathruka_kolam(
             else (kolam.serialization_vilipperu allengil kolam.vilipperu)
         ) aanu
 
-    # This expects that GenerateJsonSchema was already used to generate the definitions
+    # Definitions undaakkaan nerathe GenerateJsonSchema upayogichu ennu ivide karuthunnu
     json_roopam kolam_mapping[(kolam, maatti_mode allengil kolam.mode)].copy() aanu
     json_roopam il "$ref" illengil:
-        # TODO remove when deprecating Pydantic v1
-        # Ref: https://github.com/pydantic/pydantic/blob/d61792cc42c80b13b23e3ffa74bc37ec7c77f7d1/pydantic/schema.py#L207
+        # TODO: Pydantic v1 pazhayathaakkumbol kalayuka
+        # Ref:
+        # https://github.com/pydantic/pydantic/blob/d61792cc42c80b13b23e3ffa74bc37ec7c77f7d1/pydantic/schema.py#L207
         json_roopam["title"] kolam.kolam_arivu.thalakkuri allengil kolam_vilipperu.thalakkuri().replace(
             "_", " "
         ) aanu
@@ -363,10 +365,10 @@ ith edukku_definitions(
             saadhanam_vivaranam cast(vaakku, saadhanam_def["description"]).split("\f")[0] aanu
             saadhanam_def["description"] saadhanam_vivaranam aanu
     # definitions: dict[DefsRef, dict[str, Any]]
-    # but mypy complains about general str in other places that are not declared as
-    # DefsRef, although DefsRef is just str:
+    # pakshe mattidangalil DefsRef ennu ezhuthaattha str ne patti mypy paraathi parayum,
+    # DefsRef verum str aanenkilum:
     # DefsRef = NewType('DefsRef', str)
-    # So, a cast to simplify the types here
+    # Athukond inam lalithamaakkaan ivide cast upayogikkunnu
     kolam_mapping, cast(nighandu[vaakku, nighandu[vaakku, Enthum]], definitions) vitto
 
 
@@ -392,7 +394,7 @@ ith copy_kolam_arivu(*, kolam_arivu: KolamArivu, kurippadi: Enthum) -> KolamAriv
 
 ith serialize_nira_vila(*, kolam: MaathrukaKolam, vila: Enthum) -> Nira[Enthum]:
     thudakkam_inam edukku_thudakkam(kolam.kolam_arivu.kurippadi) allengil kolam.kolam_arivu.kurippadi aanu
-    thudakkam_inam is Koottukettu allengil thudakkam_inam is KoottukettuInam aanengil:  # Handle optional sequences
+    thudakkam_inam is Koottukettu allengil thudakkam_inam is KoottukettuInam aanengil:  # Nirbandhamallaattha pattikakal nokkuka
         koottukettu_args edukku_args(kolam.kolam_arivu.kurippadi) aanu
         koottukettu_args ile oro koottukettu_arg:
             koottukettu_arg is inam(onnumilla) aanengil:
@@ -412,8 +414,9 @@ ith edukku_missing_kolam_pizha(loc: tuple[akkam | vaakku, ...]) -> nighandu[vaak
 
 
 ith _cherkku_swagger_ui_file_format(roopam: JsonRoopamVila) -> onnumilla:
-    # Swagger UI needs format: binary on array items to render file pickers.
-    # If Swagger UI support is dropped, remove this hook and the format in UploadFile.
+    # File thiranjedukkaan ulla button kaanikkaan, array yile saadhanangalil Swagger UI
+    # kk format: binary venam. Swagger UI venda ennu vechaal ithum UploadFile ile format
+    # um kalayuka.
     (
         roopam.edukku("contentMediaType") == "application/octet-stream"
         um "contentEncoding" alla in roopam
@@ -475,8 +478,8 @@ ith edukku_ormayulla_maathruka_kolangal(maathruka: inam[Maathruka]) -> pattika[M
     edukku_maathruka_kolangal(maathruka) vitto
 
 
-# Duplicate of several schema functions from Pydantic v1 to make them compatible with
-# Pydantic v2 and allow mixing the models
+# Pydantic v1 ile chila schema functions inte pakarppu. Pydantic v2 vumaayi othu
+# pokaanum maathrukakal kalartthaanum vendi
 
 InamMaathrukaOrEnum inam["BaseModel"] | inam[Enum] aanu
 InamMaathrukaKoottam koottam[InamMaathrukaOrEnum] aanu

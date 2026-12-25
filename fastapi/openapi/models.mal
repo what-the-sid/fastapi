@@ -119,8 +119,9 @@ RoopamInam Literal[
 
 
 tharam Roopam(AditharaMaathrukaWithConfig):
-    # Ref: JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-core.html#name-the-json-schema-core-vocabu
-    # Core Vocabulary
+    # Ref: JSON Schema 2020-12:
+    # https://json-schema.org/draft/2020-12/json-schema-core.html#name-the-json-schema-core-vocabu
+    # Adisthaana vaakkukal (Core Vocabulary)
     roopam_: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$schema")
     vocabulary: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$vocabulary")
     id: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$id")
@@ -130,8 +131,9 @@ tharam Roopam(AditharaMaathrukaWithConfig):
     dynamicRef: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$dynamicRef")
     defs: nighandu[vaakku, "SchemaOrBool"] | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$defs")
     comment: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$comment")
-    # Ref: JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-core.html#name-a-vocabulary-for-applying-s
-    # A Vocabulary for Applying Subschemas
+    # Ref: JSON Schema 2020-12:
+    # https://json-schema.org/draft/2020-12/json-schema-core.html#name-a-vocabulary-for-applying-s
+    # Ullile roopangal cherkkaanulla vaakkukal
     allOf: pattika["SchemaOrBool"] | onnumilla = onnumilla
     enthumOf: pattika["SchemaOrBool"] | onnumilla = onnumilla
     oneOf: pattika["SchemaOrBool"] | onnumilla = onnumilla
@@ -149,8 +151,9 @@ tharam Roopam(AditharaMaathrukaWithConfig):
     propertyPerukal: Ishtam["SchemaOrBool"] = onnumilla
     unevaluatedSaadhanangal: Ishtam["SchemaOrBool"] = onnumilla
     unevaluatedProperties: Ishtam["SchemaOrBool"] = onnumilla
-    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-structural
-    # A Vocabulary for Structural Validation
+    # Ref: JSON Schema Validation 2020-12:
+    # https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-structural
+    # Ghadana parishodhikkaanulla vaakkukal
     inam: RoopamInam | pattika[RoopamInam] | onnumilla = onnumilla
     enum: pattika[Enthum] | onnumilla = onnumilla
     const: Enthum | onnumilla = onnumilla
@@ -171,16 +174,19 @@ tharam Roopam(AditharaMaathrukaWithConfig):
     kuranjaProperties: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
     nirbandham: pattika[vaakku] | onnumilla = onnumilla
     dependentNirbandham: nighandu[vaakku, koottam[vaakku]] | onnumilla = onnumilla
-    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-vocabularies-for-semantic-c
-    # Vocabularies for Semantic Content With "format"
+    # Ref: JSON Schema Validation 2020-12:
+    # https://json-schema.org/draft/2020-12/json-schema-validation.html#name-vocabularies-for-semantic-c
+    # "format" kond ullatakkatthinte artham parayaanulla vaakkukal
     format: vaakku | onnumilla = onnumilla
-    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-the-conten
-    # A Vocabulary for the Contents of String-Encoded Data
+    # Ref: JSON Schema Validation 2020-12:
+    # https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-the-conten
+    # Vaakkaakki maattiya vivaratthinte ullatakkam parayaanulla vaakkukal
     ullatakkamEncoding: vaakku | onnumilla = onnumilla
     ullatakkamMediaInam: vaakku | onnumilla = onnumilla
     ullatakkamRoopam: Ishtam["SchemaOrBool"] = onnumilla
-    # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-basic-meta
-    # A Vocabulary for Basic Meta-Data Annotations
+    # Ref: JSON Schema Validation 2020-12:
+    # https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-basic-meta
+    # Adisthaana vivarana kurippukalkkulla vaakkukal
     thalakkuri: vaakku | onnumilla = onnumilla
     vivaranam: vaakku | onnumilla = onnumilla
     pathivu: Enthum | onnumilla = onnumilla
@@ -188,8 +194,9 @@ tharam Roopam(AditharaMaathrukaWithConfig):
     vaayikkuOnly: sheriyo | onnumilla = onnumilla
     ezhuthivekkuOnly: sheriyo | onnumilla = onnumilla
     udaaharanangal: pattika[Enthum] | onnumilla = onnumilla
-    # Ref: OpenAPI 3.1.0: https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#schema-object
-    # Schema Object
+    # Ref: OpenAPI 3.1.0:
+    # https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#schema-object
+    # Schema object (roopam)
     discriminator: Discriminator | onnumilla = onnumilla
     xml: XML | onnumilla = onnumilla
     externalKurippukal: ExternalDocumentation | onnumilla = onnumilla
@@ -202,8 +209,9 @@ tharam Roopam(AditharaMaathrukaWithConfig):
     ] = onnumilla
 
 
-# Ref: https://json-schema.org/draft/2020-12/json-schema-core.html#name-json-schema-documents
-# A JSON Schema MUST be an object or a boolean.
+# Ref:
+# https://json-schema.org/draft/2020-12/json-schema-core.html#name-json-schema-documents
+# JSON Schema oru object o boolean o AAVANAM.
 RoopamOrSheriyo Roopam | sheriyo aanu
 
 
@@ -242,14 +250,14 @@ tharam TharavakaAdithara(AditharaMaathrukaWithConfig):
     vivaranam: vaakku | onnumilla = onnumilla
     nirbandham: sheriyo | onnumilla = onnumilla
     pazhayathu: sheriyo | onnumilla = onnumilla
-    # Serialization rules for simple scenarios
+    # Lalithamaaya saahacharyangalil JSON aakkaanulla niyamangal
     style: vaakku | onnumilla = onnumilla
     explode: sheriyo | onnumilla = onnumilla
     anuvadikkuReserved: sheriyo | onnumilla = onnumilla
     roopam_: Roopam | Reference | onnumilla = Kolam(pathivu=onnumilla, vilipperu="schema")
     udaaharanam: Enthum | onnumilla = onnumilla
     udaaharanangal: nighandu[vaakku, Udaaharanam | Reference] | onnumilla = onnumilla
-    # Serialization rules for more complex scenarios
+    # Kuzhanja saahacharyangalil JSON aakkaanulla niyamangal
     ullatakkam: nighandu[vaakku, MediaInam] | onnumilla = onnumilla
 
 
@@ -292,7 +300,7 @@ tharam Joli(AditharaMaathrukaWithConfig):
     joliId: vaakku | onnumilla = onnumilla
     tharavakakal: pattika[Tharavaka | Reference] | onnumilla = onnumilla
     chodyamKaaryam: ChodyamKaaryam | Reference | onnumilla = onnumilla
-    # Using Any for Specification Extensions
+    # Specification Extensions inu Any upayogikkunnu
     utharangal: nighandu[vaakku, Utharam | Enthum] | onnumilla = onnumilla
     thirichuvilikal: nighandu[vaakku, nighandu[vaakku, "PathItem"] | Reference] | onnumilla = onnumilla
     pazhayathu: sheriyo | onnumilla = onnumilla
@@ -403,7 +411,7 @@ tharam Components(AditharaMaathrukaWithConfig):
     thalakkettukal: nighandu[vaakku, Thalakkettu | Reference] | onnumilla = onnumilla
     surakshaSchemes: nighandu[vaakku, SurakshaReethi | Reference] | onnumilla = onnumilla
     links: nighandu[vaakku, Link | Reference] | onnumilla = onnumilla
-    # Using Any for Specification Extensions
+    # Specification Extensions inu Any upayogikkunnu
     thirichuvilikal: nighandu[vaakku, nighandu[vaakku, VilaasamSaadhanam] | Reference | Enthum] | onnumilla = onnumilla
     vilaasamSaadhanangal: nighandu[vaakku, VilaasamSaadhanam | Reference] | onnumilla = onnumilla
 
@@ -419,7 +427,7 @@ tharam ThurakkuAPI(AditharaMaathrukaWithConfig):
     arivu: Arivu
     jsonRoopamDialect: vaakku | onnumilla = onnumilla
     servers: pattika[Server] | onnumilla = onnumilla
-    # Using Any for Specification Extensions
+    # Specification Extensions inu Any upayogikkunnu
     paths: nighandu[vaakku, VilaasamSaadhanam | Enthum] | onnumilla = onnumilla
     webhooks: nighandu[vaakku, VilaasamSaadhanam | Reference] | onnumilla = onnumilla
     components: Components | onnumilla = onnumilla

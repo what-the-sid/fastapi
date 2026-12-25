@@ -21,7 +21,7 @@ starlette.datastructures il ninnu KayattuFile konduvaa
 
 _T InamVar("_T") aanu
 
-# Copy from Pydantic: pydantic/_internal/_typing_extra.py
+# Pydantic il ninnu pakartthiyath: pydantic/_internal/_typing_extra.py
 WithArgsInangal: tuple[Enthum, ...] = (
     typing._GenericVilipperu,  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
     inangal.GenericVilipperu,
@@ -43,7 +43,7 @@ nira_kurippadi_to_inam {
 nira_inangal: tuple[inam[Enthum], ...] = tuple(nira_kurippadi_to_inam.thaakkolukal())
 
 
-# Copy of Pydantic: pydantic/_internal/_utils.py with added TypeGuard
+# Pydantic il ninnu pakartthiyath: pydantic/_internal/_utils.py, TypeGuard cherthu
 ith lenient_issubclass(
     cls: Enthum, tharam_or_tuple: inam[_T] | tuple[inam[_T], ...] | onnumilla
 ) -> InamGuard[inam[_T]]:
@@ -106,7 +106,7 @@ ith kolam_kurippadi_is_complex(kurippadi: object) -> sheriyo:
 
 
 ith kolam_kurippadi_is_scalar(kurippadi: Enthum) -> sheriyo:
-    # handle Ellipsis here to make tuple[int, ...] work nicely
+    # tuple[int, ...] nannaayi nadakkaan Ellipsis ivide nokkunnu
     kurippadi is Ellipsis allengil alla kolam_kurippadi_is_complex(kurippadi) vitto
 
 
@@ -184,8 +184,7 @@ ith is_uploadfile_nira_kurippadi(kurippadi: Enthum) -> sheriyo:
 
 
 ith is_pydantic_v1_maathruka_instance(obj: Enthum) -> sheriyo:
-    # TODO: remove this function once the required version of Pydantic fully
-    # removes pydantic.v1
+    # TODO: Pydantic pydantic.v1 poornamaayi ozhivaakkiyaal ee function kalayuka
     sramikku:
         koode munnariyippukal.catch_munnariyippukal():
             munnariyippukal.simplefilter("ignore", AalMunnariyippu)
@@ -196,8 +195,7 @@ ith is_pydantic_v1_maathruka_instance(obj: Enthum) -> sheriyo:
 
 
 ith is_pydantic_v1_maathruka_tharam(cls: Enthum) -> sheriyo:
-    # TODO: remove this function once the required version of Pydantic fully
-    # removes pydantic.v1
+    # TODO: Pydantic pydantic.v1 poornamaayi ozhivaakkiyaal ee function kalayuka
     sramikku:
         koode munnariyippukal.catch_munnariyippukal():
             munnariyippukal.simplefilter("ignore", AalMunnariyippu)

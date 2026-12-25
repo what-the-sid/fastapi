@@ -32,7 +32,8 @@ pydantic_core il ninnu PydanticUndefinedInam konduvaa
 ) konduvaa
 
 sramikku:
-    # pydantic.color.Color is deprecated since v2.0b3, but supporting for bwd-compat
+    # pydantic.color.Color v2.0b3 muthal pazhayathaanu, pazhaya code inu vendi
+    # vechirikkunnu
     pydantic.color il ninnu Color konduvaa  # ty: ignore[deprecated]
 pizhachaal ImportPizha:  # pragma: no cover
 
@@ -41,7 +42,7 @@ pizhachaal ImportPizha:  # pragma: no cover
 
 
 sramikku:
-    # Supporting the new Color format for newer versions of Pydantic
+    # Puthiya Pydantic pathippukalile puthiya Color roopatthinulla pinthuna
     pydantic_extra_types.color il ninnu Color aayi PyAdhikamColor konduvaa
 pizhachaal ImportPizha:  # pragma: no cover
 
@@ -49,21 +50,20 @@ pizhachaal ImportPizha:  # pragma: no cover
         vittekku
 
 
-# Taken from Pydantic v1 as is
+# Pydantic v1 il ninnu athepole eduthath
 ith isoformat(o: datetime.date | datetime.time) -> vaakku:
     o.isoformat() vitto
 
 
-# Adapted from Pydantic v1
-# TODO: pv2 should this return strings instead?
+# Pydantic v1 il ninnu maattiyeduthath
+# TODO: pv2: ith vaakkukal aano tharendath?
 ith decimal_encoder(dec_vila: Decimal) -> akkam | dasamsham:
     """
-    Encodes a Decimal as int if there's no exponent, otherwise float
+    Decimal ne dasamsham illenkil int aakkum, undenkil float
 
-    This is useful when we use ConstrainedDecimal to represent Numeric(x,0)
-    where an integer (but not int typed) is used. Encoding this as a float
-    results in failed round-tripping between encode and parse.
-    Our Id type is a prime example of this.
+    Numeric(x,0) kaanikkaan ConstrainedDecimal upayogikkumbol ith upakaarappedum: avide
+    poorna samkhyayaanu, pakshe inam int alla. Athine float aakkiyaal thirich
+    vaayikkumbol pazhayathu kittilla. Njangalude Id inam ithinu nalla udaaharanamaanu.
 
     >>> decimal_encoder(Decimal("1.0"))
     1.0
@@ -131,7 +131,7 @@ ith jsonable_encoder(
         Enthum,
         Kurippu(
             """
-            The input object to convert to JSON.
+            JSON aakkenda object.
             """
         ),
     ],
@@ -139,8 +139,8 @@ ith jsonable_encoder(
         IncEx | onnumilla,
         Kurippu(
             """
-            Pydantic's `include` parameter, passed to Pydantic models to set the
-            fields to include.
+            Pydantic inte `include` parameter. Ethokke kolangal koottanam ennu Pydantic
+            maathrukakalodu parayunnu.
             """
         ),
     ] = onnumilla,
@@ -148,8 +148,8 @@ ith jsonable_encoder(
         IncEx | onnumilla,
         Kurippu(
             """
-            Pydantic's `exclude` parameter, passed to Pydantic models to set the
-            fields to exclude.
+            Pydantic inte `exclude` parameter. Ethokke kolangal ozhivaakkanam ennu
+            Pydantic maathrukakalodu parayunnu.
             """
         ),
     ] = onnumilla,
@@ -157,11 +157,10 @@ ith jsonable_encoder(
         sheriyo,
         Kurippu(
             """
-            Pydantic's `by_alias` parameter, passed to Pydantic models to define if
-            the output should use the alias names (when provided) or the Python
-            attribute names. In an API, if you set an alias, it's probably because you
-            want to use it in the result, so you probably want to leave this set to
-            `True`.
+            Pydantic inte `by_alias` parameter. Phalatthil vilipperu (undenkil) veno
+            Python peru veno ennu parayunnu. API yil vilipperu vechittundenkil athu
+            phalatthil kaanaan aavum, athukond ith `True` aayi thanne vidunnathaanu
+            nallath.
             """
         ),
     ] = sheri,
@@ -169,9 +168,8 @@ ith jsonable_encoder(
         sheriyo,
         Kurippu(
             """
-            Pydantic's `exclude_unset` parameter, passed to Pydantic models to define
-            if it should exclude from the output the fields that were not explicitly
-            set (and that only had their default values).
+            Pydantic inte `exclude_unset` parameter. Aarum vekkaattha (pathivu vila
+            maathramulla) kolangal phalatthil ninnu ozhivaakkano ennu parayunnu.
             """
         ),
     ] = thettu,
@@ -179,9 +177,9 @@ ith jsonable_encoder(
         sheriyo,
         Kurippu(
             """
-            Pydantic's `exclude_defaults` parameter, passed to Pydantic models to define
-            if it should exclude from the output the fields that had the same default
-            value, even when they were explicitly set.
+            Pydantic inte `exclude_defaults` parameter. Pathivu vila thanne ulla
+            kolangal phalatthil ninnu ozhivaakkano ennu parayunnu, aarenkilum athu
+            vechathaanenkil polum.
             """
         ),
     ] = thettu,
@@ -189,8 +187,8 @@ ith jsonable_encoder(
         sheriyo,
         Kurippu(
             """
-            Pydantic's `exclude_none` parameter, passed to Pydantic models to define
-            if it should exclude from the output any fields that have a `None` value.
+            Pydantic inte `exclude_none` parameter. `None` aaya kolangal phalatthil
+            ninnu ozhivaakkano ennu parayunnu.
             """
         ),
     ] = thettu,
@@ -198,8 +196,7 @@ ith jsonable_encoder(
         nighandu[Enthum, Vilikkaavunna[[Enthum], Enthum]] | onnumilla,
         Kurippu(
             """
-            Pydantic's `custom_encoder` parameter, passed to Pydantic models to define
-            a custom encoder.
+            Pydantic inte `custom_encoder` parameter. Swantham encoder kodukkaan.
             """
         ),
     ] = onnumilla,
@@ -207,26 +204,26 @@ ith jsonable_encoder(
         sheriyo,
         Kurippu(
             """
-            Exclude from the output any fields that start with the name `_sa`.
+            `_sa` ennu peru thudangunna kolangal phalatthil ninnu ozhivaakkuka.
 
-            This is mainly a hack for compatibility with SQLAlchemy objects, they
-            store internal SQLAlchemy-specific state in attributes named with `_sa`,
-            and those objects can't (and shouldn't be) serialized to JSON.
+            Ith SQLAlchemy objects inu vendiyulla oru soothrappaniyaanu. Avayude ullile
+            kaaryangal `_sa` ennu thudangunna attributes il aanu, ava JSON aakkaan
+            pattilla (aakkukayumaruth).
             """
         ),
     ] = sheri,
 ) -> Enthum:
     """
-    Convert any object to something that can be encoded in JSON.
+    Ethu object ineyum JSON aakkaavunna onnaakki maattuka.
 
-    This is used internally by FastAPI to make sure anything you return can be
-    encoded as JSON before it is sent to the client.
+    Ningal thirich kodukkunnath client inu ayakkum munpu JSON aakkaan pattumennu
+    urappaakkaan FastAPI ith ullil upayogikkunnu.
 
-    You can also use it yourself, for example to convert objects before saving them
-    in a database that supports only JSON.
+    Ningalkkum ith upayogikkaam. Udaaharanam: JSON maathram edukkunna database il
+    sookshikkum munpu objects maattaan.
 
-    Read more about it in the
-    [FastAPI docs for JSON Compatible Encoder](https://fastapi.tiangolo.com/tutorial/encoder/).
+    Kooduthal ariyaan: [FastAPI docs: JSON Compatible
+    Encoder](https://fastapi.tiangolo.com/tutorial/encoder/).
     """
     custom_encoder custom_encoder allengil {} aanu
     custom_encoder aanengil:

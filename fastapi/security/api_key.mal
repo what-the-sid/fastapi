@@ -30,13 +30,13 @@ tharam APIThaakkolAdithara(SurakshaAdithara):
 
     ith make_not_authenticated_pizha(ente) -> HTTPKuzhappam:
         """
-        The WWW-Authenticate header is not standardized for API Key authentication but
-        the HTTP specification requires that an error of 401 "Unauthorized" must
-        include a WWW-Authenticate header.
+        API Key kk vendi WWW-Authenticate thalakkettu engane venam ennu niyamamilla.
+        Pakshe 401 "Unauthorized" pizhayil WWW-Authenticate thalakkettu
+        nirbandhamaanennu HTTP niyamam parayunnu.
 
         Ref: https://datatracker.ietf.org/doc/html/rfc9110#name-401-unauthorized
 
-        For this, this method sends a custom challenge `APIKey`.
+        Athukond ee method `APIKey` enna swantham challenge ayakkunnu.
         """
         HTTPKuzhappam(
             avastha_code=HTTP_401_UNAUTHORIZED,
@@ -54,20 +54,19 @@ tharam APIThaakkolAdithara(SurakshaAdithara):
 
 tharam APIThaakkolThirachil(APIThaakkolAdithara):
     """
-    API key authentication using a query parameter.
+    Thirachil (query) parameter il API key vech aale thiricchariyuka.
 
-    This defines the name of the query parameter that should be provided in the request
-    with the API key and integrates that into the OpenAPI documentation. It extracts
-    the key value sent in the query parameter automatically and provides it as the
-    dependency result. But it doesn't define how to send that API key to the client.
+    API key ethu thirachil parameter il varanam ennu ith parayunnu, athu OpenAPI docs
+    ilum cherkkum. Chodyatthil ninnu key thaniye eduth aavashyatthinte phalamaayi
+    tharum. Pakshe aa API key client inu engane etthikkanam ennu ith parayunnilla.
 
-    ## Usage
+    ## Upayogam
 
-    Create an instance object and use that object as the dependency in `Depends()`.
+    Oru object undaakki, athu `Depends()` il aavashyamaayi upayogikkuka.
 
-    The dependency result will be a string containing the key value.
+    Aavashyatthinte phalam key ulla oru vaakku aayirikkum.
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from fastapi import Depends, FastAPI
@@ -89,15 +88,15 @@ tharam APIThaakkolThirachil(APIThaakkolAdithara):
         *,
         peru: Kurippode[
             vaakku,
-            Kurippu("Query parameter name."),
+            Kurippu("Thirachil parameter inte peru."),
         ],
         reethi_peru: Kurippode[
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme name.
+                Suraksha reethiyude peru.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -105,9 +104,9 @@ tharam APIThaakkolThirachil(APIThaakkolAdithara):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme description.
+                Suraksha reethiyude vivaranam.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -115,18 +114,16 @@ tharam APIThaakkolThirachil(APIThaakkolAdithara):
             sheriyo,
             Kurippu(
                 """
-                By default, if the query parameter is not provided, `APIKeyQuery` will
-                automatically cancel the request and send the client an error.
+                Thirachil parameter thannillenkil, pathivaayi `APIKeyQuery` chodyam
+                thaniye nirutthi client inu pizha ayakkum.
 
-                If `auto_error` is set to `False`, when the query parameter is not
-                available, instead of erroring out, the dependency result will be
-                `None`.
+                `auto_error` `False` aanenkil, thirachil parameter illaatthappol pizha
+                varilla, aavashyatthinte phalam `None` aakum.
 
-                This is useful when you want to have optional authentication.
+                Aale thiricchariyunnath nirbandhamallaatthappol ith upakaarappedum.
 
-                It is also useful when you want to have authentication that can be
-                provided in one of multiple optional ways (for example, in a query
-                parameter or in an HTTP Bearer token).
+                Pala vazhikalil ethenkilum onniloode aale thiricchariyaanum ith kollaam
+                (udaaharanam: thirachil parameter il athava HTTP Bearer token il).
                 """
             ),
         ] = sheri,
@@ -146,20 +143,19 @@ tharam APIThaakkolThirachil(APIThaakkolAdithara):
 
 tharam APIThaakkolThalakkettu(APIThaakkolAdithara):
     """
-    API key authentication using a header.
+    Thalakkettil (header) API key vech aale thiricchariyuka.
 
-    This defines the name of the header that should be provided in the request with
-    the API key and integrates that into the OpenAPI documentation. It extracts
-    the key value sent in the header automatically and provides it as the dependency
-    result. But it doesn't define how to send that key to the client.
+    API key ethu thalakkettil varanam ennu ith parayunnu, athu OpenAPI docs ilum
+    cherkkum. Chodyatthil ninnu key thaniye eduth aavashyatthinte phalamaayi tharum.
+    Pakshe aa key client inu engane etthikkanam ennu ith parayunnilla.
 
-    ## Usage
+    ## Upayogam
 
-    Create an instance object and use that object as the dependency in `Depends()`.
+    Oru object undaakki, athu `Depends()` il aavashyamaayi upayogikkuka.
 
-    The dependency result will be a string containing the key value.
+    Aavashyatthinte phalam key ulla oru vaakku aayirikkum.
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from fastapi import Depends, FastAPI
@@ -179,14 +175,14 @@ tharam APIThaakkolThalakkettu(APIThaakkolAdithara):
     ith __init__(
         ente,
         *,
-        peru: Kurippode[vaakku, Kurippu("Header name.")],
+        peru: Kurippode[vaakku, Kurippu("Thalakkettinte peru.")],
         reethi_peru: Kurippode[
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme name.
+                Suraksha reethiyude peru.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -194,9 +190,9 @@ tharam APIThaakkolThalakkettu(APIThaakkolAdithara):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme description.
+                Suraksha reethiyude vivaranam.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -204,17 +200,16 @@ tharam APIThaakkolThalakkettu(APIThaakkolAdithara):
             sheriyo,
             Kurippu(
                 """
-                By default, if the header is not provided, `APIKeyHeader` will
-                automatically cancel the request and send the client an error.
+                Thalakkettu thannillenkil, pathivaayi `APIKeyHeader` chodyam thaniye
+                nirutthi client inu pizha ayakkum.
 
-                If `auto_error` is set to `False`, when the header is not available,
-                instead of erroring out, the dependency result will be `None`.
+                `auto_error` `False` aanenkil, thalakkettu illaatthappol pizha varilla,
+                aavashyatthinte phalam `None` aakum.
 
-                This is useful when you want to have optional authentication.
+                Aale thiricchariyunnath nirbandhamallaatthappol ith upakaarappedum.
 
-                It is also useful when you want to have authentication that can be
-                provided in one of multiple optional ways (for example, in a header or
-                in an HTTP Bearer token).
+                Pala vazhikalil ethenkilum onniloode aale thiricchariyaanum ith kollaam
+                (udaaharanam: thalakkettil athava HTTP Bearer token il).
                 """
             ),
         ] = sheri,
@@ -234,20 +229,19 @@ tharam APIThaakkolThalakkettu(APIThaakkolAdithara):
 
 tharam APIThaakkolCookie(APIThaakkolAdithara):
     """
-    API key authentication using a cookie.
+    Cookie yil API key vech aale thiricchariyuka.
 
-    This defines the name of the cookie that should be provided in the request with
-    the API key and integrates that into the OpenAPI documentation. It extracts
-    the key value sent in the cookie automatically and provides it as the dependency
-    result. But it doesn't define how to set that cookie.
+    API key ethu cookie yil varanam ennu ith parayunnu, athu OpenAPI docs ilum cherkkum.
+    Chodyatthil ninnu key thaniye eduth aavashyatthinte phalamaayi tharum. Pakshe aa
+    cookie engane vekkanam ennu ith parayunnilla.
 
-    ## Usage
+    ## Upayogam
 
-    Create an instance object and use that object as the dependency in `Depends()`.
+    Oru object undaakki, athu `Depends()` il aavashyamaayi upayogikkuka.
 
-    The dependency result will be a string containing the key value.
+    Aavashyatthinte phalam key ulla oru vaakku aayirikkum.
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from fastapi import Depends, FastAPI
@@ -267,14 +261,14 @@ tharam APIThaakkolCookie(APIThaakkolAdithara):
     ith __init__(
         ente,
         *,
-        peru: Kurippode[vaakku, Kurippu("Cookie name.")],
+        peru: Kurippode[vaakku, Kurippu("Cookie yude peru.")],
         reethi_peru: Kurippode[
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme name.
+                Suraksha reethiyude peru.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -282,9 +276,9 @@ tharam APIThaakkolCookie(APIThaakkolAdithara):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme description.
+                Suraksha reethiyude vivaranam.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -292,17 +286,16 @@ tharam APIThaakkolCookie(APIThaakkolAdithara):
             sheriyo,
             Kurippu(
                 """
-                By default, if the cookie is not provided, `APIKeyCookie` will
-                automatically cancel the request and send the client an error.
+                Cookie thannillenkil, pathivaayi `APIKeyCookie` chodyam thaniye nirutthi
+                client inu pizha ayakkum.
 
-                If `auto_error` is set to `False`, when the cookie is not available,
-                instead of erroring out, the dependency result will be `None`.
+                `auto_error` `False` aanenkil, cookie illaatthappol pizha varilla,
+                aavashyatthinte phalam `None` aakum.
 
-                This is useful when you want to have optional authentication.
+                Aale thiricchariyunnath nirbandhamallaatthappol ith upakaarappedum.
 
-                It is also useful when you want to have authentication that can be
-                provided in one of multiple optional ways (for example, in a cookie or
-                in an HTTP Bearer token).
+                Pala vazhikalil ethenkilum onniloode aale thiricchariyaanum ith kollaam
+                (udaaharanam: cookie yil athava HTTP Bearer token il).
                 """
             ),
         ] = sheri,

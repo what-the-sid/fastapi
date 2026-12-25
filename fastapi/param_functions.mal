@@ -16,10 +16,10 @@ ith Vilaasam(  # noqa: N802
         Enthum,
         Kurippu(
             """
-            Default value if the parameter field is not set.
+            Vila thannillenkil upayogikkenda pathivu vila.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = ...,
@@ -28,10 +28,10 @@ ith Vilaasam(  # noqa: N802
         Vilikkaavunna[[], Enthum] | onnumilla,
         Kurippu(
             """
-            A callable to generate the default value.
+            Pathivu vila undaakkunna function.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = _Vekkaatha,
@@ -39,11 +39,11 @@ ith Vilaasam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            An alternative name for the parameter field.
+            Ee parameter inu vere oru peru (vilipperu).
 
-            This will be used to extract the data and for the generated OpenAPI.
-            It is particularly useful when you can't use the name you want because it
-            is a Python reserved keyword or similar.
+            Vivaram edukkaanum OpenAPI undaakkaanum ee peru upayogikkum. Python il
+            upayogikkaan pattaattha peru (keyword polullava) vendi varumbol ith
+            upakaarappedum.
             """
         ),
     ] = _Vekkaatha,
@@ -51,7 +51,8 @@ ith Vilaasam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Priority of the alias. This affects whether an alias generator is used.
+            Vilipperinte munganana. Vilipperu thaniye undaakkunnath upayogikkano ennath
+            ith theerumaanikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -59,8 +60,8 @@ ith Vilaasam(  # noqa: N802
         vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
         Kurippu(
             """
-            'Whitelist' validation step. The parameter field will be the single one
-            allowed by the alias or set of aliases defined.
+            Anuvadikkunna peru parayunna parishodhana. Ee vilipperu athava vilipperukal
+            maathrame anuvadikku.
             """
         ),
     ] = _Vekkaatha,
@@ -68,9 +69,8 @@ ith Vilaasam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            'Blacklist' validation step. The vanilla parameter field will be the
-            single one of the alias' or set of aliases' fields and all the other
-            fields will be ignored at serialization time.
+            Ozhivaakkunna peru parayunna parishodhana. Vilipperile kolam maathram
+            edukkum; JSON aakkumbol mattu kolangal vittukalayum.
             """
         ),
     ] = _Vekkaatha,
@@ -78,10 +78,10 @@ ith Vilaasam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable title.
+            Manushyarkk vaayikkaavunna thalakkuri.
 
-            Read more about it in the
-            [FastAPI docs for Path Parameters and Numeric Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata)
+            Kooduthal ariyaan: [FastAPI docs: Path Parameters and Numeric
+            Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata)
             """
         ),
     ] = _Vekkaatha,
@@ -89,7 +89,7 @@ ith Vilaasam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable description.
+            Manushyarkk vaayikkaavunna vivaranam.
             """
         ),
     ] = _Vekkaatha,
@@ -97,11 +97,11 @@ ith Vilaasam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than. If set, value must be greater than this. Only applicable to
-            numbers.
+            Ithinekkaal valuth. Kodutthaal, vila ithinekkaal valuthaavanam. Samkhyakalkk
+            maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -109,11 +109,11 @@ ith Vilaasam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than or equal. If set, value must be greater than or equal to
-            this. Only applicable to numbers.
+            Ithinu thulyamo valutho. Kodutthaal, vila ithinu thulyamo valutho aavanam.
+            Samkhyakalkk maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -121,10 +121,11 @@ ith Vilaasam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than. If set, value must be less than this. Only applicable to numbers.
+            Ithinekkaal cheruth. Kodutthaal, vila ithinekkaal cheruthaavanam.
+            Samkhyakalkk maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -132,11 +133,11 @@ ith Vilaasam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than or equal. If set, value must be less than or equal to this.
-            Only applicable to numbers.
+            Ithinu thulyamo cherutho. Kodutthaal, vila ithinu thulyamo cherutho aavanam.
+            Samkhyakalkk maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -144,7 +145,7 @@ ith Vilaasam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Minimum length for strings.
+            Vaakkinu venda ettavum kuranja neelam.
             """
         ),
     ] = onnumilla,
@@ -152,7 +153,7 @@ ith Vilaasam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum length for strings.
+            Vaakkinu pattunna ettavum koodiya neelam.
             """
         ),
     ] = onnumilla,
@@ -160,7 +161,7 @@ ith Vilaasam(  # noqa: N802
         vaakku | re.Pattern[vaakku] | onnumilla,
         Kurippu(
             """
-            Regular expression pattern for strings, as a string or compiled pattern.
+            Vaakkinu cherenda RegEx maathruka, vaakkaayo compile cheythatho aavaam.
             """
         ),
     ] = onnumilla,
@@ -168,7 +169,7 @@ ith Vilaasam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            RegEx pattern for strings.
+            Vaakkinu cherenda RegEx maathruka.
             """
         ),
         pazhayathu(
@@ -179,7 +180,8 @@ ith Vilaasam(  # noqa: N802
         vaakku | Discriminator | onnumilla,
         Kurippu(
             """
-            Field name or Pydantic `Discriminator` for selecting a tagged union member.
+            Koottukettile (union) sheriyaaya inam thiranjedukkaan kolatthinte peru
+            athava Pydantic `Discriminator`.
             """
         ),
     ] = _Vekkaatha,
@@ -187,7 +189,7 @@ ith Vilaasam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            If `True`, strict validation is applied to the field.
+            `True` aanenkil ee kolam kadutha reethiyil parishodhikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -195,9 +197,11 @@ ith Vilaasam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Validate the default value. By default, defaults are not validated.
+            Pathivu vilayum parishodhikkuka. Saadhaarana pathivu vila
+            parishodhikkaarilla.
 
-            This doesn't affect `Path` parameters as the value is always required.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu.
             """
         ),
     ] = _Vekkaatha,
@@ -205,8 +209,9 @@ ith Vilaasam(  # noqa: N802
         Literal["smart", "left_to_right"] | onnumilla,
         Kurippu(
             """
-            Strategy for validating unions. By default, Pydantic uses smart matching.
-            Use `left_to_right` to try each type in order.
+            Koottukettukal (unions) parishodhikkunna reethi. Pathivaayi Pydantic ettavum
+            cherunnath nokkum. Oro inavum kramatthil nokkaan `left_to_right`
+            upayogikkuka.
             """
         ),
     ] = _Vekkaatha,
@@ -214,8 +219,8 @@ ith Vilaasam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Stop collection validation at the first invalid item instead of collecting
-            all errors. Only applies to lists, tuples, sets, and frozensets.
+            Ella pizhayum kandupidikkaathe, aadyatthe thettaaya saadhanatthil
+            parishodhana nirutthuka. Lists, tuples, sets, frozensets ennivaykk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -223,7 +228,7 @@ ith Vilaasam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Value must be a multiple of this. Only applicable to numbers.
+            Vila ithinte gunitham aavanam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -231,7 +236,7 @@ ith Vilaasam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+            `inf`, `-inf`, `nan` ennivaykk anuvaadam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -239,7 +244,7 @@ ith Vilaasam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of digits allowed for decimal values.
+            Decimal vilayil pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -247,7 +252,7 @@ ith Vilaasam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of decimal places allowed for decimal values.
+            Decimal vilayil dasamshatthinu shesham pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -255,10 +260,10 @@ ith Vilaasam(  # noqa: N802
         pattika[Enthum] | onnumilla,
         Kurippu(
             """
-            Example values for this field.
+            Ee kolatthinu udaaharana vilakal.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
     ] = _Vekkaatha,
@@ -273,16 +278,16 @@ ith Vilaasam(  # noqa: N802
         nighandu[vaakku, Udaaharanam] | onnumilla,
         Kurippu(
             """
-            OpenAPI-specific examples.
+            OpenAPI yude swantham udaaharanangal.
 
-            It will be added to the generated OpenAPI (e.g. visible at `/docs`).
+            Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
 
-            Swagger UI (that provides the `/docs` interface) has better support for the
-            OpenAPI-specific examples than the JSON Schema `examples`, that's the main
-            use case for this.
+            `/docs` kaanikkunna Swagger UI kk, JSON Schema yile `examples` nekkaal
+            OpenAPI yude swantham udaaharanangal nannaayi kaanikkaan pattum. Athinaanu
+            ith.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
             """
         ),
     ] = onnumilla,
@@ -290,9 +295,9 @@ ith Vilaasam(  # noqa: N802
         pazhayathu | vaakku | sheriyo | onnumilla,
         Kurippu(
             """
-            Mark this parameter field as deprecated.
+            Ee kolam pazhayathaanennu kaanikkuka.
 
-            It will affect the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = _Vekkaatha,
@@ -300,10 +305,10 @@ ith Vilaasam(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            To include (or not) this parameter field in the generated OpenAPI.
-            You probably don't need it, but it's available.
+            Ee kolam OpenAPI yil koottano (vendayo) ennu. Ithinte aavashyam adhikam
+            varilla, ennaalum und.
 
-            This affects the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = sheri,
@@ -311,16 +316,17 @@ ith Vilaasam(  # noqa: N802
         nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
         Kurippu(
             """
-            Additional JSON Schema properties, or a callable that modifies the schema.
+            JSON Schema yil cherkkenda adhika kaaryangal, athava roopam maattunna oru
+            function.
             """
         ),
     ] = _Vekkaatha,
 ) -> Enthum:
     """
-    Declare a path parameter for a *path operation*.
+    Oru *vazhikk* vilaasatthile (path) parameter ezhuthuka.
 
-    Read more about it in the
-    [FastAPI docs for Path Parameters and Numeric Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/).
+    Kooduthal ariyaan: [FastAPI docs: Path Parameters and Numeric
+    Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/).
 
     ```python
     from typing import Annotated
@@ -377,10 +383,10 @@ ith Thirachil(  # noqa: N802
         Enthum,
         Kurippu(
             """
-            Default value if the parameter field is not set.
+            Vila thannillenkil upayogikkenda pathivu vila.
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#alternative-old-query-as-the-default-value)
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#alternative-old-query-as-the-default-value)
             """
         ),
     ] = Undefined,
@@ -389,10 +395,10 @@ ith Thirachil(  # noqa: N802
         Vilikkaavunna[[], Enthum] | onnumilla,
         Kurippu(
             """
-            A callable to generate the default value.
+            Pathivu vila undaakkunna function.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = _Vekkaatha,
@@ -400,14 +406,14 @@ ith Thirachil(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            An alternative name for the parameter field.
+            Ee parameter inu vere oru peru (vilipperu).
 
-            This will be used to extract the data and for the generated OpenAPI.
-            It is particularly useful when you can't use the name you want because it
-            is a Python reserved keyword or similar.
+            Vivaram edukkaanum OpenAPI undaakkaanum ee peru upayogikkum. Python il
+            upayogikkaan pattaattha peru (keyword polullava) vendi varumbol ith
+            upakaarappedum.
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#alias-parameters)
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#alias-parameters)
             """
         ),
     ] = _Vekkaatha,
@@ -415,7 +421,8 @@ ith Thirachil(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Priority of the alias. This affects whether an alias generator is used.
+            Vilipperinte munganana. Vilipperu thaniye undaakkunnath upayogikkano ennath
+            ith theerumaanikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -423,8 +430,8 @@ ith Thirachil(  # noqa: N802
         vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
         Kurippu(
             """
-            'Whitelist' validation step. The parameter field will be the single one
-            allowed by the alias or set of aliases defined.
+            Anuvadikkunna peru parayunna parishodhana. Ee vilipperu athava vilipperukal
+            maathrame anuvadikku.
             """
         ),
     ] = _Vekkaatha,
@@ -432,9 +439,8 @@ ith Thirachil(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            'Blacklist' validation step. The vanilla parameter field will be the
-            single one of the alias' or set of aliases' fields and all the other
-            fields will be ignored at serialization time.
+            Ozhivaakkunna peru parayunna parishodhana. Vilipperile kolam maathram
+            edukkum; JSON aakkumbol mattu kolangal vittukalayum.
             """
         ),
     ] = _Vekkaatha,
@@ -442,10 +448,10 @@ ith Thirachil(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable title.
+            Manushyarkk vaayikkaavunna thalakkuri.
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#declare-more-metadata)
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#declare-more-metadata)
             """
         ),
     ] = _Vekkaatha,
@@ -453,10 +459,10 @@ ith Thirachil(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable description.
+            Manushyarkk vaayikkaavunna vivaranam.
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#declare-more-metadata)
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#declare-more-metadata)
             """
         ),
     ] = _Vekkaatha,
@@ -464,11 +470,11 @@ ith Thirachil(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than. If set, value must be greater than this. Only applicable to
-            numbers.
+            Ithinekkaal valuth. Kodutthaal, vila ithinekkaal valuthaavanam. Samkhyakalkk
+            maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -476,11 +482,11 @@ ith Thirachil(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than or equal. If set, value must be greater than or equal to
-            this. Only applicable to numbers.
+            Ithinu thulyamo valutho. Kodutthaal, vila ithinu thulyamo valutho aavanam.
+            Samkhyakalkk maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -488,10 +494,11 @@ ith Thirachil(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than. If set, value must be less than this. Only applicable to numbers.
+            Ithinekkaal cheruth. Kodutthaal, vila ithinekkaal cheruthaavanam.
+            Samkhyakalkk maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -499,11 +506,11 @@ ith Thirachil(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than or equal. If set, value must be less than or equal to this.
-            Only applicable to numbers.
+            Ithinu thulyamo cherutho. Kodutthaal, vila ithinu thulyamo cherutho aavanam.
+            Samkhyakalkk maathram.
 
-            Read more about it in the
-            [FastAPI docs about Path parameters numeric validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
+            Kooduthal ariyaan: [FastAPI docs: Path parameters numeric
+            validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#number-validations-greater-than-and-less-than-or-equal)
             """
         ),
     ] = onnumilla,
@@ -511,10 +518,10 @@ ith Thirachil(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Minimum length for strings.
+            Vaakkinu venda ettavum kuranja neelam.
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
             """
         ),
     ] = onnumilla,
@@ -522,10 +529,10 @@ ith Thirachil(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum length for strings.
+            Vaakkinu pattunna ettavum koodiya neelam.
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)
             """
         ),
     ] = onnumilla,
@@ -533,10 +540,10 @@ ith Thirachil(  # noqa: N802
         vaakku | re.Pattern[vaakku] | onnumilla,
         Kurippu(
             """
-            Regular expression pattern for strings, as a string or compiled pattern.
+            Vaakkinu cherenda RegEx maathruka, vaakkaayo compile cheythatho aavaam.
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#add-regular-expressions
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#add-regular-expressions
             """
         ),
     ] = onnumilla,
@@ -544,7 +551,7 @@ ith Thirachil(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            RegEx pattern for strings.
+            Vaakkinu cherenda RegEx maathruka.
             """
         ),
         pazhayathu(
@@ -555,7 +562,8 @@ ith Thirachil(  # noqa: N802
         vaakku | Discriminator | onnumilla,
         Kurippu(
             """
-            Field name or Pydantic `Discriminator` for selecting a tagged union member.
+            Koottukettile (union) sheriyaaya inam thiranjedukkaan kolatthinte peru
+            athava Pydantic `Discriminator`.
             """
         ),
     ] = _Vekkaatha,
@@ -563,7 +571,7 @@ ith Thirachil(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            If `True`, strict validation is applied to the field.
+            `True` aanenkil ee kolam kadutha reethiyil parishodhikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -571,7 +579,8 @@ ith Thirachil(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Validate the default value. By default, defaults are not validated.
+            Pathivu vilayum parishodhikkuka. Saadhaarana pathivu vila
+            parishodhikkaarilla.
             """
         ),
     ] = _Vekkaatha,
@@ -579,8 +588,9 @@ ith Thirachil(  # noqa: N802
         Literal["smart", "left_to_right"] | onnumilla,
         Kurippu(
             """
-            Strategy for validating unions. By default, Pydantic uses smart matching.
-            Use `left_to_right` to try each type in order.
+            Koottukettukal (unions) parishodhikkunna reethi. Pathivaayi Pydantic ettavum
+            cherunnath nokkum. Oro inavum kramatthil nokkaan `left_to_right`
+            upayogikkuka.
             """
         ),
     ] = _Vekkaatha,
@@ -588,8 +598,8 @@ ith Thirachil(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Stop collection validation at the first invalid item instead of collecting
-            all errors. Only applies to lists, tuples, sets, and frozensets.
+            Ella pizhayum kandupidikkaathe, aadyatthe thettaaya saadhanatthil
+            parishodhana nirutthuka. Lists, tuples, sets, frozensets ennivaykk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -597,7 +607,7 @@ ith Thirachil(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Value must be a multiple of this. Only applicable to numbers.
+            Vila ithinte gunitham aavanam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -605,7 +615,7 @@ ith Thirachil(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+            `inf`, `-inf`, `nan` ennivaykk anuvaadam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -613,7 +623,7 @@ ith Thirachil(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of digits allowed for decimal values.
+            Decimal vilayil pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -621,7 +631,7 @@ ith Thirachil(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of decimal places allowed for decimal values.
+            Decimal vilayil dasamshatthinu shesham pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -629,10 +639,10 @@ ith Thirachil(  # noqa: N802
         pattika[Enthum] | onnumilla,
         Kurippu(
             """
-            Example values for this field.
+            Ee kolatthinu udaaharana vilakal.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
     ] = _Vekkaatha,
@@ -647,16 +657,16 @@ ith Thirachil(  # noqa: N802
         nighandu[vaakku, Udaaharanam] | onnumilla,
         Kurippu(
             """
-            OpenAPI-specific examples.
+            OpenAPI yude swantham udaaharanangal.
 
-            It will be added to the generated OpenAPI (e.g. visible at `/docs`).
+            Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
 
-            Swagger UI (that provides the `/docs` interface) has better support for the
-            OpenAPI-specific examples than the JSON Schema `examples`, that's the main
-            use case for this.
+            `/docs` kaanikkunna Swagger UI kk, JSON Schema yile `examples` nekkaal
+            OpenAPI yude swantham udaaharanangal nannaayi kaanikkaan pattum. Athinaanu
+            ith.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
             """
         ),
     ] = onnumilla,
@@ -664,12 +674,12 @@ ith Thirachil(  # noqa: N802
         pazhayathu | vaakku | sheriyo | onnumilla,
         Kurippu(
             """
-            Mark this parameter field as deprecated.
+            Ee kolam pazhayathaanennu kaanikkuka.
 
-            It will affect the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#deprecating-parameters)
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#deprecating-parameters)
             """
         ),
     ] = _Vekkaatha,
@@ -677,13 +687,13 @@ ith Thirachil(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            To include (or not) this parameter field in the generated OpenAPI.
-            You probably don't need it, but it's available.
+            Ee kolam OpenAPI yil koottano (vendayo) ennu. Ithinte aavashyam adhikam
+            varilla, ennaalum und.
 
-            This affects the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
 
-            Read more about it in the
-            [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#exclude-parameters-from-openapi
+            Kooduthal ariyaan: [FastAPI docs: Query
+            parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#exclude-parameters-from-openapi
             """
         ),
     ] = sheri,
@@ -691,7 +701,8 @@ ith Thirachil(  # noqa: N802
         nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
         Kurippu(
             """
-            Additional JSON Schema properties, or a callable that modifies the schema.
+            JSON Schema yil cherkkenda adhika kaaryangal, athava roopam maattunna oru
+            function.
             """
         ),
     ] = _Vekkaatha,
@@ -736,7 +747,7 @@ ith Thalakkettu(  # noqa: N802
         Enthum,
         Kurippu(
             """
-            Default value if the parameter field is not set.
+            Vila thannillenkil upayogikkenda pathivu vila.
             """
         ),
     ] = Undefined,
@@ -745,10 +756,10 @@ ith Thalakkettu(  # noqa: N802
         Vilikkaavunna[[], Enthum] | onnumilla,
         Kurippu(
             """
-            A callable to generate the default value.
+            Pathivu vila undaakkunna function.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = _Vekkaatha,
@@ -756,11 +767,11 @@ ith Thalakkettu(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            An alternative name for the parameter field.
+            Ee parameter inu vere oru peru (vilipperu).
 
-            This will be used to extract the data and for the generated OpenAPI.
-            It is particularly useful when you can't use the name you want because it
-            is a Python reserved keyword or similar.
+            Vivaram edukkaanum OpenAPI undaakkaanum ee peru upayogikkum. Python il
+            upayogikkaan pattaattha peru (keyword polullava) vendi varumbol ith
+            upakaarappedum.
             """
         ),
     ] = _Vekkaatha,
@@ -768,7 +779,8 @@ ith Thalakkettu(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Priority of the alias. This affects whether an alias generator is used.
+            Vilipperinte munganana. Vilipperu thaniye undaakkunnath upayogikkano ennath
+            ith theerumaanikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -776,8 +788,8 @@ ith Thalakkettu(  # noqa: N802
         vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
         Kurippu(
             """
-            'Whitelist' validation step. The parameter field will be the single one
-            allowed by the alias or set of aliases defined.
+            Anuvadikkunna peru parayunna parishodhana. Ee vilipperu athava vilipperukal
+            maathrame anuvadikku.
             """
         ),
     ] = _Vekkaatha,
@@ -785,9 +797,8 @@ ith Thalakkettu(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            'Blacklist' validation step. The vanilla parameter field will be the
-            single one of the alias' or set of aliases' fields and all the other
-            fields will be ignored at serialization time.
+            Ozhivaakkunna peru parayunna parishodhana. Vilipperile kolam maathram
+            edukkum; JSON aakkumbol mattu kolangal vittukalayum.
             """
         ),
     ] = _Vekkaatha,
@@ -795,10 +806,10 @@ ith Thalakkettu(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            Automatically convert underscores to hyphens in the parameter field name.
+            Kolatthinte peril ulla underscore (_) thaniye hyphen (-) aakkuka.
 
-            Read more about it in the
-            [FastAPI docs for Header Parameters](https://fastapi.tiangolo.com/tutorial/header-params/#automatic-conversion)
+            Kooduthal ariyaan: [FastAPI docs: Header
+            Parameters](https://fastapi.tiangolo.com/tutorial/header-params/#automatic-conversion)
             """
         ),
     ] = sheri,
@@ -806,7 +817,7 @@ ith Thalakkettu(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable title.
+            Manushyarkk vaayikkaavunna thalakkuri.
             """
         ),
     ] = _Vekkaatha,
@@ -814,7 +825,7 @@ ith Thalakkettu(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable description.
+            Manushyarkk vaayikkaavunna vivaranam.
             """
         ),
     ] = _Vekkaatha,
@@ -822,8 +833,8 @@ ith Thalakkettu(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than. If set, value must be greater than this. Only applicable to
-            numbers.
+            Ithinekkaal valuth. Kodutthaal, vila ithinekkaal valuthaavanam. Samkhyakalkk
+            maathram.
             """
         ),
     ] = onnumilla,
@@ -831,8 +842,8 @@ ith Thalakkettu(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than or equal. If set, value must be greater than or equal to
-            this. Only applicable to numbers.
+            Ithinu thulyamo valutho. Kodutthaal, vila ithinu thulyamo valutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -840,7 +851,8 @@ ith Thalakkettu(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than. If set, value must be less than this. Only applicable to numbers.
+            Ithinekkaal cheruth. Kodutthaal, vila ithinekkaal cheruthaavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -848,8 +860,8 @@ ith Thalakkettu(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than or equal. If set, value must be less than or equal to this.
-            Only applicable to numbers.
+            Ithinu thulyamo cherutho. Kodutthaal, vila ithinu thulyamo cherutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -857,7 +869,7 @@ ith Thalakkettu(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Minimum length for strings.
+            Vaakkinu venda ettavum kuranja neelam.
             """
         ),
     ] = onnumilla,
@@ -865,7 +877,7 @@ ith Thalakkettu(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum length for strings.
+            Vaakkinu pattunna ettavum koodiya neelam.
             """
         ),
     ] = onnumilla,
@@ -873,7 +885,7 @@ ith Thalakkettu(  # noqa: N802
         vaakku | re.Pattern[vaakku] | onnumilla,
         Kurippu(
             """
-            Regular expression pattern for strings, as a string or compiled pattern.
+            Vaakkinu cherenda RegEx maathruka, vaakkaayo compile cheythatho aavaam.
             """
         ),
     ] = onnumilla,
@@ -881,7 +893,7 @@ ith Thalakkettu(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            RegEx pattern for strings.
+            Vaakkinu cherenda RegEx maathruka.
             """
         ),
         pazhayathu(
@@ -892,7 +904,8 @@ ith Thalakkettu(  # noqa: N802
         vaakku | Discriminator | onnumilla,
         Kurippu(
             """
-            Field name or Pydantic `Discriminator` for selecting a tagged union member.
+            Koottukettile (union) sheriyaaya inam thiranjedukkaan kolatthinte peru
+            athava Pydantic `Discriminator`.
             """
         ),
     ] = _Vekkaatha,
@@ -900,7 +913,7 @@ ith Thalakkettu(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            If `True`, strict validation is applied to the field.
+            `True` aanenkil ee kolam kadutha reethiyil parishodhikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -908,7 +921,8 @@ ith Thalakkettu(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Validate the default value. By default, defaults are not validated.
+            Pathivu vilayum parishodhikkuka. Saadhaarana pathivu vila
+            parishodhikkaarilla.
             """
         ),
     ] = _Vekkaatha,
@@ -916,8 +930,9 @@ ith Thalakkettu(  # noqa: N802
         Literal["smart", "left_to_right"] | onnumilla,
         Kurippu(
             """
-            Strategy for validating unions. By default, Pydantic uses smart matching.
-            Use `left_to_right` to try each type in order.
+            Koottukettukal (unions) parishodhikkunna reethi. Pathivaayi Pydantic ettavum
+            cherunnath nokkum. Oro inavum kramatthil nokkaan `left_to_right`
+            upayogikkuka.
             """
         ),
     ] = _Vekkaatha,
@@ -925,8 +940,8 @@ ith Thalakkettu(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Stop collection validation at the first invalid item instead of collecting
-            all errors. Only applies to lists, tuples, sets, and frozensets.
+            Ella pizhayum kandupidikkaathe, aadyatthe thettaaya saadhanatthil
+            parishodhana nirutthuka. Lists, tuples, sets, frozensets ennivaykk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -934,7 +949,7 @@ ith Thalakkettu(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Value must be a multiple of this. Only applicable to numbers.
+            Vila ithinte gunitham aavanam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -942,7 +957,7 @@ ith Thalakkettu(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+            `inf`, `-inf`, `nan` ennivaykk anuvaadam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -950,7 +965,7 @@ ith Thalakkettu(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of digits allowed for decimal values.
+            Decimal vilayil pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -958,7 +973,7 @@ ith Thalakkettu(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of decimal places allowed for decimal values.
+            Decimal vilayil dasamshatthinu shesham pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -966,10 +981,10 @@ ith Thalakkettu(  # noqa: N802
         pattika[Enthum] | onnumilla,
         Kurippu(
             """
-            Example values for this field.
+            Ee kolatthinu udaaharana vilakal.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
     ] = _Vekkaatha,
@@ -984,16 +999,16 @@ ith Thalakkettu(  # noqa: N802
         nighandu[vaakku, Udaaharanam] | onnumilla,
         Kurippu(
             """
-            OpenAPI-specific examples.
+            OpenAPI yude swantham udaaharanangal.
 
-            It will be added to the generated OpenAPI (e.g. visible at `/docs`).
+            Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
 
-            Swagger UI (that provides the `/docs` interface) has better support for the
-            OpenAPI-specific examples than the JSON Schema `examples`, that's the main
-            use case for this.
+            `/docs` kaanikkunna Swagger UI kk, JSON Schema yile `examples` nekkaal
+            OpenAPI yude swantham udaaharanangal nannaayi kaanikkaan pattum. Athinaanu
+            ith.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
             """
         ),
     ] = onnumilla,
@@ -1001,9 +1016,9 @@ ith Thalakkettu(  # noqa: N802
         pazhayathu | vaakku | sheriyo | onnumilla,
         Kurippu(
             """
-            Mark this parameter field as deprecated.
+            Ee kolam pazhayathaanennu kaanikkuka.
 
-            It will affect the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = _Vekkaatha,
@@ -1011,10 +1026,10 @@ ith Thalakkettu(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            To include (or not) this parameter field in the generated OpenAPI.
-            You probably don't need it, but it's available.
+            Ee kolam OpenAPI yil koottano (vendayo) ennu. Ithinte aavashyam adhikam
+            varilla, ennaalum und.
 
-            This affects the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = sheri,
@@ -1022,7 +1037,8 @@ ith Thalakkettu(  # noqa: N802
         nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
         Kurippu(
             """
-            Additional JSON Schema properties, or a callable that modifies the schema.
+            JSON Schema yil cherkkenda adhika kaaryangal, athava roopam maattunna oru
+            function.
             """
         ),
     ] = _Vekkaatha,
@@ -1068,7 +1084,7 @@ ith Cookie(  # noqa: N802
         Enthum,
         Kurippu(
             """
-            Default value if the parameter field is not set.
+            Vila thannillenkil upayogikkenda pathivu vila.
             """
         ),
     ] = Undefined,
@@ -1077,10 +1093,10 @@ ith Cookie(  # noqa: N802
         Vilikkaavunna[[], Enthum] | onnumilla,
         Kurippu(
             """
-            A callable to generate the default value.
+            Pathivu vila undaakkunna function.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = _Vekkaatha,
@@ -1088,11 +1104,11 @@ ith Cookie(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            An alternative name for the parameter field.
+            Ee parameter inu vere oru peru (vilipperu).
 
-            This will be used to extract the data and for the generated OpenAPI.
-            It is particularly useful when you can't use the name you want because it
-            is a Python reserved keyword or similar.
+            Vivaram edukkaanum OpenAPI undaakkaanum ee peru upayogikkum. Python il
+            upayogikkaan pattaattha peru (keyword polullava) vendi varumbol ith
+            upakaarappedum.
             """
         ),
     ] = _Vekkaatha,
@@ -1100,7 +1116,8 @@ ith Cookie(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Priority of the alias. This affects whether an alias generator is used.
+            Vilipperinte munganana. Vilipperu thaniye undaakkunnath upayogikkano ennath
+            ith theerumaanikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -1108,8 +1125,8 @@ ith Cookie(  # noqa: N802
         vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
         Kurippu(
             """
-            'Whitelist' validation step. The parameter field will be the single one
-            allowed by the alias or set of aliases defined.
+            Anuvadikkunna peru parayunna parishodhana. Ee vilipperu athava vilipperukal
+            maathrame anuvadikku.
             """
         ),
     ] = _Vekkaatha,
@@ -1117,9 +1134,8 @@ ith Cookie(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            'Blacklist' validation step. The vanilla parameter field will be the
-            single one of the alias' or set of aliases' fields and all the other
-            fields will be ignored at serialization time.
+            Ozhivaakkunna peru parayunna parishodhana. Vilipperile kolam maathram
+            edukkum; JSON aakkumbol mattu kolangal vittukalayum.
             """
         ),
     ] = _Vekkaatha,
@@ -1127,7 +1143,7 @@ ith Cookie(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable title.
+            Manushyarkk vaayikkaavunna thalakkuri.
             """
         ),
     ] = _Vekkaatha,
@@ -1135,7 +1151,7 @@ ith Cookie(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable description.
+            Manushyarkk vaayikkaavunna vivaranam.
             """
         ),
     ] = _Vekkaatha,
@@ -1143,8 +1159,8 @@ ith Cookie(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than. If set, value must be greater than this. Only applicable to
-            numbers.
+            Ithinekkaal valuth. Kodutthaal, vila ithinekkaal valuthaavanam. Samkhyakalkk
+            maathram.
             """
         ),
     ] = onnumilla,
@@ -1152,8 +1168,8 @@ ith Cookie(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than or equal. If set, value must be greater than or equal to
-            this. Only applicable to numbers.
+            Ithinu thulyamo valutho. Kodutthaal, vila ithinu thulyamo valutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1161,7 +1177,8 @@ ith Cookie(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than. If set, value must be less than this. Only applicable to numbers.
+            Ithinekkaal cheruth. Kodutthaal, vila ithinekkaal cheruthaavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1169,8 +1186,8 @@ ith Cookie(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than or equal. If set, value must be less than or equal to this.
-            Only applicable to numbers.
+            Ithinu thulyamo cherutho. Kodutthaal, vila ithinu thulyamo cherutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1178,7 +1195,7 @@ ith Cookie(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Minimum length for strings.
+            Vaakkinu venda ettavum kuranja neelam.
             """
         ),
     ] = onnumilla,
@@ -1186,7 +1203,7 @@ ith Cookie(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum length for strings.
+            Vaakkinu pattunna ettavum koodiya neelam.
             """
         ),
     ] = onnumilla,
@@ -1194,7 +1211,7 @@ ith Cookie(  # noqa: N802
         vaakku | re.Pattern[vaakku] | onnumilla,
         Kurippu(
             """
-            Regular expression pattern for strings, as a string or compiled pattern.
+            Vaakkinu cherenda RegEx maathruka, vaakkaayo compile cheythatho aavaam.
             """
         ),
     ] = onnumilla,
@@ -1202,7 +1219,7 @@ ith Cookie(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            RegEx pattern for strings.
+            Vaakkinu cherenda RegEx maathruka.
             """
         ),
         pazhayathu(
@@ -1213,7 +1230,8 @@ ith Cookie(  # noqa: N802
         vaakku | Discriminator | onnumilla,
         Kurippu(
             """
-            Field name or Pydantic `Discriminator` for selecting a tagged union member.
+            Koottukettile (union) sheriyaaya inam thiranjedukkaan kolatthinte peru
+            athava Pydantic `Discriminator`.
             """
         ),
     ] = _Vekkaatha,
@@ -1221,7 +1239,7 @@ ith Cookie(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            If `True`, strict validation is applied to the field.
+            `True` aanenkil ee kolam kadutha reethiyil parishodhikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -1229,7 +1247,8 @@ ith Cookie(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Validate the default value. By default, defaults are not validated.
+            Pathivu vilayum parishodhikkuka. Saadhaarana pathivu vila
+            parishodhikkaarilla.
             """
         ),
     ] = _Vekkaatha,
@@ -1237,8 +1256,9 @@ ith Cookie(  # noqa: N802
         Literal["smart", "left_to_right"] | onnumilla,
         Kurippu(
             """
-            Strategy for validating unions. By default, Pydantic uses smart matching.
-            Use `left_to_right` to try each type in order.
+            Koottukettukal (unions) parishodhikkunna reethi. Pathivaayi Pydantic ettavum
+            cherunnath nokkum. Oro inavum kramatthil nokkaan `left_to_right`
+            upayogikkuka.
             """
         ),
     ] = _Vekkaatha,
@@ -1246,8 +1266,8 @@ ith Cookie(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Stop collection validation at the first invalid item instead of collecting
-            all errors. Only applies to lists, tuples, sets, and frozensets.
+            Ella pizhayum kandupidikkaathe, aadyatthe thettaaya saadhanatthil
+            parishodhana nirutthuka. Lists, tuples, sets, frozensets ennivaykk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1255,7 +1275,7 @@ ith Cookie(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Value must be a multiple of this. Only applicable to numbers.
+            Vila ithinte gunitham aavanam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1263,7 +1283,7 @@ ith Cookie(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+            `inf`, `-inf`, `nan` ennivaykk anuvaadam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1271,7 +1291,7 @@ ith Cookie(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of digits allowed for decimal values.
+            Decimal vilayil pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -1279,7 +1299,7 @@ ith Cookie(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of decimal places allowed for decimal values.
+            Decimal vilayil dasamshatthinu shesham pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -1287,10 +1307,10 @@ ith Cookie(  # noqa: N802
         pattika[Enthum] | onnumilla,
         Kurippu(
             """
-            Example values for this field.
+            Ee kolatthinu udaaharana vilakal.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
     ] = _Vekkaatha,
@@ -1305,16 +1325,16 @@ ith Cookie(  # noqa: N802
         nighandu[vaakku, Udaaharanam] | onnumilla,
         Kurippu(
             """
-            OpenAPI-specific examples.
+            OpenAPI yude swantham udaaharanangal.
 
-            It will be added to the generated OpenAPI (e.g. visible at `/docs`).
+            Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
 
-            Swagger UI (that provides the `/docs` interface) has better support for the
-            OpenAPI-specific examples than the JSON Schema `examples`, that's the main
-            use case for this.
+            `/docs` kaanikkunna Swagger UI kk, JSON Schema yile `examples` nekkaal
+            OpenAPI yude swantham udaaharanangal nannaayi kaanikkaan pattum. Athinaanu
+            ith.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
             """
         ),
     ] = onnumilla,
@@ -1322,9 +1342,9 @@ ith Cookie(  # noqa: N802
         pazhayathu | vaakku | sheriyo | onnumilla,
         Kurippu(
             """
-            Mark this parameter field as deprecated.
+            Ee kolam pazhayathaanennu kaanikkuka.
 
-            It will affect the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = _Vekkaatha,
@@ -1332,10 +1352,10 @@ ith Cookie(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            To include (or not) this parameter field in the generated OpenAPI.
-            You probably don't need it, but it's available.
+            Ee kolam OpenAPI yil koottano (vendayo) ennu. Ithinte aavashyam adhikam
+            varilla, ennaalum und.
 
-            This affects the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = sheri,
@@ -1343,7 +1363,8 @@ ith Cookie(  # noqa: N802
         nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
         Kurippu(
             """
-            Additional JSON Schema properties, or a callable that modifies the schema.
+            JSON Schema yil cherkkenda adhika kaaryangal, athava roopam maattunna oru
+            function.
             """
         ),
     ] = _Vekkaatha,
@@ -1388,7 +1409,7 @@ ith Kaaryam(  # noqa: N802
         Enthum,
         Kurippu(
             """
-            Default value if the parameter field is not set.
+            Vila thannillenkil upayogikkenda pathivu vila.
             """
         ),
     ] = Undefined,
@@ -1397,10 +1418,10 @@ ith Kaaryam(  # noqa: N802
         Vilikkaavunna[[], Enthum] | onnumilla,
         Kurippu(
             """
-            A callable to generate the default value.
+            Pathivu vila undaakkunna function.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = _Vekkaatha,
@@ -1408,13 +1429,13 @@ ith Kaaryam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            When `embed` is `True`, the parameter will be expected in a JSON body as a
-            key instead of being the JSON body itself.
+            `embed` `True` aanenkil, ee parameter JSON kaaryatthinullil oru thaakkolaayi
+            varanam. Allenkil ith thanneyaanu JSON kaaryam.
 
-            This happens automatically when more than one `Body` parameter is declared.
+            Onnil kooduthal `Body` parameter undenkil ith thaniye nadakkum.
 
-            Read more about it in the
-            [FastAPI docs for Body - Multiple Parameters](https://fastapi.tiangolo.com/tutorial/body-multiple-params/#embed-a-single-body-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Body - Multiple
+            Parameters](https://fastapi.tiangolo.com/tutorial/body-multiple-params/#embed-a-single-body-parameter).
             """
         ),
     ] = onnumilla,
@@ -1422,8 +1443,8 @@ ith Kaaryam(  # noqa: N802
         vaakku,
         Kurippu(
             """
-            The media type of this parameter field. Changing it would affect the
-            generated OpenAPI, but currently it doesn't affect the parsing of the data.
+            Ee kolatthinte media type. Maattiyaal OpenAPI maarum, pakshe ippol vivaram
+            vaayikkunna reethi maarilla.
             """
         ),
     ] = "application/json",
@@ -1431,11 +1452,11 @@ ith Kaaryam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            An alternative name for the parameter field.
+            Ee parameter inu vere oru peru (vilipperu).
 
-            This will be used to extract the data and for the generated OpenAPI.
-            It is particularly useful when you can't use the name you want because it
-            is a Python reserved keyword or similar.
+            Vivaram edukkaanum OpenAPI undaakkaanum ee peru upayogikkum. Python il
+            upayogikkaan pattaattha peru (keyword polullava) vendi varumbol ith
+            upakaarappedum.
             """
         ),
     ] = _Vekkaatha,
@@ -1443,7 +1464,8 @@ ith Kaaryam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Priority of the alias. This affects whether an alias generator is used.
+            Vilipperinte munganana. Vilipperu thaniye undaakkunnath upayogikkano ennath
+            ith theerumaanikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -1451,8 +1473,8 @@ ith Kaaryam(  # noqa: N802
         vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
         Kurippu(
             """
-            'Whitelist' validation step. The parameter field will be the single one
-            allowed by the alias or set of aliases defined.
+            Anuvadikkunna peru parayunna parishodhana. Ee vilipperu athava vilipperukal
+            maathrame anuvadikku.
             """
         ),
     ] = _Vekkaatha,
@@ -1460,9 +1482,8 @@ ith Kaaryam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            'Blacklist' validation step. The vanilla parameter field will be the
-            single one of the alias' or set of aliases' fields and all the other
-            fields will be ignored at serialization time.
+            Ozhivaakkunna peru parayunna parishodhana. Vilipperile kolam maathram
+            edukkum; JSON aakkumbol mattu kolangal vittukalayum.
             """
         ),
     ] = _Vekkaatha,
@@ -1470,7 +1491,7 @@ ith Kaaryam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable title.
+            Manushyarkk vaayikkaavunna thalakkuri.
             """
         ),
     ] = _Vekkaatha,
@@ -1478,7 +1499,7 @@ ith Kaaryam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable description.
+            Manushyarkk vaayikkaavunna vivaranam.
             """
         ),
     ] = _Vekkaatha,
@@ -1486,8 +1507,8 @@ ith Kaaryam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than. If set, value must be greater than this. Only applicable to
-            numbers.
+            Ithinekkaal valuth. Kodutthaal, vila ithinekkaal valuthaavanam. Samkhyakalkk
+            maathram.
             """
         ),
     ] = onnumilla,
@@ -1495,8 +1516,8 @@ ith Kaaryam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than or equal. If set, value must be greater than or equal to
-            this. Only applicable to numbers.
+            Ithinu thulyamo valutho. Kodutthaal, vila ithinu thulyamo valutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1504,7 +1525,8 @@ ith Kaaryam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than. If set, value must be less than this. Only applicable to numbers.
+            Ithinekkaal cheruth. Kodutthaal, vila ithinekkaal cheruthaavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1512,8 +1534,8 @@ ith Kaaryam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than or equal. If set, value must be less than or equal to this.
-            Only applicable to numbers.
+            Ithinu thulyamo cherutho. Kodutthaal, vila ithinu thulyamo cherutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1521,7 +1543,7 @@ ith Kaaryam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Minimum length for strings.
+            Vaakkinu venda ettavum kuranja neelam.
             """
         ),
     ] = onnumilla,
@@ -1529,7 +1551,7 @@ ith Kaaryam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum length for strings.
+            Vaakkinu pattunna ettavum koodiya neelam.
             """
         ),
     ] = onnumilla,
@@ -1537,7 +1559,7 @@ ith Kaaryam(  # noqa: N802
         vaakku | re.Pattern[vaakku] | onnumilla,
         Kurippu(
             """
-            Regular expression pattern for strings, as a string or compiled pattern.
+            Vaakkinu cherenda RegEx maathruka, vaakkaayo compile cheythatho aavaam.
             """
         ),
     ] = onnumilla,
@@ -1545,7 +1567,7 @@ ith Kaaryam(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            RegEx pattern for strings.
+            Vaakkinu cherenda RegEx maathruka.
             """
         ),
         pazhayathu(
@@ -1556,7 +1578,8 @@ ith Kaaryam(  # noqa: N802
         vaakku | Discriminator | onnumilla,
         Kurippu(
             """
-            Field name or Pydantic `Discriminator` for selecting a tagged union member.
+            Koottukettile (union) sheriyaaya inam thiranjedukkaan kolatthinte peru
+            athava Pydantic `Discriminator`.
             """
         ),
     ] = _Vekkaatha,
@@ -1564,7 +1587,7 @@ ith Kaaryam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            If `True`, strict validation is applied to the field.
+            `True` aanenkil ee kolam kadutha reethiyil parishodhikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -1572,7 +1595,8 @@ ith Kaaryam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Validate the default value. By default, defaults are not validated.
+            Pathivu vilayum parishodhikkuka. Saadhaarana pathivu vila
+            parishodhikkaarilla.
             """
         ),
     ] = _Vekkaatha,
@@ -1580,8 +1604,9 @@ ith Kaaryam(  # noqa: N802
         Literal["smart", "left_to_right"] | onnumilla,
         Kurippu(
             """
-            Strategy for validating unions. By default, Pydantic uses smart matching.
-            Use `left_to_right` to try each type in order.
+            Koottukettukal (unions) parishodhikkunna reethi. Pathivaayi Pydantic ettavum
+            cherunnath nokkum. Oro inavum kramatthil nokkaan `left_to_right`
+            upayogikkuka.
             """
         ),
     ] = _Vekkaatha,
@@ -1589,8 +1614,8 @@ ith Kaaryam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Stop collection validation at the first invalid item instead of collecting
-            all errors. Only applies to lists, tuples, sets, and frozensets.
+            Ella pizhayum kandupidikkaathe, aadyatthe thettaaya saadhanatthil
+            parishodhana nirutthuka. Lists, tuples, sets, frozensets ennivaykk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1598,7 +1623,7 @@ ith Kaaryam(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Value must be a multiple of this. Only applicable to numbers.
+            Vila ithinte gunitham aavanam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1606,7 +1631,7 @@ ith Kaaryam(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+            `inf`, `-inf`, `nan` ennivaykk anuvaadam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1614,7 +1639,7 @@ ith Kaaryam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of digits allowed for decimal values.
+            Decimal vilayil pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -1622,7 +1647,7 @@ ith Kaaryam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of decimal places allowed for decimal values.
+            Decimal vilayil dasamshatthinu shesham pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -1630,10 +1655,10 @@ ith Kaaryam(  # noqa: N802
         pattika[Enthum] | onnumilla,
         Kurippu(
             """
-            Example values for this field.
+            Ee kolatthinu udaaharana vilakal.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
     ] = _Vekkaatha,
@@ -1648,16 +1673,16 @@ ith Kaaryam(  # noqa: N802
         nighandu[vaakku, Udaaharanam] | onnumilla,
         Kurippu(
             """
-            OpenAPI-specific examples.
+            OpenAPI yude swantham udaaharanangal.
 
-            It will be added to the generated OpenAPI (e.g. visible at `/docs`).
+            Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
 
-            Swagger UI (that provides the `/docs` interface) has better support for the
-            OpenAPI-specific examples than the JSON Schema `examples`, that's the main
-            use case for this.
+            `/docs` kaanikkunna Swagger UI kk, JSON Schema yile `examples` nekkaal
+            OpenAPI yude swantham udaaharanangal nannaayi kaanikkaan pattum. Athinaanu
+            ith.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
             """
         ),
     ] = onnumilla,
@@ -1665,9 +1690,9 @@ ith Kaaryam(  # noqa: N802
         pazhayathu | vaakku | sheriyo | onnumilla,
         Kurippu(
             """
-            Mark this parameter field as deprecated.
+            Ee kolam pazhayathaanennu kaanikkuka.
 
-            It will affect the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = _Vekkaatha,
@@ -1675,10 +1700,10 @@ ith Kaaryam(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            To include (or not) this parameter field in the generated OpenAPI.
-            You probably don't need it, but it's available.
+            Ee kolam OpenAPI yil koottano (vendayo) ennu. Ithinte aavashyam adhikam
+            varilla, ennaalum und.
 
-            This affects the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = sheri,
@@ -1686,7 +1711,8 @@ ith Kaaryam(  # noqa: N802
         nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
         Kurippu(
             """
-            Additional JSON Schema properties, or a callable that modifies the schema.
+            JSON Schema yil cherkkenda adhika kaaryangal, athava roopam maattunna oru
+            function.
             """
         ),
     ] = _Vekkaatha,
@@ -1733,7 +1759,7 @@ ith Form(  # noqa: N802
         Enthum,
         Kurippu(
             """
-            Default value if the parameter field is not set.
+            Vila thannillenkil upayogikkenda pathivu vila.
             """
         ),
     ] = Undefined,
@@ -1742,10 +1768,10 @@ ith Form(  # noqa: N802
         Vilikkaavunna[[], Enthum] | onnumilla,
         Kurippu(
             """
-            A callable to generate the default value.
+            Pathivu vila undaakkunna function.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = _Vekkaatha,
@@ -1753,8 +1779,8 @@ ith Form(  # noqa: N802
         vaakku,
         Kurippu(
             """
-            The media type of this parameter field. Changing it would affect the
-            generated OpenAPI, but currently it doesn't affect the parsing of the data.
+            Ee kolatthinte media type. Maattiyaal OpenAPI maarum, pakshe ippol vivaram
+            vaayikkunna reethi maarilla.
             """
         ),
     ] = "application/x-www-form-urlencoded",
@@ -1762,11 +1788,11 @@ ith Form(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            An alternative name for the parameter field.
+            Ee parameter inu vere oru peru (vilipperu).
 
-            This will be used to extract the data and for the generated OpenAPI.
-            It is particularly useful when you can't use the name you want because it
-            is a Python reserved keyword or similar.
+            Vivaram edukkaanum OpenAPI undaakkaanum ee peru upayogikkum. Python il
+            upayogikkaan pattaattha peru (keyword polullava) vendi varumbol ith
+            upakaarappedum.
             """
         ),
     ] = _Vekkaatha,
@@ -1774,7 +1800,8 @@ ith Form(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Priority of the alias. This affects whether an alias generator is used.
+            Vilipperinte munganana. Vilipperu thaniye undaakkunnath upayogikkano ennath
+            ith theerumaanikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -1782,8 +1809,8 @@ ith Form(  # noqa: N802
         vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
         Kurippu(
             """
-            'Whitelist' validation step. The parameter field will be the single one
-            allowed by the alias or set of aliases defined.
+            Anuvadikkunna peru parayunna parishodhana. Ee vilipperu athava vilipperukal
+            maathrame anuvadikku.
             """
         ),
     ] = _Vekkaatha,
@@ -1791,9 +1818,8 @@ ith Form(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            'Blacklist' validation step. The vanilla parameter field will be the
-            single one of the alias' or set of aliases' fields and all the other
-            fields will be ignored at serialization time.
+            Ozhivaakkunna peru parayunna parishodhana. Vilipperile kolam maathram
+            edukkum; JSON aakkumbol mattu kolangal vittukalayum.
             """
         ),
     ] = _Vekkaatha,
@@ -1801,7 +1827,7 @@ ith Form(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable title.
+            Manushyarkk vaayikkaavunna thalakkuri.
             """
         ),
     ] = _Vekkaatha,
@@ -1809,7 +1835,7 @@ ith Form(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable description.
+            Manushyarkk vaayikkaavunna vivaranam.
             """
         ),
     ] = _Vekkaatha,
@@ -1817,8 +1843,8 @@ ith Form(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than. If set, value must be greater than this. Only applicable to
-            numbers.
+            Ithinekkaal valuth. Kodutthaal, vila ithinekkaal valuthaavanam. Samkhyakalkk
+            maathram.
             """
         ),
     ] = onnumilla,
@@ -1826,8 +1852,8 @@ ith Form(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than or equal. If set, value must be greater than or equal to
-            this. Only applicable to numbers.
+            Ithinu thulyamo valutho. Kodutthaal, vila ithinu thulyamo valutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1835,7 +1861,8 @@ ith Form(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than. If set, value must be less than this. Only applicable to numbers.
+            Ithinekkaal cheruth. Kodutthaal, vila ithinekkaal cheruthaavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1843,8 +1870,8 @@ ith Form(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than or equal. If set, value must be less than or equal to this.
-            Only applicable to numbers.
+            Ithinu thulyamo cherutho. Kodutthaal, vila ithinu thulyamo cherutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -1852,7 +1879,7 @@ ith Form(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Minimum length for strings.
+            Vaakkinu venda ettavum kuranja neelam.
             """
         ),
     ] = onnumilla,
@@ -1860,7 +1887,7 @@ ith Form(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum length for strings.
+            Vaakkinu pattunna ettavum koodiya neelam.
             """
         ),
     ] = onnumilla,
@@ -1868,7 +1895,7 @@ ith Form(  # noqa: N802
         vaakku | re.Pattern[vaakku] | onnumilla,
         Kurippu(
             """
-            Regular expression pattern for strings, as a string or compiled pattern.
+            Vaakkinu cherenda RegEx maathruka, vaakkaayo compile cheythatho aavaam.
             """
         ),
     ] = onnumilla,
@@ -1876,7 +1903,7 @@ ith Form(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            RegEx pattern for strings.
+            Vaakkinu cherenda RegEx maathruka.
             """
         ),
         pazhayathu(
@@ -1887,7 +1914,8 @@ ith Form(  # noqa: N802
         vaakku | Discriminator | onnumilla,
         Kurippu(
             """
-            Field name or Pydantic `Discriminator` for selecting a tagged union member.
+            Koottukettile (union) sheriyaaya inam thiranjedukkaan kolatthinte peru
+            athava Pydantic `Discriminator`.
             """
         ),
     ] = _Vekkaatha,
@@ -1895,7 +1923,7 @@ ith Form(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            If `True`, strict validation is applied to the field.
+            `True` aanenkil ee kolam kadutha reethiyil parishodhikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -1903,7 +1931,8 @@ ith Form(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Validate the default value. By default, defaults are not validated.
+            Pathivu vilayum parishodhikkuka. Saadhaarana pathivu vila
+            parishodhikkaarilla.
             """
         ),
     ] = _Vekkaatha,
@@ -1911,8 +1940,9 @@ ith Form(  # noqa: N802
         Literal["smart", "left_to_right"] | onnumilla,
         Kurippu(
             """
-            Strategy for validating unions. By default, Pydantic uses smart matching.
-            Use `left_to_right` to try each type in order.
+            Koottukettukal (unions) parishodhikkunna reethi. Pathivaayi Pydantic ettavum
+            cherunnath nokkum. Oro inavum kramatthil nokkaan `left_to_right`
+            upayogikkuka.
             """
         ),
     ] = _Vekkaatha,
@@ -1920,8 +1950,8 @@ ith Form(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Stop collection validation at the first invalid item instead of collecting
-            all errors. Only applies to lists, tuples, sets, and frozensets.
+            Ella pizhayum kandupidikkaathe, aadyatthe thettaaya saadhanatthil
+            parishodhana nirutthuka. Lists, tuples, sets, frozensets ennivaykk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1929,7 +1959,7 @@ ith Form(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Value must be a multiple of this. Only applicable to numbers.
+            Vila ithinte gunitham aavanam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1937,7 +1967,7 @@ ith Form(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+            `inf`, `-inf`, `nan` ennivaykk anuvaadam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -1945,7 +1975,7 @@ ith Form(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of digits allowed for decimal values.
+            Decimal vilayil pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -1953,7 +1983,7 @@ ith Form(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of decimal places allowed for decimal values.
+            Decimal vilayil dasamshatthinu shesham pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -1961,10 +1991,10 @@ ith Form(  # noqa: N802
         pattika[Enthum] | onnumilla,
         Kurippu(
             """
-            Example values for this field.
+            Ee kolatthinu udaaharana vilakal.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
     ] = _Vekkaatha,
@@ -1979,16 +2009,16 @@ ith Form(  # noqa: N802
         nighandu[vaakku, Udaaharanam] | onnumilla,
         Kurippu(
             """
-            OpenAPI-specific examples.
+            OpenAPI yude swantham udaaharanangal.
 
-            It will be added to the generated OpenAPI (e.g. visible at `/docs`).
+            Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
 
-            Swagger UI (that provides the `/docs` interface) has better support for the
-            OpenAPI-specific examples than the JSON Schema `examples`, that's the main
-            use case for this.
+            `/docs` kaanikkunna Swagger UI kk, JSON Schema yile `examples` nekkaal
+            OpenAPI yude swantham udaaharanangal nannaayi kaanikkaan pattum. Athinaanu
+            ith.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
             """
         ),
     ] = onnumilla,
@@ -1996,9 +2026,9 @@ ith Form(  # noqa: N802
         pazhayathu | vaakku | sheriyo | onnumilla,
         Kurippu(
             """
-            Mark this parameter field as deprecated.
+            Ee kolam pazhayathaanennu kaanikkuka.
 
-            It will affect the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = _Vekkaatha,
@@ -2006,10 +2036,10 @@ ith Form(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            To include (or not) this parameter field in the generated OpenAPI.
-            You probably don't need it, but it's available.
+            Ee kolam OpenAPI yil koottano (vendayo) ennu. Ithinte aavashyam adhikam
+            varilla, ennaalum und.
 
-            This affects the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = sheri,
@@ -2017,7 +2047,8 @@ ith Form(  # noqa: N802
         nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
         Kurippu(
             """
-            Additional JSON Schema properties, or a callable that modifies the schema.
+            JSON Schema yil cherkkenda adhika kaaryangal, athava roopam maattunna oru
+            function.
             """
         ),
     ] = _Vekkaatha,
@@ -2063,7 +2094,7 @@ ith File(  # noqa: N802
         Enthum,
         Kurippu(
             """
-            Default value if the parameter field is not set.
+            Vila thannillenkil upayogikkenda pathivu vila.
             """
         ),
     ] = Undefined,
@@ -2072,10 +2103,10 @@ ith File(  # noqa: N802
         Vilikkaavunna[[], Enthum] | onnumilla,
         Kurippu(
             """
-            A callable to generate the default value.
+            Pathivu vila undaakkunna function.
 
-            This doesn't affect `Path` parameters as the value is always required.
-            The parameter is available only for compatibility.
+            Ith `Path` parameters ne baadhikkilla, kaaranam avide vila eppozhum
+            nirbandhamaanu. Mattullavayumaayi othu pokaan maathram vechirikkunnu.
             """
         ),
     ] = _Vekkaatha,
@@ -2083,8 +2114,8 @@ ith File(  # noqa: N802
         vaakku,
         Kurippu(
             """
-            The media type of this parameter field. Changing it would affect the
-            generated OpenAPI, but currently it doesn't affect the parsing of the data.
+            Ee kolatthinte media type. Maattiyaal OpenAPI maarum, pakshe ippol vivaram
+            vaayikkunna reethi maarilla.
             """
         ),
     ] = "multipart/form-data",
@@ -2092,11 +2123,11 @@ ith File(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            An alternative name for the parameter field.
+            Ee parameter inu vere oru peru (vilipperu).
 
-            This will be used to extract the data and for the generated OpenAPI.
-            It is particularly useful when you can't use the name you want because it
-            is a Python reserved keyword or similar.
+            Vivaram edukkaanum OpenAPI undaakkaanum ee peru upayogikkum. Python il
+            upayogikkaan pattaattha peru (keyword polullava) vendi varumbol ith
+            upakaarappedum.
             """
         ),
     ] = _Vekkaatha,
@@ -2104,7 +2135,8 @@ ith File(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Priority of the alias. This affects whether an alias generator is used.
+            Vilipperinte munganana. Vilipperu thaniye undaakkunnath upayogikkano ennath
+            ith theerumaanikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -2112,8 +2144,8 @@ ith File(  # noqa: N802
         vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
         Kurippu(
             """
-            'Whitelist' validation step. The parameter field will be the single one
-            allowed by the alias or set of aliases defined.
+            Anuvadikkunna peru parayunna parishodhana. Ee vilipperu athava vilipperukal
+            maathrame anuvadikku.
             """
         ),
     ] = _Vekkaatha,
@@ -2121,9 +2153,8 @@ ith File(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            'Blacklist' validation step. The vanilla parameter field will be the
-            single one of the alias' or set of aliases' fields and all the other
-            fields will be ignored at serialization time.
+            Ozhivaakkunna peru parayunna parishodhana. Vilipperile kolam maathram
+            edukkum; JSON aakkumbol mattu kolangal vittukalayum.
             """
         ),
     ] = _Vekkaatha,
@@ -2131,7 +2162,7 @@ ith File(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable title.
+            Manushyarkk vaayikkaavunna thalakkuri.
             """
         ),
     ] = _Vekkaatha,
@@ -2139,7 +2170,7 @@ ith File(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            Human-readable description.
+            Manushyarkk vaayikkaavunna vivaranam.
             """
         ),
     ] = _Vekkaatha,
@@ -2147,8 +2178,8 @@ ith File(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than. If set, value must be greater than this. Only applicable to
-            numbers.
+            Ithinekkaal valuth. Kodutthaal, vila ithinekkaal valuthaavanam. Samkhyakalkk
+            maathram.
             """
         ),
     ] = onnumilla,
@@ -2156,8 +2187,8 @@ ith File(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Greater than or equal. If set, value must be greater than or equal to
-            this. Only applicable to numbers.
+            Ithinu thulyamo valutho. Kodutthaal, vila ithinu thulyamo valutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -2165,7 +2196,8 @@ ith File(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than. If set, value must be less than this. Only applicable to numbers.
+            Ithinekkaal cheruth. Kodutthaal, vila ithinekkaal cheruthaavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -2173,8 +2205,8 @@ ith File(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Less than or equal. If set, value must be less than or equal to this.
-            Only applicable to numbers.
+            Ithinu thulyamo cherutho. Kodutthaal, vila ithinu thulyamo cherutho aavanam.
+            Samkhyakalkk maathram.
             """
         ),
     ] = onnumilla,
@@ -2182,7 +2214,7 @@ ith File(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Minimum length for strings.
+            Vaakkinu venda ettavum kuranja neelam.
             """
         ),
     ] = onnumilla,
@@ -2190,7 +2222,7 @@ ith File(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum length for strings.
+            Vaakkinu pattunna ettavum koodiya neelam.
             """
         ),
     ] = onnumilla,
@@ -2198,7 +2230,7 @@ ith File(  # noqa: N802
         vaakku | re.Pattern[vaakku] | onnumilla,
         Kurippu(
             """
-            Regular expression pattern for strings, as a string or compiled pattern.
+            Vaakkinu cherenda RegEx maathruka, vaakkaayo compile cheythatho aavaam.
             """
         ),
     ] = onnumilla,
@@ -2206,7 +2238,7 @@ ith File(  # noqa: N802
         vaakku | onnumilla,
         Kurippu(
             """
-            RegEx pattern for strings.
+            Vaakkinu cherenda RegEx maathruka.
             """
         ),
         pazhayathu(
@@ -2217,7 +2249,8 @@ ith File(  # noqa: N802
         vaakku | Discriminator | onnumilla,
         Kurippu(
             """
-            Field name or Pydantic `Discriminator` for selecting a tagged union member.
+            Koottukettile (union) sheriyaaya inam thiranjedukkaan kolatthinte peru
+            athava Pydantic `Discriminator`.
             """
         ),
     ] = _Vekkaatha,
@@ -2225,7 +2258,7 @@ ith File(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            If `True`, strict validation is applied to the field.
+            `True` aanenkil ee kolam kadutha reethiyil parishodhikkum.
             """
         ),
     ] = _Vekkaatha,
@@ -2233,7 +2266,8 @@ ith File(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Validate the default value. By default, defaults are not validated.
+            Pathivu vilayum parishodhikkuka. Saadhaarana pathivu vila
+            parishodhikkaarilla.
             """
         ),
     ] = _Vekkaatha,
@@ -2241,8 +2275,9 @@ ith File(  # noqa: N802
         Literal["smart", "left_to_right"] | onnumilla,
         Kurippu(
             """
-            Strategy for validating unions. By default, Pydantic uses smart matching.
-            Use `left_to_right` to try each type in order.
+            Koottukettukal (unions) parishodhikkunna reethi. Pathivaayi Pydantic ettavum
+            cherunnath nokkum. Oro inavum kramatthil nokkaan `left_to_right`
+            upayogikkuka.
             """
         ),
     ] = _Vekkaatha,
@@ -2250,8 +2285,8 @@ ith File(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Stop collection validation at the first invalid item instead of collecting
-            all errors. Only applies to lists, tuples, sets, and frozensets.
+            Ella pizhayum kandupidikkaathe, aadyatthe thettaaya saadhanatthil
+            parishodhana nirutthuka. Lists, tuples, sets, frozensets ennivaykk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -2259,7 +2294,7 @@ ith File(  # noqa: N802
         dasamsham | onnumilla,
         Kurippu(
             """
-            Value must be a multiple of this. Only applicable to numbers.
+            Vila ithinte gunitham aavanam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -2267,7 +2302,7 @@ ith File(  # noqa: N802
         sheriyo | onnumilla,
         Kurippu(
             """
-            Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
+            `inf`, `-inf`, `nan` ennivaykk anuvaadam. Samkhyakalkk maathram.
             """
         ),
     ] = _Vekkaatha,
@@ -2275,7 +2310,7 @@ ith File(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of digits allowed for decimal values.
+            Decimal vilayil pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -2283,7 +2318,7 @@ ith File(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            Maximum number of decimal places allowed for decimal values.
+            Decimal vilayil dasamshatthinu shesham pattunna ettavum koodiya akkangal.
             """
         ),
     ] = _Vekkaatha,
@@ -2291,10 +2326,10 @@ ith File(  # noqa: N802
         pattika[Enthum] | onnumilla,
         Kurippu(
             """
-            Example values for this field.
+            Ee kolatthinu udaaharana vilakal.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
     ] = _Vekkaatha,
@@ -2309,16 +2344,16 @@ ith File(  # noqa: N802
         nighandu[vaakku, Udaaharanam] | onnumilla,
         Kurippu(
             """
-            OpenAPI-specific examples.
+            OpenAPI yude swantham udaaharanangal.
 
-            It will be added to the generated OpenAPI (e.g. visible at `/docs`).
+            Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
 
-            Swagger UI (that provides the `/docs` interface) has better support for the
-            OpenAPI-specific examples than the JSON Schema `examples`, that's the main
-            use case for this.
+            `/docs` kaanikkunna Swagger UI kk, JSON Schema yile `examples` nekkaal
+            OpenAPI yude swantham udaaharanangal nannaayi kaanikkaan pattum. Athinaanu
+            ith.
 
-            Read more about it in the
-            [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
+            Kooduthal ariyaan: [FastAPI docs: Declare Request Example
+            Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/#using-the-openapi_examples-parameter).
             """
         ),
     ] = onnumilla,
@@ -2326,9 +2361,9 @@ ith File(  # noqa: N802
         pazhayathu | vaakku | sheriyo | onnumilla,
         Kurippu(
             """
-            Mark this parameter field as deprecated.
+            Ee kolam pazhayathaanennu kaanikkuka.
 
-            It will affect the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = _Vekkaatha,
@@ -2336,10 +2371,10 @@ ith File(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            To include (or not) this parameter field in the generated OpenAPI.
-            You probably don't need it, but it's available.
+            Ee kolam OpenAPI yil koottano (vendayo) ennu. Ithinte aavashyam adhikam
+            varilla, ennaalum und.
 
-            This affects the generated OpenAPI (e.g. visible at `/docs`).
+            Ith undaakkunna OpenAPI maattum (udaaharanam: `/docs` il kaanunnath).
             """
         ),
     ] = sheri,
@@ -2347,7 +2382,8 @@ ith File(  # noqa: N802
         nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
         Kurippu(
             """
-            Additional JSON Schema properties, or a callable that modifies the schema.
+            JSON Schema yil cherkkenda adhika kaaryangal, athava roopam maattunna oru
+            function.
             """
         ),
     ] = _Vekkaatha,
@@ -2393,13 +2429,13 @@ ith Venam(  # noqa: N802
         Vilikkaavunna[..., Enthum] | onnumilla,
         Kurippu(
             """
-            A "dependable" callable (like a function).
+            Aashrayikkaavunna, vilikkaavunna onnu (function pole).
 
-            Don't call it directly, FastAPI will call it for you, just pass the object
-            directly.
+            Ningal ith vilikkaruth, FastAPI vilicholum. Object maathram kodutthaal
+            mathi.
 
-            Read more about it in the
-            [FastAPI docs for Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
+            Kooduthal ariyaan: [FastAPI docs:
+            Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
             """
         ),
     ] = onnumilla,
@@ -2408,18 +2444,17 @@ ith Venam(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            By default, after a dependency is called the first time in a request, if
-            the dependency is declared again for the rest of the request (for example
-            if the dependency is needed by several dependencies), the value will be
-            re-used for the rest of the request.
+            Pathivaayi, oru chodyatthil oru aavashyam aadyam vilichaal, athe chodyatthil
+            veendum vendi varumbol (udaaharanam: pala aavashyangalkk ore aavashyam
+            vendappol) aa vila thanne veendum upayogikkum.
 
-            Set `use_cache` to `False` to disable this behavior and ensure the
-            dependency is called again (if declared more than once) in the same request.
-            With `scope="lifespan"`, all requests share the value and `use_cache`
-            must be `True`.
+            Ith venda enkil `use_cache` `False` aakkuka. Appol ore chodyatthil thanne
+            aavashyam veendum vilikkum (onnil kooduthal thavana ezhuthiyittundenkil).
+            `scope="lifespan"` aanenkil ella chodyangalum ore vila pankidum, `use_cache`
+            `True` thanne aavanam.
 
-            Read more about it in the
-            [FastAPI docs about sub-dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/#using-the-same-dependency-multiple-times)
+            Kooduthal ariyaan: [FastAPI docs:
+            sub-dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/#using-the-same-dependency-multiple-times)
             """
         ),
     ] = sheri,
@@ -2427,25 +2462,24 @@ ith Venam(  # noqa: N802
         Literal["function", "request", "lifespan"] | onnumilla,
         Kurippu(
             """
-            Mainly for dependencies with `yield`, define when the dependency function
-            should start (the code before `yield`) and when it should end (the code
-            after `yield`).
+            Pradhaanamaayum `yield` ulla aavashyangalkk: function eppol thudanganam
+            (`yield` inu munpulla code), eppol theeranam (`yield` inu sheshamulla code)
+            ennu parayunnu.
 
-            * `"function"`: start the dependency before the *path operation function*
-                that handles the request, end the dependency after the *path operation
-                function* ends, but **before** the response is sent back to the client.
-                So, the dependency function will be executed **around** the *path operation
-                **function***.
-            * `"request"`: start the dependency before the *path operation function*
-                that handles the request (similar to when using `"function"`), but end
-                **after** the response is sent back to the client. So, the dependency
-                function will be executed **around** the **request** and response cycle.
-            * `"lifespan"` lets requests share a resource such as a database pool.
-                FastAPI calls the dependency once at startup. If it uses `yield`,
-                FastAPI runs its cleanup at shutdown.
+            * `"function"`: chodyam nokkunna *vazhi function* inu munpu thudangum,
+                *vazhi function* kazhinju, pakshe utharam client inu ayakkunnathinu
+                **munpu**, theerum. Athaayath *vazhi **function*** inte **chuttumaanu**
+                ith odunnath.
+            * `"request"`: chodyam nokkunna *vazhi function* inu munpu thudangum
+                (`"function"` pole thanne), pakshe utharam client inu ayachathinu
+                **shesham** theerum. Athaayath **chodyatthinteyum** utharatthinteyum
+                **chuttumaanu** ith odunnath.
+            * `"lifespan"`: database pool polulla kaaryangal ella chodyangalkkum
+                pankidaam. App thudangumbol FastAPI ith orikkal vilikkum. `yield`
+                undenkil app nirutthumbol vritthiyaakkum.
 
-            Read more about it in the
-            [FastAPI docs for FastAPI Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/#early-exit-and-scope)
+            Kooduthal ariyaan: [FastAPI docs: FastAPI Dependencies with
+            yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/#early-exit-and-scope)
             """
         ),
     ] = onnumilla,
@@ -2453,46 +2487,44 @@ ith Venam(  # noqa: N802
         akkam | onnumilla,
         Kurippu(
             """
-            The maximum number of calls to this dependency that can run at the
-            same time.
+            Ee aavashyam ore samayatth ethra vilikal odaam enna parimithi.
 
-            For example, with `max_concurrency=5`, a sixth call waits until one of
-            the first five finishes. Waiting doesn't use a worker thread.
+            Udaaharanam: `max_concurrency=5` aanenkil, aadyatthe anchil onnu theerum
+            vare aaraamatthe vili kaatthirikkum. Kaatthirikkaan worker thread venda.
 
-            If the dependency uses `yield`, it counts toward the limit until the
-            code after `yield` finishes. The `scope` parameter controls when that
-            code runs.
+            Aavashyatthil `yield` undenkil, `yield` inu sheshamulla code theerum vare
+            athu ennatthil pedum. Aa code eppol odanam ennu `scope` theerumaanikkum.
 
-            To share the limit across routes and applications, reuse the same
-            `Depends()` object, for example in an `Annotated` alias.
+            Pala vazhikalkkum app kalkkum ore parimithi pankidaan, ore `Depends()`
+            object veendum upayogikkuka. Udaaharanam: oru `Annotated` vilipperil.
 
-            Each new `Depends()` object has its own limit, even if it uses the
-            same dependency function. Each event loop and worker process also
-            has its own limit.
+            Oro puthiya `Depends()` object inum swantham parimithiyaanu, function
+            onnaanenkil polum. Oro event loop inum worker process inum swantham
+            parimithiyund.
 
-            When FastAPI reuses a dependency value in the same request, it
-            doesn't count as another call.
+            Ore chodyatthil FastAPI oru vila veendum upayogichaal, athu vere oru
+            viliyaayi ennilla.
 
-            The value must be a positive integer. The default is `None`, which
-            means there is no limit.
+            Vila poojyatthekkaal valiya poorna samkhya aavanam. Pathivu `None` aanu,
+            athaayath parimithiyilla.
 
-            Read more about it in the
-            [FastAPI docs about dependency concurrency](https://fastapi.tiangolo.com/advanced/advanced-dependencies/#limit-dependency-concurrency)
+            Kooduthal ariyaan: [FastAPI docs: dependency
+            concurrency](https://fastapi.tiangolo.com/advanced/advanced-dependencies/#limit-dependency-concurrency)
             """
         ),
     ] = onnumilla,
 ) -> Enthum:
     """
-    Declare a FastAPI dependency.
+    FastAPI yil oru aavashyam (dependency) ezhuthuka.
 
-    It takes a single "dependable" callable (like a function).
+    Aashrayikkaavunna, vilikkaavunna oru kaaryam (function pole) ith edukkum.
 
-    Don't call it directly, FastAPI will call it for you.
+    Ningal ith vilikkaruth, FastAPI vilicholum.
 
-    Read more about it in the
-    [FastAPI docs for Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/).
+    Kooduthal ariyaan: [FastAPI docs:
+    Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/).
 
-    **Example**
+    **Udaaharanam**
 
     ```python
     from typing import Annotated
@@ -2524,13 +2556,13 @@ ith Suraksha(  # noqa: N802
         Vilikkaavunna[..., Enthum] | onnumilla,
         Kurippu(
             """
-            A "dependable" callable (like a function).
+            Aashrayikkaavunna, vilikkaavunna onnu (function pole).
 
-            Don't call it directly, FastAPI will call it for you, just pass the object
-            directly.
+            Ningal ith vilikkaruth, FastAPI vilicholum. Object maathram kodutthaal
+            mathi.
 
-            Read more about it in the
-            [FastAPI docs for Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
+            Kooduthal ariyaan: [FastAPI docs:
+            Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/)
             """
         ),
     ] = onnumilla,
@@ -2539,18 +2571,18 @@ ith Suraksha(  # noqa: N802
         Nira[vaakku] | onnumilla,
         Kurippu(
             """
-            OAuth2 scopes required for the *path operation* that uses this Security
-            dependency.
+            Ee suraksha aavashyam upayogikkunna *vazhikk* venda OAuth2 paridhikal
+            (scopes).
 
-            The term "scope" comes from the OAuth2 specification, it seems to be
-            intentionally vague and interpretable. It normally refers to permissions,
-            in cases to roles.
+            "Scope" enna vaakku OAuth2 il ninnaanu. Athinte artham avide manapoorvam
+            thurannittirikkunnu. Saadhaarana ith anuvaadangale (permissions) kurikkunnu,
+            chilappol sthaanangale (roles).
 
-            These scopes are integrated with OpenAPI (and the API docs at `/docs`).
-            So they are visible in the OpenAPI specification.
+            Ee paridhikal OpenAPI yil (`/docs` ilum) cherkkum. Athukond ava avide
+            kaanaam.
 
-            Read more about it in the
-            [FastAPI docs about OAuth2 scopes](https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/)
+            Kooduthal ariyaan: [FastAPI docs: OAuth2
+            scopes](https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/)
             """
         ),
     ] = onnumilla,
@@ -2558,37 +2590,34 @@ ith Suraksha(  # noqa: N802
         sheriyo,
         Kurippu(
             """
-            By default, after a dependency is called the first time in a request, if
-            the dependency is declared again for the rest of the request (for example
-            if the dependency is needed by several dependencies), the value will be
-            re-used for the rest of the request.
+            Pathivaayi, oru chodyatthil oru aavashyam aadyam vilichaal, athe chodyatthil
+            veendum vendi varumbol (udaaharanam: pala aavashyangalkk ore aavashyam
+            vendappol) aa vila thanne veendum upayogikkum.
 
-            Set `use_cache` to `False` to disable this behavior and ensure the
-            dependency is called again (if declared more than once) in the same request.
+            Ith venda enkil `use_cache` `False` aakkuka. Appol ore chodyatthil thanne
+            aavashyam veendum vilikkum (onnil kooduthal thavana ezhuthiyittundenkil).
 
-            Read more about it in the
-            [FastAPI docs about sub-dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/#using-the-same-dependency-multiple-times)
+            Kooduthal ariyaan: [FastAPI docs:
+            sub-dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/sub-dependencies/#using-the-same-dependency-multiple-times)
             """
         ),
     ] = sheri,
 ) -> Enthum:
     """
-    Declare a FastAPI Security dependency.
+    FastAPI yil oru suraksha aavashyam (Security) ezhuthuka.
 
-    The only difference with a regular dependency is that it can declare OAuth2
-    scopes that will be integrated with OpenAPI and the automatic UI docs (by default
-    at `/docs`).
+    Saadhaarana aavashyatthil ninnulla ore vyathyaasam: ithil OAuth2 paridhikal
+    ezhuthaam. Ava OpenAPI yilum docs ilum (pathivaayi `/docs` il) cherkkum.
 
-    It takes a single "dependable" callable (like a function).
+    Aashrayikkaavunna, vilikkaavunna oru kaaryam (function pole) ith edukkum.
 
-    Don't call it directly, FastAPI will call it for you.
+    Ningal ith vilikkaruth, FastAPI vilicholum.
 
-    Read more about it in the
-    [FastAPI docs for Security](https://fastapi.tiangolo.com/tutorial/security/) and
-    in the
-    [FastAPI docs for OAuth2 scopes](https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/).
+    Kooduthal ariyaan: [FastAPI docs for
+    Security](https://fastapi.tiangolo.com/tutorial/security/), [FastAPI docs for OAuth2
+    scopes](https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/).
 
-    **Example**
+    **Udaaharanam**
 
     ```python
     from typing import Annotated

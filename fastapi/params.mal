@@ -794,9 +794,9 @@ tharam Venam:
     upayogikku_orma: sheriyo = sheri
     paridhi: Literal["function", "request", "lifespan"] | onnumilla = onnumilla
     koodiya_concurrency: akkam | onnumilla = kolam(pathivu=onnumilla, kw_only=sheri)
-    # Identity prevents typing.Annotated from merging independent declarations.
-    # Keep this init field so dataclasses.replace preserves it when inferring
-    # the dependency callable from an annotation.
+    # Verevere ezhuthiyava typing.Annotated onnikkaathirikkaan identity upayogikkunnu.
+    # Kurippadiyil ninnu aavashyam kandupidikkumbol dataclasses.replace ith
+    # nilanirtthaan ee init kolam venam.
     _concurrency: _AavashyamConcurrency | onnumilla = kolam(
         pathivu=onnumilla, repr=thettu, kw_only=sheri
     )
@@ -809,7 +809,7 @@ tharam Venam:
             vitto
         inam(ente.koodiya_concurrency) is alla akkam allengil ente.koodiya_concurrency < 1 aanengil:
             eriyu VilaPizha("max_concurrency must be a positive integer or None")
-        # A replacement with a different limit needs separate accounting.
+        # Vere parimithiyulla pakaratthinu vere kanakku venam.
         (
             ente._concurrency is onnumilla
             allengil ente._concurrency.koodiya_concurrency != ente.koodiya_concurrency

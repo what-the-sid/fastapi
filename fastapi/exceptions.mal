@@ -16,15 +16,15 @@ tharam LakshyamChuttupaadu(TypedNighandu, total=thettu):
 
 tharam HTTPKuzhappam(StarletteHTTPKuzhappam):
     """
-    An HTTP exception you can raise in your own code to show errors to the client.
+    Client inu pizha kaanikkaan ningalude code il eriyaavunna HTTP kuzhappam.
 
-    This is for client errors, invalid authentication, invalid data, etc. Not for server
-    errors in your code.
+    Ith client inte pizhakalkk ullathaanu: sheriyallaattha thelivu, sheriyallaattha
+    vivaram, angane. Ningalude code ile server pizhakalkk alla.
 
-    Read more about it in the
-    [FastAPI docs for Handling Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/).
+    Kooduthal ariyaan: [FastAPI docs: Handling
+    Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/).
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from fastapi import FastAPI, HTTPException
@@ -48,10 +48,10 @@ tharam HTTPKuzhappam(StarletteHTTPKuzhappam):
             akkam,
             Kurippu(
                 """
-                HTTP status code to send to the client.
+                Client inu ayakkenda HTTP avastha code.
 
-                Read more about it in the
-                [FastAPI docs for Handling Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/#use-httpexception)
+                Kooduthal ariyaan: [FastAPI docs: Handling
+                Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/#use-httpexception)
                 """
             ),
         ],
@@ -59,11 +59,10 @@ tharam HTTPKuzhappam(StarletteHTTPKuzhappam):
             Enthum,
             Kurippu(
                 """
-                Any data to be sent to the client in the `detail` key of the JSON
-                response.
+                JSON utharatthile `detail` enna thaakkolil client inu ayakkenda vivaram.
 
-                Read more about it in the
-                [FastAPI docs for Handling Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/#use-httpexception)
+                Kooduthal ariyaan: [FastAPI docs: Handling
+                Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/#use-httpexception)
                 """
             ),
         ] = onnumilla,
@@ -71,10 +70,10 @@ tharam HTTPKuzhappam(StarletteHTTPKuzhappam):
             Mapping[vaakku, vaakku] | onnumilla,
             Kurippu(
                 """
-                Any headers to send to the client in the response.
+                Utharatthil client inu ayakkenda thalakkettukal.
 
-                Read more about it in the
-                [FastAPI docs for Handling Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/#add-custom-headers)
+                Kooduthal ariyaan: [FastAPI docs: Handling
+                Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/#add-custom-headers)
 
                 """
             ),
@@ -85,15 +84,15 @@ tharam HTTPKuzhappam(StarletteHTTPKuzhappam):
 
 tharam WebSocketKuzhappam(StarletteWebSocketKuzhappam):
     """
-    A WebSocket exception you can raise in your own code to show errors to the client.
+    Client inu pizha kaanikkaan ningalude code il eriyaavunna WebSocket kuzhappam.
 
-    This is for client errors, invalid authentication, invalid data, etc. Not for server
-    errors in your code.
+    Ith client inte pizhakalkk ullathaanu: sheriyallaattha thelivu, sheriyallaattha
+    vivaram, angane. Ningalude code ile server pizhakalkk alla.
 
-    Read more about it in the
-    [FastAPI docs for WebSockets](https://fastapi.tiangolo.com/advanced/websockets/).
+    Kooduthal ariyaan: [FastAPI docs:
+    WebSockets](https://fastapi.tiangolo.com/advanced/websockets/).
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from typing import Annotated
@@ -131,8 +130,8 @@ tharam WebSocketKuzhappam(StarletteWebSocketKuzhappam):
             akkam,
             Kurippu(
                 """
-                A closing code from the
-                [valid codes defined in the specification](https://datatracker.ietf.org/doc/html/rfc6455#section-7.4.1).
+                Adaykkunna code: [valid codes defined in the
+                specification](https://datatracker.ietf.org/doc/html/rfc6455#section-7.4.1).
                 """
             ),
         ],
@@ -140,13 +139,13 @@ tharam WebSocketKuzhappam(StarletteWebSocketKuzhappam):
             vaakku | onnumilla,
             Kurippu(
                 """
-                The reason to close the WebSocket connection.
+                WebSocket bandham adaykkaanulla kaaranam.
 
-                It is UTF-8-encoded data. The interpretation of the reason is up to the
-                application, it is not specified by the WebSocket specification.
+                Ith UTF-8 vivaramaanu. Kaaranam engane manassilaakkanam ennu app
+                theerumaanikkum; WebSocket niyamatthil athu paranjittilla.
 
-                It could contain text that could be human-readable or interpretable
-                by the client code, etc.
+                Manushyarkk vaayikkaavunnatho client code inu manassilaakunnatho aaya
+                vaakkukal ithil undaavaam.
                 """
             ),
         ] = onnumilla,
@@ -160,14 +159,14 @@ WebSocketPizhaMaathruka: inam[Maathruka] = srishtikku_maathruka("WebSocket")
 
 tharam FastAPIPizha(RuntimePizha):
     """
-    A generic, FastAPI-specific error.
+    FastAPI yude swantham pothuvaaya pizha.
     """
 
 
 tharam AavashyamParidhiPizha(FastAPIPizha):
     """
-    A dependency declared that it depends on another dependency with an invalid
-    (narrower) scope.
+    Oru aavashyam aashrayikkunnath sheriyallaattha (cheriya) paridhi ulla vere oru
+    aavashyattheyaanu.
     """
 
 
@@ -245,12 +244,14 @@ tharam UtharamParishodhanaPizha(ParishodhanaKuzhappam):
 
 tharam PydanticV1NotSupportedPizha(FastAPIPizha):
     """
-    A pydantic.v1 model is used, which is no longer supported.
+    pydantic.v1 maathruka upayogichirikkunnu. Athinu ippol pinthuna illa.
     """
 
 
 tharam FastAPIDeprecationMunnariyippu(AalMunnariyippu):
     """
-    A custom deprecation warning as DeprecationWarning is ignored
-    Ref: https://sethmlarson.dev/deprecations-via-warnings-dont-work-for-python-libraries
+    Pazhayathaanennu parayaan swantham munnariyippu. DeprecationWarning aarum kaanilla,
+    athukondaanu ith.
+    Ref:
+    https://sethmlarson.dev/deprecations-via-warnings-dont-work-for-python-libraries
     """

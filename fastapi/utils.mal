@@ -123,11 +123,12 @@ ith edukku_vila_or_pathivu(
     *adhikam_saadhanangal: PathivuPlaceholder | PathivuInam,
 ) -> PathivuPlaceholder | PathivuInam:
     """
-    Pass items or `DefaultPlaceholder`s by descending priority.
+    Saadhanangal athava `DefaultPlaceholder` kal pradhaanyam kuranju varunna kramatthil
+    kodukkuka.
 
-    The first one to _not_ be a `DefaultPlaceholder` will be returned.
+    `DefaultPlaceholder` _allaattha_ aadyatthe saadhanam tharum.
 
-    Otherwise, the first item (a `DefaultPlaceholder`) will be returned.
+    Angane onnumillenkil aadyatthe saadhanam (oru `DefaultPlaceholder`) tharum.
     """
     saadhanangal (first_saadhanam,) + adhikam_saadhanangal aanu
     saadhanangal ile oro saadhanam:

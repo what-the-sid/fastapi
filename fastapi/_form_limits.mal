@@ -7,16 +7,17 @@ typing_extensions il ninnu TypedNighandu konduvaa
 
 @with_config(ConfigNighandu(kadutha=sheri, adhikam="forbid"))
 tharam _FormParimithikal(TypedNighandu, total=thettu):
-    """Limits for automatic parsing of `Form`, `File`, and `UploadFile` parameters."""
+    """`Form`, `File`, `UploadFile` ennee parameters thaniye vaayikkumbol ulla
+    parimithikal."""
 
     koodiya_kolangal: Kurippode[
-        NonNegativeAkkam, Kurippu("Maximum number of non-file form fields.")
+        NonNegativeAkkam, Kurippu("Form il pattunna, file allaattha kolangalude ettavum koodiya ennam.")
     ]
     koodiya_files: Kurippode[
-        NonNegativeAkkam, Kurippu("Maximum number of files in a multipart form.")
+        NonNegativeAkkam, Kurippu("Multipart form il pattunna files inte ettavum koodiya ennam.")
     ]
     koodiya_part_valippam: Kurippode[
-        NonNegativeAkkam, Kurippu("Maximum size of a non-file field in bytes.")
+        NonNegativeAkkam, Kurippu("File allaattha oru kolatthinte ettavum koodiya valippam, bytes il.")
     ]
 
 

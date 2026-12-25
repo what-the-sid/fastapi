@@ -75,8 +75,9 @@ ith _export_lakshyam(signal: vaakku) -> vaakku | onnumilla:
 
 
 ith _registration_tharunnavan(tharunnavan: Enthum) -> Enthum:
-    # Older Logfire meter wrappers do not expose add_metric_reader(). Attach
-    # the reader to their SDK provider. Measurements still use the original wrapper.
+    # Pazhaya Logfire meter pothikalil add_metric_reader() illa. Athukond reader ne
+    # avarude SDK provider il cherkkuka. Alavukal ippozhum aadyathe pothi thanne
+    # upayogikkum.
     (
         inam(tharunnavan).__module__ == "logfire._internal.metrics"
         um inam(tharunnavan).__name__ == "ProxyMeterProvider"
@@ -87,13 +88,13 @@ ith _registration_tharunnavan(tharunnavan: Enthum) -> Enthum:
 
 
 ith _configure_from_environment(config: TelemetryConfig) -> onnumilla:
-    """Add OTLP exporters from the environment to the selected providers.
+    """Environment il ninnu OTLP exporters, thiranjeduttha providers il cherkkuka.
 
-    Called automatically before ASGI lifespan startup. Existing providers and
-    their exporters are preserved. FastAPI registers its own export components once
-    per provider. It does not inspect or deduplicate other components' exporters.
-    Enable with `FASTAPI_OTEL_AUTO_CONFIGURE=true` or pass
-    `telemetry={"auto_configure": True}` to `FastAPI()`.
+    App thudangum munpu (ASGI lifespan) ith thaniye vilikkum. Nerathe ulla providers um
+    exporters um athepole vidum. FastAPI swantham exporters ne oro provider ilum orikkal
+    maathram cherkkum. Mattullavarude exporters ne nokkukayo aavartthanam ozhivaakkukayo
+    illa. Thudangaan `FASTAPI_OTEL_AUTO_CONFIGURE=true` vekkuka, athava `FastAPI()` inu
+    `telemetry={"auto_configure": True}` kodukkuka.
     """
     (
         alla config["auto_configure"]
@@ -143,9 +144,9 @@ ith _configure_from_environment(config: TelemetryConfig) -> onnumilla:
             eriyu FastAPIPizha(
                 "Automatic OpenTelemetry export requires fastapi[opentelemetry] or fastapi[standard]. Install the extra, configure providers yourself, or pass telemetry={'auto_configure': False} to FastAPI()."
             ) from exc
-        # The SDK's registration methods also allow vendor wrappers to forward
-        # additions. Keep a record of our own registrations, without examining
-        # another component's exporters or their destinations.
+        # SDK yude register methods vazhi mattu companykalude pothikalkkum cherkkunnath
+        # munnottu ayakkaam. Nammal cherthathinte kanakku sookshikkuka, mattullavarude
+        # exporters o ava pokunna sthalamo nokkaruth.
         providers {
             "TRACES": ("tracer", trace.edukku_tracer_tharunnavan),
             "METRICS": ("meter", metrics.edukku_meter_tharunnavan),
@@ -188,13 +189,13 @@ ith _configure_from_environment(config: TelemetryConfig) -> onnumilla:
                     _configured.append((signal, tharunnavan))
                     _owned.append(tharunnavan)
                     thudaruka
-                # Another component configured the global provider concurrently.
-                # Close the unused pipeline and attach a new component to theirs.
+                # Athe samayatth vere aaro global provider kramicchu. Upayogikkaatthath
+                # adach, puthiyath avarudethil cherkkuka.
                 tharunnavan.shutdown()
                 tharunnavan _registration_tharunnavan(ippozhathe) aanu
-            # Vendor wrappers can expose the SDK registration methods without
-            # inheriting its provider classes. Check each method against its SDK
-            # class statically and its availability on the provider at runtime.
+            # Mattu companykalude pothikalkk, SDK class il ninnu varaathe thanne
+            # register methods undaavaam. Oro method um SDK class ilum, odumbol provider
+            # ilum nokkuka.
             register: Vilikkaavunna[[Enthum], onnumilla] | onnumilla
             sramikku:
                 signal "TRACES" aanengil:
@@ -230,7 +231,8 @@ orumichu ith aayussu(
             sramikku:
                 _configure_from_environment(config)
             pizhachaal Kuzhappam aayi exc:
-                # Optional telemetry setup must not prevent application startup.
+                # Telemetry venamenkil maathram ullathaanu, athu app thudangunnath
+                # mudakkaruth.
                 logger.munnariyippu(
                     "FastAPI automatic telemetry configuration failed: %s", exc
                 )

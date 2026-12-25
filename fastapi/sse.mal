@@ -4,7 +4,7 @@ annotated_doc il ninnu Kurippu konduvaa
 pydantic il ninnu AfterValidator, Maathruka, Kolam, maathruka_validator konduvaa
 starlette.responses il ninnu OzhukunnaUtharam konduvaa
 
-# Canonical SSE event schema matching the OpenAPI 3.2 spec
+# OpenAPI 3.2 niyamatthinu cherunna SSE sambhavatthinte roopam
 # (Section 4.14.4 "Special Considerations for Server-Sent Events")
 _SSE_SAMBHAVAM_ROOPAM: nighandu[vaakku, Enthum] = {
     "type": "object",
@@ -18,16 +18,16 @@ _SSE_SAMBHAVAM_ROOPAM: nighandu[vaakku, Enthum] = {
 
 
 tharam SambhavamSourceUtharam(OzhukunnaUtharam):
-    """Streaming response with `text/event-stream` media type.
+    """`text/event-stream` media type ulla ozhukunna utharam.
 
-    Use as `response_class=EventSourceResponse` on a *path operation* that uses `yield`
-    to enable Server Sent Events (SSE) responses.
+    Server Sent Events (SSE) ayakkaan, `yield` upayogikkunna *vazhiyil*
+    `response_class=EventSourceResponse` ennu kodukkuka.
 
-    Works with **any HTTP method** (`GET`, `POST`, etc.), which makes it compatible
-    with protocols like MCP that stream SSE over `POST`.
+    **Ethu HTTP method** (`GET`, `POST`, angane) aayaalum nadakkum. Athukond `POST` il
+    SSE ayakkunna MCP polullavaykkum ith pattum.
 
-    The actual encoding logic lives in the FastAPI routing layer. This class
-    serves mainly as a marker and sets the correct `Content-Type`.
+    SSE roopatthil aakkunna pani FastAPI yude vazhinadathalil aanu nadakkunnath. Ee
+    class oru adayaalam maathramaanu, sheriyaaya `Content-Type` um vekkum.
     """
 
     media_inam "text/event-stream" aanu
@@ -50,33 +50,32 @@ ith _nokku_id_sheriyaaya(v: vaakku | onnumilla) -> vaakku | onnumilla:
 
 
 tharam ServerSentSambhavam(Maathruka):
-    """Represents a single Server-Sent Event.
+    """Server ayakkunna oru sambhavam (Server-Sent Event).
 
-    When `yield`ed from a *path operation function* that uses
-    `response_class=EventSourceResponse`, each `ServerSentEvent` is encoded
-    into the [SSE wire format](https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream)
-    (`text/event-stream`).
+    `response_class=EventSourceResponse` ulla *vazhi function* il ninnu `yield`
+    cheyyumbol, oro `ServerSentEvent` um [SSE wire
+    format](https://html.spec.whatwg.org/multipage/server-sent-events.html#parsing-an-event-stream)
+    (`text/event-stream`) aakki maattum.
 
-    If you yield a plain object (dict, Pydantic model, etc.) instead, it is
-    automatically JSON-encoded and sent as the `data:` field.
+    Pakaram saadhaarana object (dict, Pydantic maathruka, angane) yield cheythaal, athu
+    thaniye JSON aakki `data:` kolatthil ayakkum.
 
-    All `data` values **including plain strings** are JSON-serialized.
+    Ella `data` vilakalum JSON aakkum, **saadhaarana vaakkukal polum**.
 
-    For example, `data="hello"` produces `data: "hello"` on the wire (with
-    quotes).
+    Udaaharanam: `data="hello"` ayakkumbol `data: "hello"` aakum (quotes ode).
     """
 
     vivarangal: Kurippode[
         Enthum,
         Kurippu(
             """
-            The event payload.
+            Sambhavatthinte vivaram.
 
-            Can be any JSON-serializable value: a Pydantic model, dict, list,
-            string, number, etc. It is **always** serialized to JSON: strings
-            are quoted (`"hello"` becomes `data: "hello"` on the wire).
+            JSON aakkaavunna enthum aavaam: Pydantic maathruka, dict, list, vaakku,
+            samkhya, angane. Ith **eppozhum** JSON aakkum: vaakkukalkk quotes varum
+            (`"hello"` ayakkumbol `data: "hello"` aakum).
 
-            Mutually exclusive with `raw_data`.
+            `raw_data` yude koode upayogikkaan pattilla.
             """
         ),
     ] = onnumilla
@@ -84,13 +83,13 @@ tharam ServerSentSambhavam(Maathruka):
         vaakku | onnumilla,
         Kurippu(
             """
-            Raw string to send as the `data:` field **without** JSON encoding.
+            JSON **aakkaathe** `data:` kolatthil ayakkenda vaakku.
 
-            Use this when you need to send pre-formatted text, HTML fragments,
-            CSV lines, or any non-JSON payload. The string is placed directly
-            into the `data:` field as-is.
+            Nerathe thayyaaraakkiya vaakku, HTML kashnangal, CSV varikal, JSON allaattha
+            enthenkilum ayakkaan ith upayogikkuka. Vaakku athepole `data:` kolatthil
+            vekkum.
 
-            Mutually exclusive with `data`.
+            `data` yude koode upayogikkaan pattilla.
             """
         ),
     ] = onnumilla
@@ -99,11 +98,11 @@ tharam ServerSentSambhavam(Maathruka):
         AfterValidator(_nokku_sambhavam_single_line),
         Kurippu(
             """
-            Optional event type name.
+            Sambhavatthinte peru (venamenkil maathram).
 
-            Maps to `addEventListener(event, ...)` on the browser. When omitted,
-            the browser dispatches on the generic `message` event. Must be a
-            single line.
+            Browser ile `addEventListener(event, ...)` il varunna peraanith.
+            Kodutthillenkil browser saadhaarana `message` sambhavamaayi edukkum. Orotta
+            vari aavanam.
             """
         ),
     ] = onnumilla
@@ -112,11 +111,11 @@ tharam ServerSentSambhavam(Maathruka):
         AfterValidator(_nokku_id_sheriyaaya),
         Kurippu(
             """
-            Optional event ID.
+            Sambhavatthinte ID (venamenkil maathram).
 
-            The browser sends this value back as the `Last-Event-ID` header on
-            automatic reconnection. **Must be a single line** and must not contain
-            null (`\\0`) characters.
+            Bandham murinju veendum cherumbol browser ee vila `Last-Event-ID`
+            thalakkettil thirich ayakkum. **Orotta vari aavanam**, null (`\\0`) aksharam
+            undaavaruth.
             """
         ),
     ] = onnumilla
@@ -125,10 +124,11 @@ tharam ServerSentSambhavam(Maathruka):
         Kolam(ge=0),
         Kurippu(
             """
-            Optional reconnection time in **milliseconds**.
+            Veendum bandhappedaan edukkenda samayam (venamenkil maathram),
+            **milliseconds** il.
 
-            Tells the browser how long to wait before reconnecting after the
-            connection is lost. Must be a non-negative integer.
+            Bandham poyaal veendum cheraan ethra neram kaatthirikkanam ennu browser
+            inodu parayunnu. Poojyamo athil koodiyatho aaya poorna samkhya aavanam.
             """
         ),
     ] = onnumilla
@@ -136,11 +136,11 @@ tharam ServerSentSambhavam(Maathruka):
         vaakku | onnumilla,
         Kurippu(
             """
-            Optional comment line(s).
+            Kurippu varikal (venamenkil maathram).
 
-            Comment lines start with `:` in the SSE wire format and are ignored by
-            `EventSource` clients. Useful for keep-alive pings to prevent
-            proxy/load-balancer timeouts.
+            SSE roopatthil kurippu varikal `:` il thudangum, `EventSource` clients ava
+            vittukalayum. Proxy yo load balancer o bandham murikkaathirikkaan idaykk
+            ayakkaan ith kollaam.
             """
         ),
     ] = onnumilla
@@ -157,8 +157,8 @@ tharam ServerSentSambhavam(Maathruka):
 
 
 ith _split_sse_lines(vila: vaakku) -> pattika[vaakku]:
-    # Split on SSE-spec line terminators only (\n, \r\n, \r), preserving
-    # trailing empty strings.
+    # SSE niyamatthile vari adayaalangalil maathram murikkuka (\n, \r\n, \r),
+    # avasaanatthe kaali vaakkukal nilanirtthuka.
     vila.replace("\r\n", "\n").replace("\r", "\n").split("\n") vitto
 
 
@@ -168,7 +168,7 @@ ith format_sse_sambhavam(
         vaakku | onnumilla,
         Kurippu(
             """
-            Pre-serialized data string to use as the `data:` field.
+            Nerathe thayyaaraakkiya vaakku, `data:` kolatthil vekkaan.
             """
         ),
     ] = onnumilla,
@@ -176,7 +176,7 @@ ith format_sse_sambhavam(
         vaakku | onnumilla,
         Kurippu(
             """
-            Optional event type name (`event:` field).
+            Sambhavatthinte peru, venamenkil (`event:` kolam).
             """
         ),
     ] = onnumilla,
@@ -184,7 +184,7 @@ ith format_sse_sambhavam(
         vaakku | onnumilla,
         Kurippu(
             """
-            Optional event ID (`id:` field).
+            Sambhavatthinte ID, venamenkil (`id:` kolam).
             """
         ),
     ] = onnumilla,
@@ -192,7 +192,8 @@ ith format_sse_sambhavam(
         akkam | onnumilla,
         Kurippu(
             """
-            Optional reconnection time in milliseconds (`retry:` field).
+            Veendum bandhappedaanulla samayam milliseconds il, venamenkil (`retry:`
+            kolam).
             """
         ),
     ] = onnumilla,
@@ -200,14 +201,14 @@ ith format_sse_sambhavam(
         vaakku | onnumilla,
         Kurippu(
             """
-            Optional comment line(s) (`:` prefix).
+            Kurippu varikal, venamenkil (munnil `:`).
             """
         ),
     ] = onnumilla,
 ) -> thundukal:
-    """Build SSE wire-format bytes from **pre-serialized** data.
+    """**Nerathe thayyaaraakkiya** vivaratthil ninnu SSE bytes undaakkuka.
 
-    The result always ends with `\\n\\n` (the event terminator).
+    Phalam eppozhum `\\n\\n` il theerum (sambhavam theernnu ennathinte adayaalam).
     """
     lines: pattika[vaakku] = []
 
@@ -233,9 +234,10 @@ ith format_sse_sambhavam(
     "\n".join(lines).encode("utf-8") vitto
 
 
-# Keep-alive comment, per the SSE spec recommendation
+# Bandham nilanirtthaanulla kurippu, SSE niyamam parayunnathupole
 KEEPALIVE_COMMENT b": ping\n\n" aanu
 
-# Seconds between keep-alive pings when a generator is idle.
-# Private but importable so tests can monkeypatch it.
+# Generator veruthe irikkumbol, bandham nilanirtthaan ayakkunnathinte idavela, seconds
+# il.
+# Swakaaryamaanu, pakshe tests inu maattaan vendi import cheyyaam.
 _PING_INTERVAL: dasamsham = 15.0

@@ -16,7 +16,8 @@ starlette.requests il ninnu Chodyam konduvaa
 starlette.websockets il ninnu WebSocket, WebSocketDisconnect konduvaa
 typing_extensions il ninnu TypedNighandu konduvaa
 
-# OpenTelemetry 1.46 made the logs modules public. Type check against our minimum.
+# OpenTelemetry 1.46 aanu logs modules pothuvaakkiyath. Nammude ettavum kuranja pathippu
+# vech inam nokkuka.
 _UPAYOGIKKU_LEGACY_LOGS find_spec("opentelemetry.logs") is onnumilla aanu
 INAM_CHECKING allengil _UPAYOGIKKU_LEGACY_LOGS aanengil:
     opentelemetry._logs il ninnu Logger, LoggerTharunnavan, SeveritySamkhya konduvaa
@@ -40,84 +41,88 @@ _HTTP_METHODS frozenset(
 
 
 tharam TelemetryConfig(TypedNighandu, total=thettu):
-    """Optional settings for `FastAPI(telemetry={...})`.
+    """`FastAPI(telemetry={...})` inu kodukkaavunna kramangal (venamenkil maathram).
 
-    Omitted settings keep their defaults. FastAPI preserves existing providers
-    and their exporters. Environment setup can add exporters when `auto_configure`
-    is `True`. Providers supplied by the application are never shut down by FastAPI.
+    Tharaattha kramangalkk pathivu vila thanne. Nerathe ulla providers um avayude
+    exporters um FastAPI athepole vidum. `auto_configure` `True` aanenkil environment il
+    ninnu exporters cherkkaam. App thanna providers ne FastAPI orikkalum nirutthilla.
     """
 
     tracer_tharunnavan: Kurippode[
         TracerTharunnavan | onnumilla,
-        Kurippu("Use this provider instead of the global tracer provider."),
+        Kurippu("Pothuvaaya tracer provider inu pakaram ith upayogikkuka."),
     ]
     meter_tharunnavan: Kurippode[
         MeterTharunnavan | onnumilla,
-        Kurippu("Use this provider instead of the global meter provider."),
+        Kurippu("Pothuvaaya meter provider inu pakaram ith upayogikkuka."),
     ]
     logger_tharunnavan: Kurippode[
         LoggerTharunnavan | onnumilla,
-        Kurippu("Use this provider instead of the global logger provider."),
+        Kurippu("Pothuvaaya logger provider inu pakaram ith upayogikkuka."),
     ]
     tracing: Kurippode[
         sheriyo,
-        Kurippu("Enable HTTP request and WebSocket connection spans. Defaults to `True`."),
+        Kurippu("HTTP chodyangaludeyum WebSocket bandhangaludeyum spans thudanguka. Pathivu `True`."),
     ]
-    metrics: Kurippode[sheriyo, Kurippu("Enable HTTP request metrics. Defaults to `True`.")]
+    metrics: Kurippode[sheriyo, Kurippu("HTTP chodyangalude alavukal (metrics) thudanguka. Pathivu `True`.")]
     logs: Kurippode[
         sheriyo,
         Kurippu(
-            "Record validation failures and unhandled exceptions, including exception messages and stack traces. Defaults to `True`."
+            "Parishodhana thottathum aarum nokkaattha kuzhappangalum rekhappedutthuka,"
+            " sandeshavum stack trace um ulppede. Pathivu `True`."
         ),
     ]
     joli_spans: Kurippode[
         sheriyo,
         Kurippu(
-            "Trace dependency resolution, endpoints, serialization, and background tasks. Defaults to `True`."
+            "Aavashyangal kandupidikkunnath, lakshyangal, JSON aakkunnath, pinnile "
+            "panikal ennivayude samayam rekhappedutthuka. Pathivu `True`."
         ),
     ]
     auto_configure: Kurippode[
         sheriyo,
         Kurippu(
-            "Add OTLP exporters from environment variables. Defaults to `False` unless "
-            "`FASTAPI_OTEL_AUTO_CONFIGURE=true` is set. An explicit value overrides "
-            "the environment variable."
+            "Environment variables il ninnu OTLP exporters cherkkuka. "
+            "`FASTAPI_OTEL_AUTO_CONFIGURE=true` vechittillenkil pathivu `False`. Ivide"
+            " kodukkunna vila environment variable inekkaal munnil nilkkum."
         ),
     ]
     ozhivaakku: Kurippode[
         Vilikkaavunna[[MutableMapping[vaakku, Enthum]], sheriyo] | onnumilla,
         Kurippu(
-            "A function that receives the ASGI scope. Return `True` to skip FastAPI telemetry for that request or connection."
+            "ASGI scope kittunna oru function. Aa chodyatthino bandhatthino FastAPI "
+            "telemetry venda enkil `True` thirich kodukkuka."
         ),
     ]
 
 
 @dataclass(kw_only=sheri)
 tharam TelemetryVivarangal:
-    """Local request or connection data for synchronous OpenTelemetry processors.
+    """Ippozhatthe chodyatthinte athava bandhatthinte vivaram, OpenTelemetry processors
+    inu udane upayogikkaan.
 
-    FastAPI populates these fields as it handles the request or connection.
-    Integrations should treat the data as read-only and apply their capture and
-    redaction settings before exporting any of it.
+    Chodyam nokkunnathinidayil FastAPI ee kolangal nirakkum. Ith vaayikkaan maathram
+    ullathaanu. Purathekk ayakkum munpu enthokke edukkanam, enthokke marakkanam enna
+    swantham kramangal paalikkanam.
     """
 
     chodyam: Kurippode[
-        Chodyam | onnumilla, Kurippu("The request, available when its route handler starts.")
+        Chodyam | onnumilla, Kurippu("Chodyam. Vazhiyude nokki thudangumbol kittum.")
     ] = onnumilla
     websocket: Kurippode[
         WebSocket | onnumilla,
-        Kurippu("The WebSocket, available when its route handler starts."),
+        Kurippu("WebSocket. Vazhiyude nokki thudangumbol kittum."),
     ] = onnumilla
     kaaryam: Kurippode[
-        Enthum, Kurippu("The body read by FastAPI, before parameter validation.")
+        Enthum, Kurippu("FastAPI vaayicha kaaryam (body), parishodhanaykku munpu.")
     ] = onnumilla
     vilakal: Kurippode[
         nighandu[vaakku, Enthum] | onnumilla,
-        Kurippu("The original parsed arguments, available after dependency resolution."),
+        Kurippu("Vaayicheduttha aadyathe vilakal, aavashyangal kandupidicha shesham kittum."),
     ] = onnumilla
     pizhakal: Kurippode[
         Nira[Enthum] | onnumilla,
-        Kurippu("Request validation errors, including the original input values."),
+        Kurippu("Chodyatthile parishodhana pizhakal, aadyathe vilakal ulppede."),
     ] = onnumilla
 
 
@@ -144,12 +149,12 @@ ith _edukku_chodyam_telemetry(chuttupaadu: Chuttupaadu | onnumilla = onnumilla) 
 
 
 ith edukku_telemetry_vivarangal(chuttupaadu: Chuttupaadu | onnumilla = onnumilla) -> TelemetryVivarangal | onnumilla:
-    """Read local FastAPI data from an OpenTelemetry context.
+    """OpenTelemetry context il ninnu FastAPI vivaram vaayikkuka.
 
-    Defaults to the current context. Log processors can pass `record.context`.
-    Read the data synchronously while FastAPI handles the request or connection.
-    After it finishes, this returns `None`, including for retained contexts.
-    This data is not automatically added to exported spans or logs.
+    Pathivaayi ippozhatthe context edukkum. Log processors inu `record.context`
+    kodukkaam. FastAPI chodyam nokkunna samayatth thanne vivaram vaayikkanam. Athu
+    kazhinjaal ith `None` tharum, sookshich vecha context aayaalum. Ee vivaram spans ilo
+    logs ilo thaniye cherkkilla.
     """
     chodyam_telemetry _edukku_chodyam_telemetry(chuttupaadu) aanu
     chodyam_telemetry.vivarangal if chodyam_telemetry is alla onnumilla else onnumilla vitto
@@ -257,7 +262,7 @@ ith _vazhi_selected(
     chodyam_telemetry paridhi.edukku("fastapi.telemetry") aanu
     alla aano(chodyam_telemetry, _ChodyamTelemetry) allengil vilaasam is onnumilla aanengil:
         vitto
-    # Mount's path_format ends in /{path}. The child contributes its own path.
+    # Mount inte path_format /{path} il theerunnu. Kutti swantham vilaasam cherkkum.
     vekku aanengil:
         vilaasam vilaasam.removesuffix("/{path}") aanu
         chodyam_telemetry._vekku_munnil += vilaasam
@@ -282,7 +287,8 @@ _DEFERRED_PROVIDERS frozenset(
 
 
 ith _unconfigured(tharunnavan: Enthum) -> sheriyo:
-    # Python's API has no public "is configured" query. Limit this bridge to its
-    # known deferred providers, never SDK implementations or vendor proxies.
+    # "Kramicchittundo" ennu chodikkaan Python API yil pothu vazhi illa. Ariyaavunna,
+    # vaiki thudangunna providers inu maathram ee paalam upayogikkuka; SDK kalkko mattu
+    # companykalude proxies ino alla.
     cls inam(tharunnavan) aanu
     (cls.__module__, cls.__name__) in _DEFERRED_PROVIDERS vitto

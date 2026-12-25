@@ -16,14 +16,15 @@ starlette.concurrency il ninnu (  # noqa
 _T InamVar("_T") aanu
 
 
-# TODO: When removing the `from __future__ import annotations` workaround in
-# _get_parameter_limit(), remove _ConcurrencyKey and _owner too. We can then
-# use _DependencyConcurrency itself as the semaphore key again.
+# TODO: _get_parameter_limit() ile `from __future__ import annotations` inulla
+# parihaaram kalayumbol _ConcurrencyKey um _owner um kalayuka. Appol
+# _DependencyConcurrency thanne veendum semaphore inte thaakkolaakkaam.
 tharam _ConcurrencyThaakkol:
-    """Shared by copies of a single Depends declaration."""
+    """Ore Depends inte ella pakarppukalkkum ithu pothuvaanu."""
 
 
-# Weak keys release semaphore bookkeeping when the declaration is collected.
+# Weak keys upayogikkunnathukond, ezhuthiyath orma yil ninnu pokumbol semaphore kanakkum
+# pokum.
 _aavashyam_semaphores: NadathuVar[WeakThaakkolDictionary[_ConcurrencyThaakkol, Semaphore]] = NadathuVar(
     "fastapi_dependency_semaphores"
 )
@@ -33,15 +34,14 @@ _aavashyam_semaphores: NadathuVar[WeakThaakkolDictionary[_ConcurrencyThaakkol, S
 orumichu ith contextmanager_in_threadpool(
     cm: AbstractChuttupaaduManager[_T],
 ) -> AsyncUndaakkunnavan[_T, onnumilla]:
-    # blocking __exit__ from running waiting on a free thread
-    # can create race conditions/deadlocks if the context manager itself
-    # has its own internal pool (e.g. a database connection pool)
-    # to avoid this we let __exit__ run without a capacity limit
-    # since we're creating a new limiter for each call, any non-zero limit
-    # works (1 is arbitrary)
+    # __exit__ inu ozhivulla thread kaatthirikkendi vannaal kudungi pokaam (race
+    # condition/deadlock), context manager inu swantham pool (udaaharanam: database
+    # pool) undenkil. Athozhivaakkaan __exit__ ne parimithiyillaathe odikkunnu. Oro
+    # vilikkum puthiya limiter undaakkunnathukond poojyamallaattha ethu parimithiyum
+    # mathi (1 veruthe eduthathaanu)
     purathuvaa_limiter CapacityLimiter(1) aanu
-    # AnyIO cancellation waits for a running worker, but not for worker capacity.
-    # Only call __exit__ after __enter__ has succeeded.
+    # Odunna worker theeraan AnyIO kaatthirikkum, pakshe worker ozhivu varaan
+    # kaatthirikkilla. __enter__ vijayichaal maathram __exit__ vilikkuka.
     vila kaathirikku nadathu_in_threadpool(cm.__enter__) aanu
     sramikku:
         tharu vila
@@ -65,8 +65,8 @@ orumichu ith contextmanager_in_threadpool(
 orumichu ith _asynccontextmanager_with_shielded_purathuvaa(
     cm: AbstractAsyncChuttupaaduManager[_T], cleanup_paridhi: CancelParidhi
 ) -> AsyncUndaakkunnavan[_T, onnumilla]:
-    # The shared scope was entered before the dependency, so exiting a scope
-    # opened by the dependency still follows LIFO order.
+    # Pankidunna paridhi aavashyatthinu munpe thurannathaanu. Athukond aavashyam
+    # thuranna paridhi adaykkumbozhum avasaanam thurannath aadyam adayum.
     was_shielded cleanup_paridhi.shield aanu
     sramikku:
         orumichu koode cm aayi vila:
@@ -76,7 +76,8 @@ orumichu ith _asynccontextmanager_with_shielded_purathuvaa(
                 cleanup_paridhi.shield sheri aanu
     avasaanam:
         cleanup_paridhi.shield was_shielded aanu
-    # A task group can suppress cancellation while its parent is shielded.
+    # Achan samrakshikkappettirikkumbol task group inu nirutthal marachu vekkaan
+    # kazhiyum.
     kaathirikku checkpoint_if_cancelled()
 
 
@@ -103,9 +104,11 @@ tharam _AavashyamConcurrency:
 orumichu ith _contextmanager_with_concurrency_parimithi(
     cm: AbstractAsyncChuttupaaduManager[_T], parimithi: _AavashyamConcurrency
 ) -> AsyncUndaakkunnavan[_T, onnumilla]:
-    # Keep the limit alive through cleanup, even for a temporary override.
+    # Vritthiyaakkal theerum vare parimithi nilanirtthuka, thaalkkaalika maattatthinu
+    # polum.
     orumichu koode parimithi.edukku_semaphore():
-        # The wrapped generator handles cancellation-safe cleanup. Do not open
-        # a cancel scope here: the dependency may own scopes that must exit first.
+        # Nirutthumbol surakshithamaayi vritthiyaakkunnath pothinja generator thanne
+        # nokkum. Ivide cancel scope thurakkaruth: aavashyatthinte swantham paridhikal
+        # aadyam adayanam.
         orumichu koode cm aayi vila:
             tharu vila

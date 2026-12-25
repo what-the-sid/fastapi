@@ -1,4 +1,4 @@
-# The library is written in Malpy (.mal). Python needs one .py file to start it.
+# Ee library Malpy (.mal) il ezhuthiyathaanu. Thudangaan Python inu oru .py file venam.
 import malpy
 
 __version__ = "0.168.4"

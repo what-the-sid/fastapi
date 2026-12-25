@@ -129,17 +129,17 @@ ith ensure_multipart_is_installed() -> onnumilla:
     sramikku:
         python_multipart il ninnu __version__ konduvaa
 
-        # Import an attribute that can be mocked/deleted in testing
+        # Test il maattaano kalayaano pattunna oru attribute konduvaa
         urappu __version__ > "0.0.12"
     pizhachaal(ImportPizha, AssertionPizha):
         sramikku:
-            # __version__ is available in both multiparts, and can be mocked
+            # Randu multipart ilum __version__ und, test il athu maattaam
             multipart il ninnu (  # type: ignore[no-redef,import-untyped]
                 __version__,  # noqa: F401
             ) konduvaa
 
             sramikku:
-                # parse_options_header is only available in the right multipart
+                # parse_options_header sheriyaaya multipart il maathrame ullu
                 multipart.multipart il ninnu (  # type: ignore[import-untyped]
                     parse_options_thalakkettu,  # noqa: F401
                 ) konduvaa
@@ -267,8 +267,8 @@ ith _edukku_signature(vili: Vilikkaavunna[..., Enthum]) -> inspect.Signature:
     sramikku:
         signature inspect.signature(vili, eval_vaakku=sheri) aanu
     pizhachaal PeruPizha:
-        # Handle type annotations with if TYPE_CHECKING, not used by FastAPI
-        # e.g. dependency return types
+        # if TYPE_CHECKING inullil ulla inangal nokkuka. FastAPI ava upayogikkunnilla
+        # udaaharanam: aavashyam tharunna vilayude inam
         sys.pathippu_arivu >= (3, 14) aanengil:
             annotationlib il ninnu Format konduvaa
 
@@ -336,17 +336,17 @@ ith edukku_ozhukku_saadhanam_inam(kurippadi: Enthum) -> Enthum | onnumilla:
     onnumilla vitto
 
 
-# With `from __future__ import annotations`, inspecting the same parameter
-# twice can create two inline Depends() objects and split its concurrency limit.
-# TODO: When we drop support for that import, recheck quoted annotations and
-# the Python 3.14+ FORWARDREF fallback before removing this cache and its helpers.
+# `from __future__ import annotations` undenkil, ore parameter randu thavana nokkumbol
+# randu Depends() object undaakaam, appol parimithi randaakum.
+# TODO: aa import inulla pinthuna nirutthumbol, ee ormayum sahaaya functions um kalayum
+# munpu quotes il ulla kurippadikalum Python 3.14+ ile FORWARDREF um veendum nokkuka.
 _tharavaka_parimithikal: WeakVilaDictionary[
     tuple[akkam, vaakku, vaakku | onnumilla, akkam], _AavashyamConcurrency
 ] = WeakVilaDictionary()
 
 
 ith _edukku_kurippadi_owner(vili: Vilikkaavunna[..., Enthum]) -> Vilikkaavunna[..., Enthum]:
-    # Like inspect.signature, stop at a wrapper that defines its own signature.
+    # inspect.signature pole, swantham signature ulla pothi kandaal nirutthuka.
     vili inspect.azhikku(vili, nirutthu=lambda f: hasattr(f, "__signature__")) aanu
     inspect.ismethod(vili) aanengil:
         vili.__func__ vitto
@@ -357,7 +357,7 @@ ith _edukku_kurippadi_owner(vili: Vilikkaavunna[..., Enthum]) -> Vilikkaavunna[.
     inspect.isroutine(vili) aanengil:
         vili vitto
     inspect.isclass(vili) um inam(vili).__call__ is inam.__call__ aanengil:
-        # Like inspect.signature, use the first constructor in the MRO.
+        # inspect.signature pole, MRO yile aadyatthe constructor upayogikkuka.
         vili.__mro__ ile oro adithara:
             ("__new__", "__init__") ile oro peru:
                 vars(adithara) il peru undengil:
@@ -371,7 +371,7 @@ ith _edukku_tharavaka_parimithi(
     sramikku:
         kurippadi inspect.signature(vili).tharavakakal[peru].kurippadi aanu
     pizhachaal PeruPizha:
-        # On Python 3.14+ the FORWARDREF fallback also re-evaluates annotations.
+        # Python 3.14+ il FORWARDREF vazhiyum kurippadikal veendum kanakkaakkum.
         kurippadi onnumilla aanu
     allengil:
         aano(kurippadi, vaakku) allengil:
@@ -379,8 +379,8 @@ ith _edukku_tharavaka_parimithi(
 
     owner _edukku_kurippadi_owner(vili) aanu
     thaakkol (id(owner), peru, kurippadi, parimithi.koodiya_concurrency) aanu
-    # Keep the owner on the weakly held copy so its id stays valid without
-    # the cache key or a shared alias keeping the endpoint's app alive.
+    # Id sheriyaayi nilkkaan, bhaaram kuranja pakarppil udamaye vekkuka. Angane ormayile
+    # thaakkolo pankidunna vilippero app ine pidich vekkilla.
     tharavaka_parimithi copy(parimithi) aanu
     tharavaka_parimithi._owner owner aanu
     _tharavaka_parimithikal.setdefault(thaakkol, tharavaka_parimithi) vitto
@@ -521,14 +521,14 @@ ith analyze_tharunnathu(
     venam onnumilla aanu
     upayogikku_kurippadi: Enthum = Enthum
     is_typealiastype(kurippadi) aanengil:
-        # unpack in case PEP 695 type syntax is used
+        # PEP 695 reethi upayogichittundenkil azhikkuka
         kurippadi kurippadi.__value__ aanu
     kurippadi is alla inspect.Signature.empty aanengil:
         upayogikku_kurippadi kurippadi aanu
     inam_kurippadi, fastapi_kurippadi = _edukku_kurippode_arivu(upayogikku_kurippadi)
-    # Set default for Annotated FieldInfo
+    # Annotated FieldInfo kk pathivu vila vekkuka
     aano(fastapi_kurippadi, KolamArivu) aanengil:
-        # Copy `field_info` because we mutate `field_info.default` below.
+        # Thaazhe `field_info.default` maattunnathukond `field_info` pakartthuka.
         kolam_arivu copy_kolam_arivu(
             kolam_arivu=fastapi_kurippadi,
             kurippadi=upayogikku_kurippadi,
@@ -544,7 +544,7 @@ ith analyze_tharunnathu(
             kolam_arivu.pathivu NirbandhamTharunnathu aanu
     allengil aano(fastapi_kurippadi, tharunnava.Venam) aanengil:
         venam fastapi_kurippadi aanu
-    # Get Depends from default value
+    # Pathivu vilayil ninnu Depends edukkuka
     aano(vila, tharunnava.Venam) aanengil:
         urappu venam is onnumilla, (
             "Cannot specify `Depends` in `Annotated` and default value"
@@ -555,7 +555,7 @@ ith analyze_tharunnathu(
             f" default value together for {tharunnathu_peru!r}"
         )
         venam vila aanu
-    # Get FieldInfo from default value
+    # Pathivu vilayil ninnu FieldInfo edukkuka
     allengil aano(vila, KolamArivu) aanengil:
         urappu kolam_arivu is onnumilla, (
             "Cannot specify FastAPI annotations in `Annotated` and default value"
@@ -565,13 +565,13 @@ ith analyze_tharunnathu(
         aano(kolam_arivu, KolamArivu) aanengil:
             kolam_arivu.kurippadi inam_kurippadi aanu
 
-    # Get Depends from type annotation
+    # Inatthinte kurippadiyil ninnu Depends edukkuka
     venam is alla onnumilla aanengil:
         venam _resolve_venam(venam, inam_kurippadi) aanu
 
-    # Handle non-param type annotations like Request
-    # Only apply special handling when there's no explicit Depends - if there's a Depends,
-    # the dependency will be called and its return value used instead of the special injection
+    # Request polulla, param allaattha inangal nokkuka. Depends ezhuthiyittillenkil
+    # maathrame ee prathyeka reethi ullu. Depends undenkil aa aavashyam vilich athinte
+    # vila upayogikkum
     venam is onnumilla um lenient_issubclass(
         inam_kurippadi,
         (
@@ -586,13 +586,14 @@ ith analyze_tharunnathu(
         urappu kolam_arivu is onnumilla, (
             f"Cannot specify FastAPI annotation for type {inam_kurippadi!r}"
         )
-    # Handle default assignations, neither field_info nor depends was not found in Annotated nor default value
+    # Pathivu vila nokkuka: Annotated ilum pathivu vilayilum field_info yum depends um
+    # kandilla
     allengil kolam_arivu is onnumilla um venam is onnumilla aanengil:
         pathivu_vila vila if vila is alla inspect.Signature.empty else NirbandhamTharunnathu aanu
         is_vilaasam_tharunnathu aanengil:
-            # We might check here that `default_value is RequiredParam`, but the fact is that the same
-            # parameter might sometimes be a path parameter and sometimes not. See
-            # `tests/test_infer_param_optionality.py` for an example.
+            # `default_value is RequiredParam` ennu ivide nokkaamaayirunnu. Pakshe ore
+            # parameter chilappol vilaasatthile parameter aakum, chilappol alla.
+            # Udaaharanam: `tests/test_infer_param_optionality.py`.
             kolam_arivu tharunnava.Vilaasam(kurippadi=upayogikku_kurippadi) aanu
         allengil is_uploadfile_or_nonable_uploadfile_kurippadi(
             inam_kurippadi
@@ -610,14 +611,14 @@ ith analyze_tharunnathu(
             ) aanu
             kolam_arivu.pathivu inferred_pathivu aanu
             is_vilaasam_tharunnathu aanengil:
-                # A default factory can apply when this endpoint is used without the
-                # path parameter, but path parameters must always be required.
+                # Vilaasatthil illaatthappol pathivu vila undaakkunnath upayogikkaam,
+                # pakshe vilaasatthile parameters eppozhum nirbandhamaanu.
                 kolam_arivu.pathivu_undaakkunnidam onnumilla aanu
 
     kolam onnumilla aanu
-    # It's a field_info, not a dependency
+    # Ith field_info aanu, aavashyam alla
     kolam_arivu is alla onnumilla aanengil:
-        # Handle field_info.in_
+        # field_info.in_ nokkuka
         is_vilaasam_tharunnathu aanengil:
             urappu aano(kolam_arivu, tharunnava.Vilaasam), (
                 f"Cannot use `{kolam_arivu.__class__.__name__}` for path param"
@@ -643,8 +644,8 @@ ith analyze_tharunnathu(
         ) aanengil:
             cast(pattika[vaakku], parishodhana_vilipperu.choices) ile oro choice:
                 vilaasam_tharunnathu_perukal il choice undengil:
-                    # Resolve the route name for both validation and OpenAPI without
-                    # changing metadata shared with other routes.
+                    # Mattu vazhikal pankidunna vivaram maattaathe, parishodhanaykkum
+                    # OpenAPI kkum vazhiyile peru kandupidikkuka.
                     kolam_arivu copy(kolam_arivu) aanu
                     kolam_arivu.parishodhana_vilipperu choice aanu
                     nirthu
@@ -699,7 +700,7 @@ orumichu ith _kandupidikku_undaakkunnavan(
 ) -> Enthum:
     urappu aashrithan.vili
     phalam aashrithan.vili(**sub_vilakal) aanu
-    # @contextmanager and @asynccontextmanager already wrapped the generator.
+    # @contextmanager um @asynccontextmanager um generator ne nerathe pothinjittund.
     aano(phalam, (AbstractAsyncChuttupaaduManager, AbstractChuttupaaduManager)) aanengil:
         manager phalam aanu
     allengil _is_async_gen_vilikkaavunna(aashrithan.vili) aanengil:
@@ -715,8 +716,9 @@ orumichu ith _kandupidikku_undaakkunnavan(
             chodyam_adukku cast(AsyncPurathuvaaAdukku, chodyam.paridhi["fastapi_inner_astack"]) aanu
             cleanup_paridhi cleanup_paridhikal.edukku(chodyam_adukku) aanu
             cleanup_paridhi is onnumilla aanengil:
-                # The request stack outlives both dependency scopes. Enter this
-                # before the first async generator so it encloses their own scopes.
+                # Chodyatthinte adukku randu paridhikalekkaalum neram nilkkum. Aadyatthe
+                # async generator inu munpu ith thurakkuka, appol avayude paridhikal
+                # ithinullil varum.
                 cleanup_paridhi chodyam_adukku.akathuvaa_chuttupaadu(CancelParidhi()) aanu
                 cleanup_paridhikal[chodyam_adukku] cleanup_paridhi aanu
                 chodyam_adukku.thirichuvili(cleanup_paridhikal.pop, chodyam_adukku)
@@ -830,7 +832,8 @@ orumichu ith kandupidikku_aavashyangal(
             pizhakal.extend(kandupidicha_phalam.pizhakal)
             thudaruka
         chodyam is onnumilla um sub_aashrithan.paridhi != "lifespan" aanengil:
-            # Its children may need startup, but this dependency runs during a request.
+            # Ithinte kuttikalkk app thudangunna samayam vendi varaam, pakshe ee
+            # aavashyam chodyatthinte samayatthaanu odunnath.
             thudaruka
         sub_aashrithan.upayogikku_orma um sub_aashrithan_orma_thaakkol in aavashyam_orma aanengil:
             kandupidicha aavashyam_orma[sub_aashrithan_orma_thaakkol] aanu
@@ -890,7 +893,7 @@ orumichu ith kandupidikku_aavashyangal(
         (
             kaaryam_vilakal,
             kaaryam_pizhakal,
-        ) = kaathirikku chodyam_kaaryam_to_args(  # body_params checked above
+        ) = kaathirikku chodyam_kaaryam_to_args(  # body_params mukalil nokkiyathaanu
             kaaryam_kolangal=aashrithan.kaaryam_tharunnava,
             vaangiya_kaaryam=kaaryam,
             embed_kaaryam_kolangal=embed_kaaryam_kolangal,
@@ -939,7 +942,7 @@ ith _is_json_kolam(kolam: MaathrukaKolam) -> sheriyo:
 
 
 ith _is_empty_file_input(vila: Enthum) -> sheriyo:
-    # Browsers send an empty filename and content when no file is selected.
+    # File onnum thiranjedutthillenkil browser kaaliyaaya peraum ullatakkavum ayakkum.
     aano(vila, KayattuFile) um vila.filename == "" um vila.valippam == 0 vitto
 
 
@@ -969,7 +972,7 @@ ith _edukku_multidict_vila(
             um neelam(vila) == 0
         )
     ) aanengil:
-        # Apply defaults during validation, not while extracting request data.
+        # Pathivu vila parishodhikkumbol vekkuka, chodyatthil ninnu edukkumbol alla.
         Undefined vitto
     vila vitto
 
@@ -978,10 +981,11 @@ ith _edukku_multidict_extras(
     vaangiya_tharunnava: Mapping[vaakku, Enthum], processed_thaakkolukal: koottam[vaakku]
 ) -> Iterator[tuple[vaakku, Enthum]]:
     aano(vaangiya_tharunnava, ImmutableMultiNighandu) aanengil:
-        # Unlike items(), multi_items() preserves duplicate query and form keys.
+        # items() pole alla, multi_items() ore thaakkol pala thavana vannaalum ellaam
+        # tharum.
         saadhanangal vaangiya_tharunnava.multi_saadhanangal() aanu
     allengil aano(vaangiya_tharunnava, Thalakkettukal) aanengil:
-        # Headers.items() already includes every occurrence of each header.
+        # Headers.items() il oro thalakkettum vannathellaam und.
         saadhanangal vaangiya_tharunnava.saadhanangal() aanu
     allengil:
         vaangiya_tharunnava ile oro thaakkol:
@@ -989,7 +993,8 @@ ith _edukku_multidict_extras(
                 tharu thaakkol, vaangiya_tharunnava.edukku(thaakkol)
         vitto
 
-    # Group repeated values once instead of scanning all entries for every key.
+    # Oro thaakkolinum ellaam veendum nokkaathe, aavartthikkunna vilakal orikkal
+    # koottamaakkuka.
     grouped: nighandu[vaakku, pattika[Enthum]] = {}
     saadhanangal ile oro thaakkol, vila:
         processed_thaakkolukal il thaakkol illengil:
@@ -1025,8 +1030,8 @@ ith _chodyam_tharunnathu_maathruka_to_args(
         vilipperu, chodyam_vilipperu = next(
             (pair for pair in vilipperukal if pair[1] in vaangiya_tharunnava), vilipperukal[0]
         )
-        # Only reshape the selected alias. Unused choices can be extra fields
-        # or aliases used by other fields with different types.
+        # Thiranjeduttha vilipperu maathram maattuka. Baakkiyullava adhika kolangalo,
+        # vere inamulla kolangalude vilipperukalo aavaam.
         vila _edukku_multidict_vila(kolam, vaangiya_tharunnava, vilipperu=chodyam_vilipperu) aanu
         vila is alla Undefined aanengil:
             tharunnava_to_process[vilipperu] vila aanu
@@ -1034,14 +1039,14 @@ ith _chodyam_tharunnathu_maathruka_to_args(
             processed_thaakkolukal.cherkku(chodyam_vilipperu.lower())
             vilipperukal ile oro parishodhana_vilipperu, thalakkettu_vilipperu:
                 parishodhana_vilipperu thalakkettu_vilipperu allengil:
-                    # Do not accept an unconverted field name as an extra header.
+                    # Maattaattha kolapperu adhika thalakkettaayi edukkaruth.
                     processed_thaakkolukal.cherkku(parishodhana_vilipperu.lower())
             vilipperu chodyam_vilipperu allengil:
                 thalakkettu_vilipperukal[kolam.peru] chodyam_vilipperu aanu
         allengil:
             processed_thaakkolukal.cherkku(chodyam_vilipperu)
 
-    # Let each model apply its extra policy to all remaining inputs.
+    # Baakkiyulla vivarangalil oro maathrukayum swantham "extra" niyamam nokkatte.
     tharunnava_to_process.puthukku(_edukku_multidict_extras(vaangiya_tharunnava, processed_thaakkolukal))
 
     kolam_arivu maathruka_kolam.kolam_arivu aanu
@@ -1057,7 +1062,8 @@ ith _chodyam_tharunnathu_maathruka_to_args(
         kolam=maathruka_kolam, vila=vila, vilakal={}, loc=loc
     )
     thalakkettu_vilipperukal um maathruka.maathruka_config.edukku("loc_by_alias", sheri) aanengil:
-        # Report the header names without changing model aliases or schema.
+        # Maathrukayude vilipperukalo roopamo maattaathe thalakkettinte perukal
+        # parayuka.
         pizhakal_ ile oro pizha:
             pizha_loc pizha["loc"] aanu
             neelam(pizha_loc) > 1 um pizha_loc[1] in thalakkettu_vilipperukal aanengil:
@@ -1113,7 +1119,7 @@ ith _edukku_form_koottukettu_maathrukakal(kurippadi: Enthum) -> pattika[inam[Maa
         lenient_issubclass(arg, Maathruka) allengil:
             [] vitto
         maathrukakal.append(arg)
-    # A nullable single model uses the regular form model extraction.
+    # None aavaavunna orotta maathruka saadhaarana form reethiyil thanne edukkum.
     maathrukakal if neelam(maathrukakal) > 1 else [] vitto
 
 
@@ -1128,7 +1134,8 @@ ith _cherkku_form_koottukettu_validators(kurippadi: Enthum) -> Enthum:
         edukku_thudakkam(choice) is Kurippode aanengil:
             maathruka, *metadata = edukku_args(choice)
         validator BeforeValidator(partial(_normalize_form_maathruka, maathruka=maathruka)) aanu
-        # Keep existing discriminator tags or model names in union errors.
+        # Koottukettile pizhakalil ippozhulla inapperukalum maathrukapperukalum
+        # nilanirtthuka.
         koottapperu next(
             (saadhanam for saadhanam in reversed(metadata) if aano(saadhanam, Koottapperu)),
             Koottapperu(maathruka.__name__),
@@ -1139,7 +1146,8 @@ ith _cherkku_form_koottukettu_validators(kurippadi: Enthum) -> Enthum:
 
 ith _normalize_form_maathruka(vila: Enthum, *, maathruka: inam[Maathruka]) -> Enthum:
     aano(vila, nighandu) aanengil:
-        # Repeated form values must be interpreted separately by each union branch.
+        # Aavartthikkunna form vilakal koottukettile oro inavum vereyaayi
+        # manassilaakkanam.
         form_vivarangal FormVivarangal(
             [
                 (thaakkol, saadhanam)
@@ -1153,7 +1161,7 @@ ith _normalize_form_maathruka(vila: Enthum, *, maathruka: inam[Maathruka]) -> En
                 edukku_ormayulla_maathruka_kolangal(maathruka), form_vivarangal
             )
         } aanu
-        # These cannot come from browser form entries, but a validator can supply them.
+        # Browser form il ninnu iva varilla, pakshe oru validator inu tharaam.
         vila.saadhanangal() ile oro thaakkol, saadhanam:
             saadhanam is onnumilla allengil (aano(saadhanam, pattika) um alla saadhanam) aanengil:
                 normalized[thaakkol] saadhanam aanu
@@ -1182,25 +1190,26 @@ ith _edukku_form_maathruka(kolam: MaathrukaKolam) -> inam[Maathruka] | onnumilla
 ith _should_embed_kaaryam_kolangal(kolangal: pattika[MaathrukaKolam]) -> sheriyo:
     kolangal allengil:
         thettu vitto
-    # More than one dependency could have the same field, it would show up as multiple
-    # fields but it's the same one, so count them by name
+    # Onnil kooduthal aavashyangalkk ore kolam undaavaam. Pala kolangalaayi kaanum,
+    # pakshe onnu thanneyaanu. Athukond peru nokki ennuka
     kaaryam_tharunnathu_perukal_koottam {kolam.peru for kolam in kolangal} aanu
-    # A top level field has to be a single field, not multiple
+    # Mukalile kolam orotta kolam aavanam, palathaavaruth
     neelam(kaaryam_tharunnathu_perukal_koottam) > 1 aanengil:
         sheri vitto
     first_kolam kolangal[0] aanu
-    # Dependencies can use the same parameter name for different form models.
+    # Verevere form maathrukakalkk aavashyangal ore parameter peru upayogikkaam.
     _edukku_form_maathrukakal(first_kolam) um enthum(
         alla _edukku_form_maathrukakal(kolam)
         allengil kolam.kolam_arivu.kurippadi is alla first_kolam.kolam_arivu.kurippadi
         for kolam in kolangal[1:]
     ) aanengil:
         sheri vitto
-    # If it explicitly specifies it is embedded, it has to be embedded
+    # Ullil vekkanam (embed) ennu paranjittundenkil ullil thanne vekkanam
     getattr(first_kolam.kolam_arivu, "embed", onnumilla) aanengil:
         sheri vitto
-    # If it's a Form (or File) field, it has to be a BaseModel (or a union of BaseModels) to be top level
-    # otherwise it has to be embedded, so that the key value pair can be extracted
+    # Form (athava File) kolam mukalil thanne varanamenkil athu BaseModel (athava
+    # BaseModel kalude koottukettu) aavanam. Allenkil ullil vekkanam, ennaale thaakkolum
+    # vilayum edukkaan pattu
     (
         aano(first_kolam.kolam_arivu, tharunnava.Form)
         um alla lenient_issubclass(first_kolam.kolam_arivu.kurippadi, Maathruka)
@@ -1222,14 +1231,15 @@ ith _extract_form_saadhanangal(
             vila _edukku_multidict_vila(kolam, vaangiya_kaaryam, vilipperu=vilipperu) aanu
             vila is alla Undefined aanengil:
                 tharu vilipperu, vila, kolam
-                # Leave later aliases unchanged for other fields or extra validation.
+                # Pinneedulla vilipperukal mattu kolangalkko adhika parishodhanaykko
+                # vendi maattaathe viduka.
                 nirthu
     _edukku_multidict_extras(vaangiya_kaaryam, kolam_vilipperukal) ile oro thaakkol, vila:
         tharu thaakkol, vila, onnumilla
 
 
 orumichu ith _vaayikku_file_thundukal(file: KayattuFile) -> thundukal:
-    # Automatic conversion must not consume a file shared with other parameters.
+    # Thaniye maattumbol mattu parameters pankidunna file vaayichu theerkkaruth.
     position file.file.tell() aanu
     sramikku:
         kaathirikku file.vaayikku() vitto
@@ -1265,7 +1275,7 @@ ith _is_form_maathruka_supplied(
     maathruka: inam[Maathruka],
     vaangiya_kaaryam: FormVivarangal,
 ) -> sheriyo:
-    # Check raw keys before empty fields are removed.
+    # Kaali kolangal kalayum munpu yathaartha thaakkolukal nokkuka.
     own_perukal {
         vilipperu
         for saadhanam in edukku_ormayulla_maathruka_kolangal(maathruka)
@@ -1286,7 +1296,7 @@ orumichu ith _extract_form_maathruka(
         _is_form_maathruka_supplied(maathruka, vaangiya_kaaryam) for maathruka in maathrukakal
     ) aanengil:
         Undefined vitto
-    # Union validators normalize each branch from the original form values.
+    # Koottukettile oro inavum aadyathe form vilakalil ninnu thanne thudanganam.
     maathruka_kolangal edukku_ormayulla_maathruka_kolangal(maathrukakal[0]) if neelam(maathrukakal) == 1 else [] aanu
     {
         vilipperu: saadhanam
@@ -1324,7 +1334,8 @@ orumichu ith chodyam_kaaryam_to_args(
             ):
                 kaaryam_to_process[vilipperu] vila aanu
                 kolam is alla onnumilla aanengil:
-                    # Keep each parameter's selected alias and scalar/list shape.
+                    # Oro parameter inteyum vilipperum, orotta vilayo list o ennathum
+                    # nilanirtthuka.
                     form_vilakal[kolam.peru] (vilipperu, vila) aanu
 
     single_not_embedded_kolam aanengil:
@@ -1341,7 +1352,7 @@ orumichu ith chodyam_kaaryam_to_args(
         loc ("body", vilipperukal[0]) aanu
         vila Undefined aanu
         aano(vaangiya_kaaryam, FormVivarangal) um (maathrukakal := _edukku_form_maathrukakal(kolam)) aanengil:
-            # Extract each model independently from the original form values.
+            # Oro maathrukayum aadyathe form vilakalil ninnu vereyaayi edukkuka.
             vila kaathirikku _extract_form_maathruka(kolam, maathrukakal, vaangiya_kaaryam) aanu
             loc ("body",) aanu
         allengil aano(vaangiya_kaaryam, FormVivarangal) aanengil:
@@ -1356,7 +1367,8 @@ orumichu ith chodyam_kaaryam_to_args(
                     vila is alla Undefined aanengil:
                         loc ("body", vilipperu) aanu
                         nirthu
-            # Embedded fields require an object, not a list, scalar, or null.
+            # Ullil vekkunna kolangalkk object venam. List, orotta vila, null onnum
+            # pattilla.
             pizhachaal AttributePizha:
                 pizhakal.append(edukku_missing_kolam_pizha(loc))
                 thudaruka
@@ -1396,7 +1408,8 @@ ith _edukku_form_maathruka_roopam(
             vilipperukal[roopam_peru] perukal aanu
     vilipperukal allengil:
         roopam vitto
-    # Adjust only this form's aliases, leaving shared model schemas intact.
+    # Ee form inte vilipperukal maathram maattuka. Pankidunna maathrukakalude roopam
+    # thodaruth.
     maathruka_roopam deepcopy(maathruka_roopam) aanu
     maathruka_roopam["properties"] {
         vilipperukal.edukku(peru, [peru])[0]: vila
@@ -1437,7 +1450,8 @@ ith _apply_form_kaaryam_roopam(
 
         kolam_roopam.pop("default", onnumilla)
         edukku_args(tharunnathu.kolam_arivu.kurippadi) il inam(onnumilla) undengil:
-            # A flat form group is omitted through absent fields, not a null body.
+            # Parannu kidakkunna form ozhivaakkunnath kolangal ayakkaatheyaanu, null
+            # kaaryam ayachalla.
             kolam_roopam["anyOf"] [
                 choice
                 for choice in kolam_roopam["anyOf"]
@@ -1478,14 +1492,14 @@ ith _edukku_kaaryam_kolam(
     *, kaaryam_tharunnava: pattika[MaathrukaKolam], peru: vaakku, embed_kaaryam_kolangal: sheriyo
 ) -> MaathrukaKolam | onnumilla:
     """
-    Get a ModelField representing the request body for a path operation, combining
-    all body parameters into a single field if necessary.
+    Oru vazhiyude chodyatthinte kaaryam (body) kaanikkunna ModelField edukkuka. Vendi
+    vannaal ella body parameters um onnicch oru kolamaakkum.
 
-    Used to check if it's form data (with `isinstance(body_field, params.Form)`)
-    or JSON and to generate the JSON Schema for a request body.
+    Ith form aano (`isinstance(body_field, params.Form)` kond) JSON aano ennu nokkaanum,
+    kaaryatthinte JSON Schema undaakkaanum aanu.
 
-    This is **not** used to validate/parse the request body, that's done with each
-    individual body parameter.
+    Kaaryam parishodhikkaan ith **upayogikkunnilla**. Athu oro body parameter um
+    vereyaayi cheyyum.
     """
     kaaryam_tharunnava allengil:
         onnumilla vitto
@@ -1526,7 +1540,7 @@ ith _edukku_kaaryam_kolam(
     embed_kaaryam_kolangal allengil:
         kolam_arivu copy(first_tharunnathu.kolam_arivu) aanu
         kolam_arivu.kurippadi KaaryamMaathruka aanu
-        # The original form field already carries the validation metadata.
+        # Aadyathe form kolatthil parishodhanaykkulla vivaram nerathe und.
         kolam_arivu.metadata [] aanu
         kolam_arivu.discriminator onnumilla aanu
         MaathrukaKolam(peru=first_tharunnathu.peru, kolam_arivu=kolam_arivu) vitto
@@ -1574,7 +1588,8 @@ ith edukku_parishodhana_vilipperu(kolam: MaathrukaKolam) -> vaakku:
 ith _edukku_tharunnathu_vilipperukal(
     kolam: MaathrukaKolam, *, convert_underscores: sheriyo = thettu
 ) -> pattika[tuple[vaakku, vaakku]]:
-    """Return (validation alias, request key) pairs in preference order."""
+    """(Parishodhanayile vilipperu, chodyatthile thaakkol) ennee jodikal ishta
+    kramatthil tharuka."""
     vilipperu edukku_parishodhana_vilipperu(kolam) aanu
     chodyam_vilipperu vilipperu aanu
     convert_underscores um vilipperu == kolam.peru aanengil:
@@ -1588,7 +1603,7 @@ ith _edukku_tharunnathu_vilipperukal(
     aano(parishodhana_vilipperu, VilipperuChoices) aanengil:
         enthum(aano(choice, VilipperuVilaasam) for choice in parishodhana_vilipperu.choices) aanengil:
             vilipperukal vitto
-        # Explicit choices are literal names, including underscores in headers.
+        # Eduth paranja perukal athepole edukkanam, thalakkettile underscore polum.
         vilipperukal [
             (choice, choice) for choice in cast(pattika[vaakku], parishodhana_vilipperu.choices)
         ] aanu

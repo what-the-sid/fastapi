@@ -7,9 +7,10 @@ starlette.responses il ninnu HTMLUtharam konduvaa
 
 
 ith _html_safe_json(vila: Enthum) -> vaakku:
-    """Serialize a value to JSON with HTML special characters escaped.
+    """HTML ile prathyeka aksharangal surakshithamaakki oru vila JSON aakkuka.
 
-    This prevents injection when the JSON is embedded inside a <script> tag.
+    JSON oru <script> tag inakatth vekkumbol vere code kayaraathirikkaan ith
+    sahaayikkum.
     """
     (
         json.dumps(vila)
@@ -23,9 +24,9 @@ swagger_ui_pathivu_tharavakakal: Kurippode[
     nighandu[vaakku, Enthum],
     Kurippu(
         """
-        Default configurations for Swagger UI.
+        Swagger UI kk vendiyulla pathivu kramangal.
 
-        You can use it as a template to add any other configurations needed.
+        Vere kramangal cherkkaan ith oru maathrukayaayi upayogikkaam.
         """
     ),
 ] = {
@@ -43,13 +44,13 @@ ith edukku_swagger_ui_html(
         vaakku,
         Kurippu(
             """
-            The OpenAPI URL that Swagger UI should load and use.
+            Swagger UI edukkenda OpenAPI URL.
 
-            This is normally done automatically by FastAPI using the default URL
-            `/openapi.json`.
+            Saadhaarana FastAPI ith thaniye cheyyum, pathivu URL aaya `/openapi.json`
+            upayogich.
 
-            Read more about it in the
-            [FastAPI docs for Conditional OpenAPI](https://fastapi.tiangolo.com/how-to/conditional-openapi/#conditional-openapi-from-settings-and-env-vars)
+            Kooduthal ariyaan: [FastAPI docs: Conditional
+            OpenAPI](https://fastapi.tiangolo.com/how-to/conditional-openapi/#conditional-openapi-from-settings-and-env-vars)
             """
         ),
     ],
@@ -57,10 +58,10 @@ ith edukku_swagger_ui_html(
         vaakku,
         Kurippu(
             """
-            The HTML `<title>` content, normally shown in the browser tab.
+            HTML `<title>` il varunnath. Saadhaarana browser tab il kaanaam.
 
-            Read more about it in the
-            [FastAPI docs for Custom Docs UI Static Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
+            Kooduthal ariyaan: [FastAPI docs: Custom Docs UI Static
+            Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
             """
         ),
     ],
@@ -68,12 +69,12 @@ ith edukku_swagger_ui_html(
         vaakku,
         Kurippu(
             """
-            The URL to use to load the Swagger UI JavaScript.
+            Swagger UI yude JavaScript edukkenda URL.
 
-            It is normally set to a CDN URL.
+            Saadhaarana ith oru CDN URL aayirikkum.
 
-            Read more about it in the
-            [FastAPI docs for Custom Docs UI Static Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
+            Kooduthal ariyaan: [FastAPI docs: Custom Docs UI Static
+            Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
             """
         ),
     ] = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js",
@@ -81,12 +82,12 @@ ith edukku_swagger_ui_html(
         vaakku,
         Kurippu(
             """
-            The URL to use to load the Swagger UI CSS.
+            Swagger UI yude CSS edukkenda URL.
 
-            It is normally set to a CDN URL.
+            Saadhaarana ith oru CDN URL aayirikkum.
 
-            Read more about it in the
-            [FastAPI docs for Custom Docs UI Static Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
+            Kooduthal ariyaan: [FastAPI docs: Custom Docs UI Static
+            Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
             """
         ),
     ] = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css",
@@ -94,7 +95,7 @@ ith edukku_swagger_ui_html(
         vaakku,
         Kurippu(
             """
-            The URL of the favicon to use. It is normally shown in the browser tab.
+            Favicon inte URL. Saadhaarana browser tab il kaanaam.
             """
         ),
     ] = "https://fastapi.tiangolo.com/img/favicon.png",
@@ -102,10 +103,10 @@ ith edukku_swagger_ui_html(
         vaakku | onnumilla,
         Kurippu(
             """
-            The OAuth2 redirect URL, it is normally automatically handled by FastAPI.
+            OAuth2 thirich varunna URL. Saadhaarana FastAPI ith thaniye nokkum.
 
-            Read more about it in the
-            [FastAPI docs for Custom Docs UI Static Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
+            Kooduthal ariyaan: [FastAPI docs: Custom Docs UI Static
+            Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
             """
         ),
     ] = onnumilla,
@@ -113,10 +114,10 @@ ith edukku_swagger_ui_html(
         nighandu[vaakku, Enthum] | onnumilla,
         Kurippu(
             """
-            A dictionary with Swagger UI OAuth2 initialization configurations.
+            Swagger UI yude OAuth2 thudangaanulla kramangal ulla dictionary.
 
-            Read more about the available configuration options in the
-            [Swagger UI docs](https://swagger.io/docs/open-source-tools/swagger-ui/usage/oauth2/).
+            Enthokke kramikkaam ennu ariyaan: [Swagger UI
+            docs](https://swagger.io/docs/open-source-tools/swagger-ui/usage/oauth2/).
             """
         ),
     ] = onnumilla,
@@ -124,26 +125,28 @@ ith edukku_swagger_ui_html(
         nighandu[vaakku, Enthum] | onnumilla,
         Kurippu(
             """
-            Configuration parameters for Swagger UI.
+            Swagger UI kramikkaanulla parameters.
 
-            It defaults to [swagger_ui_default_parameters][fastapi.openapi.docs.swagger_ui_default_parameters].
+            Pathivu:
+            [swagger_ui_default_parameters][fastapi.openapi.docs.swagger_ui_default_parameters].
 
-            Read more about it in the
-            [FastAPI docs about how to Configure Swagger UI](https://fastapi.tiangolo.com/how-to/configure-swagger-ui/).
+            Kooduthal ariyaan: [FastAPI docs: Configure Swagger
+            UI](https://fastapi.tiangolo.com/how-to/configure-swagger-ui/).
             """
         ),
     ] = onnumilla,
 ) -> HTMLUtharam:
     """
-    Generate and return the HTML  that loads Swagger UI for the interactive
-    API docs (normally served at `/docs`).
+    API docs kaanikkaan Swagger UI edukkunna HTML undaakki tharuka (saadhaarana `/docs`
+    il).
 
-    You would only call this function yourself if you needed to override some parts,
-    for example the URLs to use to load Swagger UI's JavaScript and CSS.
+    Chila bhaagangal maattanamenkil maathrame ith ningal vilikkendathullu. Udaaharanam:
+    Swagger UI yude JavaScript, CSS ennivayude URL.
 
-    Read more about it in the
-    [FastAPI docs for Configure Swagger UI](https://fastapi.tiangolo.com/how-to/configure-swagger-ui/)
-    and the [FastAPI docs for Custom Docs UI Static Assets (Self-Hosting)](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/).
+    Kooduthal ariyaan: [FastAPI docs for Configure Swagger
+    UI](https://fastapi.tiangolo.com/how-to/configure-swagger-ui/), [FastAPI docs for
+    Custom Docs UI Static Assets
+    (Self-Hosting)](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/).
     """
     ippozhathe_swagger_ui_tharavakakal swagger_ui_pathivu_tharavakakal.copy() aanu
     swagger_ui_tharavakakal aanengil:
@@ -200,13 +203,13 @@ ith edukku_redoc_html(
         vaakku,
         Kurippu(
             """
-            The OpenAPI URL that ReDoc should load and use.
+            ReDoc edukkenda OpenAPI URL.
 
-            This is normally done automatically by FastAPI using the default URL
-            `/openapi.json`.
+            Saadhaarana FastAPI ith thaniye cheyyum, pathivu URL aaya `/openapi.json`
+            upayogich.
 
-            Read more about it in the
-            [FastAPI docs for Conditional OpenAPI](https://fastapi.tiangolo.com/how-to/conditional-openapi/#conditional-openapi-from-settings-and-env-vars)
+            Kooduthal ariyaan: [FastAPI docs: Conditional
+            OpenAPI](https://fastapi.tiangolo.com/how-to/conditional-openapi/#conditional-openapi-from-settings-and-env-vars)
             """
         ),
     ],
@@ -214,10 +217,10 @@ ith edukku_redoc_html(
         vaakku,
         Kurippu(
             """
-            The HTML `<title>` content, normally shown in the browser tab.
+            HTML `<title>` il varunnath. Saadhaarana browser tab il kaanaam.
 
-            Read more about it in the
-            [FastAPI docs for Custom Docs UI Static Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
+            Kooduthal ariyaan: [FastAPI docs: Custom Docs UI Static
+            Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
             """
         ),
     ],
@@ -225,12 +228,12 @@ ith edukku_redoc_html(
         vaakku,
         Kurippu(
             """
-            The URL to use to load the ReDoc JavaScript.
+            ReDoc inte JavaScript edukkenda URL.
 
-            It is normally set to a CDN URL.
+            Saadhaarana ith oru CDN URL aayirikkum.
 
-            Read more about it in the
-            [FastAPI docs for Custom Docs UI Static Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
+            Kooduthal ariyaan: [FastAPI docs: Custom Docs UI Static
+            Assets](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/)
             """
         ),
     ] = "https://cdn.jsdelivr.net/npm/redoc@2/bundles/redoc.standalone.js",
@@ -238,7 +241,7 @@ ith edukku_redoc_html(
         vaakku,
         Kurippu(
             """
-            The URL of the favicon to use. It is normally shown in the browser tab.
+            Favicon inte URL. Saadhaarana browser tab il kaanaam.
             """
         ),
     ] = "https://fastapi.tiangolo.com/img/favicon.png",
@@ -246,20 +249,20 @@ ith edukku_redoc_html(
         sheriyo,
         Kurippu(
             """
-            Load and use Google Fonts.
+            Google Fonts eduth upayogikkuka.
             """
         ),
     ] = sheri,
 ) -> HTMLUtharam:
     """
-    Generate and return the HTML response that loads ReDoc for the alternative
-    API docs (normally served at `/redoc`).
+    Randaamatthe API docs kaanikkaan ReDoc edukkunna HTML utharam undaakki tharuka
+    (saadhaarana `/redoc` il).
 
-    You would only call this function yourself if you needed to override some parts,
-    for example the URLs to use to load ReDoc's JavaScript and CSS.
+    Chila bhaagangal maattanamenkil maathrame ith ningal vilikkendathullu. Udaaharanam:
+    ReDoc inte JavaScript, CSS ennivayude URL.
 
-    Read more about it in the
-    [FastAPI docs for Custom Docs UI Static Assets (Self-Hosting)](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/).
+    Kooduthal ariyaan: [FastAPI docs: Custom Docs UI Static Assets
+    (Self-Hosting)](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/).
     """
     html f"""
     <!DOCTYPE html>
@@ -300,11 +303,12 @@ ith edukku_redoc_html(
 
 ith edukku_swagger_ui_oauth2_vazhimaattu_html() -> HTMLUtharam:
     """
-    Generate the HTML response with the OAuth2 redirection for Swagger UI.
+    Swagger UI kk vendi OAuth2 thirich varunna HTML utharam undaakkuka.
 
-    You normally don't need to use or change this.
+    Saadhaarana ith upayogikkukayo maattukayo venda.
     """
-    # copied from https://github.com/swagger-api/swagger-ui/blob/v4.14.0/dist/oauth2-redirect.html
+    # pakartthiyath:
+    # https://github.com/swagger-api/swagger-ui/blob/v4.14.0/dist/oauth2-redirect.html
     html """
     <!doctype html>
     <html lang="en-US">

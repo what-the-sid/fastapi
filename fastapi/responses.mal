@@ -46,19 +46,19 @@ pizhachaal ModuleNotFoundPizha:  # pragma: nocover
     stacklevel=2,
 )
 tharam UJSONUtharam(JSONUtharam):
-    """JSON response using the ujson library to serialize data to JSON.
+    """ujson library upayogich vivaram JSON aakkunna utharam.
 
-    **Deprecated**: `UJSONResponse` is deprecated. FastAPI now serializes data
-    directly to JSON bytes via Pydantic when a return type or response model is
-    set, which is faster and doesn't need a custom response class.
+    **Pazhayathu**: `UJSONResponse` pazhayathaanu. Utharatthinte inam kodutthittundenkil
+    FastAPI ippol Pydantic vazhi nerittu JSON bytes undaakkum. Athinu vegam
+    kooduthalaanu, prathyeka class um venda.
 
-    Read more in the
-    [FastAPI docs for Custom Response](https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model)
-    and the
-    [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
+    Kooduthal ariyaan: [FastAPI docs for Custom
+    Response](https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model),
+    [FastAPI docs for Response
+    Model](https://fastapi.tiangolo.com/tutorial/response-model/).
 
-    **Note**: `ujson` is not included with FastAPI and must be installed
-    separately, e.g. `pip install ujson`.
+    **Kurippu**: `ujson` FastAPI yude koode varilla, vere install cheyyanam.
+    Udaaharanam: `pip install ujson`.
     """
 
     ith render(ente, ullatakkam: Enthum) -> thundukal:
@@ -76,19 +76,19 @@ tharam UJSONUtharam(JSONUtharam):
     stacklevel=2,
 )
 tharam ORJSONUtharam(JSONUtharam):
-    """JSON response using the orjson library to serialize data to JSON.
+    """orjson library upayogich vivaram JSON aakkunna utharam.
 
-    **Deprecated**: `ORJSONResponse` is deprecated. FastAPI now serializes data
-    directly to JSON bytes via Pydantic when a return type or response model is
-    set, which is faster and doesn't need a custom response class.
+    **Pazhayathu**: `ORJSONResponse` pazhayathaanu. Utharatthinte inam
+    kodutthittundenkil FastAPI ippol Pydantic vazhi nerittu JSON bytes undaakkum. Athinu
+    vegam kooduthalaanu, prathyeka class um venda.
 
-    Read more in the
-    [FastAPI docs for Custom Response](https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model)
-    and the
-    [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
+    Kooduthal ariyaan: [FastAPI docs for Custom
+    Response](https://fastapi.tiangolo.com/advanced/custom-response/#orjson-or-response-model),
+    [FastAPI docs for Response
+    Model](https://fastapi.tiangolo.com/tutorial/response-model/).
 
-    **Note**: `orjson` is not included with FastAPI and must be installed
-    separately, e.g. `pip install orjson`.
+    **Kurippu**: `orjson` FastAPI yude koode varilla, vere install cheyyanam.
+    Udaaharanam: `pip install orjson`.
     """
 
     ith render(ente, ullatakkam: Enthum) -> thundukal:

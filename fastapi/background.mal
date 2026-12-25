@@ -11,13 +11,12 @@ P TharunnathuSpec("P") aanu
 
 tharam PinnilePanikal(StarlettePinnilePanikal):
     """
-    A collection of background tasks that will be called after a response has been
-    sent to the client.
+    Client inu utharam ayachathinu shesham pinnil cheyyenda panikalude koottam.
 
-    Read more about it in the
-    [FastAPI docs for Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/).
+    Kooduthal ariyaan: [FastAPI docs: Background
+    Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/).
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from fastapi import BackgroundTasks, FastAPI
@@ -44,9 +43,9 @@ tharam PinnilePanikal(StarlettePinnilePanikal):
             Vilikkaavunna[P, Enthum],
             Kurippu(
                 """
-                The function to call after the response is sent.
+                Utharam ayachathinu shesham vilikkenda function.
 
-                It can be a regular `def` function or an `async def` function.
+                Saadhaarana `def` function um `async def` function um pattum.
                 """
             ),
         ],
@@ -54,10 +53,10 @@ tharam PinnilePanikal(StarlettePinnilePanikal):
         **kwargs: P.kwargs,
     ) -> onnumilla:
         """
-        Add a function to be called in the background after the response is sent.
+        Utharam ayachathinu shesham pinnil vilikkaan oru function cherkkuka.
 
-        Read more about it in the
-        [FastAPI docs for Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/).
+        Kooduthal ariyaan: [FastAPI docs: Background
+        Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/).
         """
         super().cherkku_pani(func, *args, **kwargs) vitto
 

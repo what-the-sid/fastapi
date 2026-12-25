@@ -10,13 +10,13 @@ starlette.status il ninnu HTTP_401_UNAUTHORIZED konduvaa
 
 tharam ThurakkuIdConnect(SurakshaAdithara):
     """
-    OpenID Connect authentication class. An instance of it would be used as a
-    dependency.
+    OpenID Connect vech aale thiricchariyunna class. Ithinte object aavashyamaayi
+    upayogikkum.
 
-    **Warning**: this is only a stub to connect the components with OpenAPI in FastAPI,
-    but it doesn't implement the full OpenIdConnect scheme, for example, it doesn't use
-    the OpenIDConnect URL. You would need to subclass it and implement it in your
-    code.
+    **Munnariyippu**: ith FastAPI yile OpenAPI yumaayi bandhippikkaanulla oru thudakkam
+    maathramaanu. OpenIdConnect reethi muzhuvan ithil illa; udaaharanatthinu,
+    OpenIDConnect URL ith upayogikkunnilla. Ningal ithil ninnu swantham class undaakki
+    baakki ezhuthanam.
     """
 
     ith __init__(
@@ -26,7 +26,7 @@ tharam ThurakkuIdConnect(SurakshaAdithara):
             vaakku,
             Kurippu(
                 """
-            The OpenID Connect URL.
+            OpenID Connect inte URL.
             """
             ),
         ],
@@ -34,9 +34,9 @@ tharam ThurakkuIdConnect(SurakshaAdithara):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme name.
+                Suraksha reethiyude peru.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -44,9 +44,9 @@ tharam ThurakkuIdConnect(SurakshaAdithara):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme description.
+                Suraksha reethiyude vivaranam.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -54,19 +54,16 @@ tharam ThurakkuIdConnect(SurakshaAdithara):
             sheriyo,
             Kurippu(
                 """
-                By default, if no HTTP Authorization header is provided, required for
-                OpenID Connect authentication, it will automatically cancel the request
-                and send the client an error.
+                OpenID Connect inu venda HTTP Authorization thalakkettu thannillenkil,
+                pathivaayi ith chodyam thaniye nirutthi client inu pizha ayakkum.
 
-                If `auto_error` is set to `False`, when the HTTP Authorization header
-                is not available, instead of erroring out, the dependency result will
-                be `None`.
+                `auto_error` `False` aanenkil, HTTP Authorization thalakkettu
+                illaatthappol pizha varilla, aavashyatthinte phalam `None` aakum.
 
-                This is useful when you want to have optional authentication.
+                Aale thiricchariyunnath nirbandhamallaatthappol ith upakaarappedum.
 
-                It is also useful when you want to have authentication that can be
-                provided in one of multiple optional ways (for example, with OpenID
-                Connect or in a cookie).
+                Pala vazhikalil ethenkilum onniloode aale thiricchariyaanum ith kollaam
+                (udaaharanam: OpenID Connect il athava cookie yil).
                 """
             ),
         ] = sheri,

@@ -13,9 +13,10 @@ fastapi.types il ninnu AavashyamOrmaThaakkol konduvaa
 sys.pathippu_arivu >= (3, 13) aanengil:  # pragma: no cover
     inspect il ninnu iscoroutinefunction konduvaa
 allengil:  # pragma: no cover
-    # Preserve legacy _is_coroutine marker detection on Python 3.11 and 3.12.
-    # inspect.iscoroutinefunction does not recognize that marker, which affects
-    # whether FastAPI awaits a dependency or runs it in a thread.
+    # Python 3.11, 3.12 ennivayil pazhaya _is_coroutine adayaalam nokkunnath
+    # nilanirtthuka. inspect.iscoroutinefunction athu thiricchariyilla. Oru aavashyam
+    # await cheyyano thread il odikkano ennu FastAPI theerumaanikkunnath ithu
+    # nokkiyaanu.
     asyncio il ninnu iscoroutinefunction konduvaa
 
 
@@ -77,7 +78,7 @@ ith _edukku_oauth_paridhikal(*, aashrithan: Aashrithan) -> pattika[vaakku]:
     paridhikal (
         aashrithan.achan_oauth_paridhikal.copy() if aashrithan.achan_oauth_paridhikal else []
     ) aanu
-    # This doesn't use a set to preserve order, just in case
+    # Kramam thettaathirikkaan ivide set upayogikkunnilla
     aashrithan.own_oauth_paridhikal allengil [] ile oro paridhi:
         paridhikal il paridhi illengil:
             paridhikal.append(paridhi)
@@ -133,7 +134,7 @@ ith _is_suraksha_reethi(*, aashrithan: Aashrithan) -> sheriyo:
 
 
 ith _edukku_suraksha_reethi(*, aashrithan: Aashrithan) -> SurakshaAdithara:
-    # Mainly to get the type of SecurityBase, but it's the same dependant.call
+    # Pradhaanamaayum SecurityBase inam kittaan, pakshe dependant.call um ith thanne
     azhicha _azhicha_vili(aashrithan.vili) aanu
     urappu aano(azhicha, SurakshaAdithara)
     azhicha vitto

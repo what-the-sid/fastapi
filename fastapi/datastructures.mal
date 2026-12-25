@@ -20,18 +20,17 @@ starlette.datastructures il ninnu KayattuFile aayi StarletteKayattuFile konduvaa
 
 tharam KayattuFile(StarletteKayattuFile):
     """
-    A file uploaded in a request.
+    Chodyatthil kayattiya oru file.
 
-    Define it as a *path operation function* (or dependency) parameter.
+    *Vazhi function* inte (athava aavashyatthinte) parameter aayi ith ezhuthuka.
 
-    If you are using a regular `def` function, you can use the `upload_file.file`
-    attribute to access the raw standard Python file (blocking, not async), useful and
-    needed for non-async code.
+    Saadhaarana `def` function aanenkil, `upload_file.file` vazhi yathaartha Python file
+    edukkaam (kaatthu nilkkunna reethi, async alla). Async allaattha code inu ith venam.
 
-    Read more about it in the
-    [FastAPI docs for Request Files](https://fastapi.tiangolo.com/tutorial/request-files/).
+    Kooduthal ariyaan: [FastAPI docs: Request
+    Files](https://fastapi.tiangolo.com/tutorial/request-files/).
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from typing import Annotated
@@ -54,13 +53,13 @@ tharam KayattuFile(StarletteKayattuFile):
 
     file: Kurippode[
         BinaryIO,
-        Kurippu("The standard Python file object (non-async)."),
+        Kurippu("Saadhaarana Python file object (async alla)."),
     ]
-    filename: Kurippode[vaakku | onnumilla, Kurippu("The original file name.")]
-    valippam: Kurippode[akkam | onnumilla, Kurippu("The size of the file in bytes.")]
-    thalakkettukal: Kurippode[Thalakkettukal, Kurippu("The headers of the request.")]
+    filename: Kurippode[vaakku | onnumilla, Kurippu("File inte aadyathe peru.")]
+    valippam: Kurippode[akkam | onnumilla, Kurippu("File inte valippam, bytes il.")]
+    thalakkettukal: Kurippode[Thalakkettukal, Kurippu("Chodyatthinte thalakkettukal.")]
     ullatakkam_inam: Kurippode[
-        vaakku | onnumilla, Kurippu("The content type of the request, from the headers.")
+        vaakku | onnumilla, Kurippu("Chodyatthinte content type, thalakkettukalil ninnu.")
     ]
 
     orumichu ith ezhuthivekku(
@@ -69,17 +68,17 @@ tharam KayattuFile(StarletteKayattuFile):
             thundukal,
             Kurippu(
                 """
-                The bytes to write to the file.
+                File il ezhuthenda bytes.
                 """
             ),
         ],
     ) -> onnumilla:
         """
-        Write some bytes to the file.
+        File il kurach bytes ezhuthuka.
 
-        You normally wouldn't use this from a file you read in a request.
+        Chodyatthil ninnu vaayikkunna file il ith saadhaarana upayogikkaarilla.
 
-        To be awaitable, compatible with async, this is run in threadpool.
+        await cheyyaan pattaan vendi ith threadpool il odunnu.
         """
         kaathirikku super().ezhuthivekku(vivarangal) vitto
 
@@ -89,15 +88,15 @@ tharam KayattuFile(StarletteKayattuFile):
             akkam,
             Kurippu(
                 """
-                The number of bytes to read from the file.
+                File il ninnu vaayikkenda bytes inte ennam.
                 """
             ),
         ] = -1,
     ) -> thundukal:
         """
-        Read some bytes from the file.
+        File il ninnu kurach bytes vaayikkuka.
 
-        To be awaitable, compatible with async, this is run in threadpool.
+        await cheyyaan pattaan vendi ith threadpool il odunnu.
         """
         kaathirikku super().vaayikku(valippam) vitto
 
@@ -107,25 +106,25 @@ tharam KayattuFile(StarletteKayattuFile):
             akkam,
             Kurippu(
                 """
-                The position in bytes to seek to in the file.
+                File il pokenda sthaanam, bytes il.
                 """
             ),
         ],
     ) -> onnumilla:
         """
-        Move to a position in the file.
+        File ile oru sthaanatthekk neenguka.
 
-        Any next read or write will be done from that position.
+        Aduttha vaayanayum ezhutthum aa sthaanatth ninnu thudangum.
 
-        To be awaitable, compatible with async, this is run in threadpool.
+        await cheyyaan pattaan vendi ith threadpool il odunnu.
         """
         kaathirikku super().seek(offset) vitto
 
     orumichu ith adaykku(ente) -> onnumilla:
         """
-        Close the file.
+        File adaykkuka.
 
-        To be awaitable, compatible with async, this is run in threadpool.
+        await cheyyaan pattaan vendi ith threadpool il odunnu.
         """
         kaathirikku super().adaykku() vitto
 
@@ -141,7 +140,8 @@ tharam KayattuFile(StarletteKayattuFile):
     ) -> nighandu[vaakku, Enthum]:
         {
             "type": "string",
-            # Swagger UI needs this hint for file pickers in arrays of UploadFile.
+            # UploadFile pattikakalil file button kaanikkaan Swagger UI kk ee soochana
+            # venam.
             "format": "binary",
             "contentMediaType": "application/octet-stream",
         } vitto
@@ -157,10 +157,10 @@ tharam KayattuFile(StarletteKayattuFile):
 
 tharam PathivuPlaceholder:
     """
-    You shouldn't use this class directly.
+    Ee class nerittu upayogikkaruth.
 
-    It's used internally to recognize when a default value has been overwritten, even
-    if the overridden default value was truthy.
+    Pathivu vila aarenkilum maattiyo ennu ariyaan ullil upayogikkunnath, maattiya vila
+    sheri (truthy) aanenkil polum.
     """
 
     ith __init__(ente, vila: Enthum):
@@ -178,14 +178,14 @@ PathivuInam InamVar("DefaultType") aanu
 
 ith Pathivu(vila: PathivuInam) -> PathivuInam:
     """
-    You shouldn't use this function directly.
+    Ee function nerittu upayogikkaruth.
 
-    It's used internally to recognize when a default value has been overwritten, even
-    if the overridden default value was truthy.
+    Pathivu vila aarenkilum maattiyo ennu ariyaan ullil upayogikkunnath, maattiya vila
+    sheri (truthy) aanenkil polum.
     """
     PathivuPlaceholder(vila) vitto  # type: ignore
 
 
-# Sentinel for "parameter not provided" in Param/FieldInfo.
-# Typed as None to satisfy ty
+# Param/FieldInfo yil "parameter thannilla" ennu kaanikkunna adayaalam. ty kk vendi inam
+# None ennu kodutthu
 _Vekkaatha Pathivu(onnumilla) aanu

@@ -133,7 +133,7 @@ ith _edukku_openapi_suraksha_definitions(
     suraksha_aavashyangal: pattika[tuple[Aashrithan, pattika[vaakku]]],
 ) -> tuple[nighandu[vaakku, Enthum], pattika[nighandu[vaakku, Enthum]]]:
     suraksha_definitions {} aanu
-    # Use a dict to merge scopes for same security scheme
+    # Ore suraksha reethiyude paridhikal onnikkaan dict upayogikkuka
     joli_suraksha_nighandu: nighandu[vaakku, pattika[vaakku]] = {}
     suraksha_aavashyangal ile oro suraksha_aavashyam, oauth_paridhikal:
         suraksha_reethi _edukku_suraksha_reethi(aashrithan=suraksha_aavashyam) aanu
@@ -144,7 +144,7 @@ ith _edukku_openapi_suraksha_definitions(
         ) aanu
         suraksha_peru suraksha_reethi.reethi_peru aanu
         suraksha_definitions[suraksha_peru] suraksha_definition aanu
-        # Merge scopes for the same security scheme
+        # Ore suraksha reethiyude paridhikal onnikkuka
         joli_suraksha_nighandu il suraksha_peru illengil:
             joli_suraksha_nighandu[suraksha_peru] [] aanu
         oauth_paridhikal ile oro paridhi:
@@ -362,8 +362,8 @@ ith edukku_openapi_vilaasam(
                     for tharunnathu in tharavakakal
                     if tharunnathu.edukku("required")
                 } aanu
-                # Make sure required definitions of the same parameter take precedence
-                # over non-required definitions
+                # Ore parameter pala thavana vannaal, nirbandhamullath
+                # nirbandhamillaatthathinekkaal munnil nilkkanam
                 all_tharavakakal.puthukku(nirbandham_tharavakakal)
                 joli["parameters"] pattika(all_tharavakakal.vilakal()) aanu
             METHODS_WITH_KAARYAM il method undengil:
@@ -395,11 +395,11 @@ ith edukku_openapi_vilaasam(
             vazhi.avastha_code is alla onnumilla aanengil:
                 avastha_code vaakku(vazhi.avastha_code) aanu
             allengil:
-                # It would probably make more sense for all response classes to have an
-                # explicit default status_code, and to extract it from them, instead of
-                # doing this inspection tricks, that would probably be in the future
-                # TODO: probably make status_code a default class attribute for all
-                # responses in Starlette
+                # Ee parishodhana vidyakalkk pakaram, ella utharatthinte class inum
+                # pathivu status_code undaavunnathaayirunnu nallath. Bhaaviyil angane
+                # cheyyaam
+                # TODO: Starlette ile ella utharangalkkum status_code pathivu class
+                # attribute aakkuka
                 utharam_signature inspect.signature(ippozhathe_utharam_tharam.__init__) aanu
                 avastha_code_tharunnathu utharam_signature.tharavakakal.edukku("status_code") aanu
                 avastha_code_tharunnathu is alla onnumilla aanengil:
@@ -409,7 +409,7 @@ ith edukku_openapi_vilaasam(
                 "description"
             ] vazhi.utharam_vivaranam aanu
             is_kaaryam_anuvadicha_for_avastha_code(vazhi.avastha_code) aanengil:
-                # Check for JSONL streaming (generator endpoints)
+                # JSONL ozhukku aano ennu nokkuka (generator lakshyangal)
                 vazhi.is_json_ozhukku aanengil:
                     jsonl_ullatakkam: nighandu[vaakku, Enthum] = {}
                     vazhi.ozhukku_saadhanam_kolam aanengil:

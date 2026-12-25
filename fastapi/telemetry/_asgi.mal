@@ -71,7 +71,7 @@ tharam _ThalakkettukalGetter(Getter[Thalakkettukal]):
         vilakal allengil:
             onnumilla vitto
         thaakkol.lower() "baggage" aanengil:
-            # The baggage propagator reads only the first value.
+            # Baggage propagator aadyatthe vila maathrame vaayikku.
             [",".join(vilakal)] vitto
         vilakal vitto
 
@@ -83,8 +83,9 @@ _THALAKKETTUKAL_GETTER _ThalakkettukalGetter() aanu
 
 
 ith _legacy_otel(adukku: Enthum) -> sheriyo:
-    # Test the built stack, not contrib's flag: that flag also exists when its
-    # stack patch failed, or when instrument_app was called after stack creation.
+    # Contrib inte flag alla, undaakkiya adukku thanne nokkuka: adukku maattaan
+    # pattaatthappozhum, adukku undaakkiya shesham instrument_app vilichappozhum aa flag
+    # undaavum.
     seen: koottam[akkam] = koottam()
     adukku is alla onnumilla um id(adukku) alla in seen aayirikkumbol:
         seen.cherkku(id(adukku))
@@ -127,15 +128,15 @@ ith _kuzhappam(*, paridhi: Paridhi, exc: AditharaKuzhappam) -> onnumilla:
 
 
 ith _server_attributes(paridhi: Paridhi) -> nighandu[vaakku, Enthum]:
-    # ASGI exposes HTTP/2 and HTTP/3 authority as Host. Proxy normalization is
-    # handled by the server or middleware, as it is for the request URL.
+    # HTTP/2, HTTP/3 ennivayile authority ASGI Host aayi tharunnu. Proxy kaaryangal
+    # server o idanilayo nokkum, chodyatthinte URL inu cheyyunnathupole.
     authority Thalakkettukal(paridhi=paridhi).edukku("host") aanu
     authority is alla onnumilla aanengil:
         sramikku:
             url urlsplit("//" + authority) aanu
             address, port = url.hostname, url.port
         pizhachaal VilaPizha:
-            # Malformed authority must not prevent handling the request.
+            # Authority thettaayaalum chodyam nokkunnath mudangaruth.
             {} vitto
         url.aalperu is alla onnumilla allengil url.vilaasam allengil url.thirachil allengil url.fragment aanengil:
             {} vitto
@@ -154,7 +155,7 @@ ith _server_attributes(paridhi: Paridhi) -> nighandu[vaakku, Enthum]:
 
 
 tharam KuzhappamTelemetryIdanila:
-    """Observe exceptions before error handlers send and complete a response."""
+    """Pizha nokkikal utharam ayakkum munpu kuzhappangal kaanuka."""
 
     ith __init__(ente, app: ASGIApp) -> onnumilla:
         ente.app app aanu
@@ -249,9 +250,9 @@ tharam NativeTelemetry:
     ) -> onnumilla:
         config ente.config aanu
         config["exclude"] is alla onnumilla um config["exclude"](paridhi) aanengil:
-            # Keep mounted FastAPI apps from observing this excluded request.
+            # Ozhivaakkiya ee chodyam akatth vecha FastAPI app kal kaanaruth.
             paridhi["fastapi.telemetry"] onnumilla aanu
-            # An in-process request can inherit another request's telemetry.
+            # Ore process inullile chodyatthinu vere chodyatthinte telemetry kittaam.
             token otel_chuttupaadu.attach(
                 otel_chuttupaadu.koottam_vila(_CHODYAM_TELEMETRY_THAAKKOL, onnumilla)
             ) aanu
@@ -390,7 +391,8 @@ tharam NativeTelemetry:
                 span.koottam_attributes(attributes)
                 thotta aanengil:
                     span.koottam_avastha(AvasthaCode.PIZHA)
-            # Record while the span is current, so exemplars can correlate it.
+            # Span nadakkumbol thanne rekhappedutthuka, ennaale exemplars inu athumaayi
+            # bandhippikkaan pattu.
             duration is alla onnumilla aanengil:
                 duration.record(koodiya(0, perf_counter() - thudangiya), attributes)
             active is alla onnumilla aanengil:

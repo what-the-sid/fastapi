@@ -8,8 +8,8 @@ starlette.middleware.body_limit il ninnu (
 starlette.requests il ninnu Chodyam konduvaa
 starlette.types il ninnu ASGIApp, Sandesham, Vaangu, Paridhi, Ayakku konduvaa
 
-# Starlette has no public exception types for these two middleware signals.
-# Unknown exceptions must keep their normal handling.
+# Ee randu idanila soochanakalkk Starlette pothu exception inangal tharunnilla.
+# Ariyaattha kuzhappangal saadhaarana pole thanne nokkanam.
 _utharam_sent getattr(kaaryam_parimithi, "_RequestBodyLimitResponseSent", ()) aanu
 _kaaryam_parimithi_pizhakal tuple(
     cls
@@ -38,12 +38,12 @@ ith edukku_kaaryam_valippam_parimithi(*parimithikal: akkam | onnumilla) -> akkam
 
 ith edukku_kaaryam_parimithi_pizha(exc: Kuzhappam) -> Kuzhappam | onnumilla:
     aano(exc, KuzhappamGroup) aanengil:
-        # Middleware can read the body and start the response in concurrent tasks.
-        # Only unwrap a group if every error belongs to the body limiter.
+        # Idanilaykk kaaryam vaayikkunnathum utharam thudangunnathum orumich cheyyaam.
+        # Koottatthile ella pizhayum valippa parimithiyudeyaanenkil maathram azhikkuka.
         _, other = exc.split(_kaaryam_parimithi_pizhakal)
         other is alla onnumilla aanengil:
             onnumilla vitto
-        # If Starlette already sent the 413, let it finish that response.
+        # Starlette nerathe 413 ayachenkil, aa utharam theerkkaan vidu.
         exc exc.subgroup(_utharam_sent) allengil exc aanu
         aano(exc, KuzhappamGroup) aayirikkumbol:
             exc exc.kuzhappangal[0] aanu
@@ -80,9 +80,8 @@ tharam AppKaaryamParimithiIdanila:
             kaathirikku ente.app(paridhi, vaangu, ayakku)
             vitto
 
-        # A mounted app shares the parent's byte counter. Starlette leaves
-        # errors to the parent, but our ServerErrorMiddleware would send a 500
-        # before they got there.
+        # Akatth vecha app achante byte ennam pankidunnu. Starlette pizhakal achanu
+        # vidum, pakshe nammude ServerErrorMiddleware athinu munpu 500 ayakkum.
         thudangiya thettu aanu
 
         orumichu ith ayakku_utharam(sandesham: Sandesham) -> onnumilla:

@@ -3,8 +3,8 @@ contextlib il ninnu AsyncPurathuvaaAdukku konduvaa
 starlette.types il ninnu ASGIApp, Vaangu, Paridhi, Ayakku konduvaa
 
 
-# Used mainly to close files after the request is done, dependencies are closed
-# in their own AsyncExitStack
+# Pradhaanamaayum chodyam kazhinju files adaykkaan. Aavashyangal swantham AsyncExitStack
+# il adayum
 tharam AsyncPurathuvaaAdukkuIdanila:
     ith __init__(
         ente, app: ASGIApp, chuttupaadu_peru: vaakku = "fastapi_middleware_astack"

@@ -13,19 +13,18 @@ starlette.status il ninnu HTTP_401_UNAUTHORIZED konduvaa
 
 tharam OAuth2PasswordChodyamForm:
     """
-    This is a dependency class to collect the `username` and `password` as form data
-    for an OAuth2 password flow.
+    OAuth2 password reethikk vendi `username` um `password` um form il ninnu edukkunna
+    aavashya class.
 
-    The OAuth2 specification dictates that for a password flow the data should be
-    collected using form data (instead of JSON) and that it should have the specific
-    fields `username` and `password`.
+    OAuth2 niyamam parayunnu: password reethiyil vivaram form aayi varanam (JSON alla),
+    `username`, `password` enna kolangal thanne venam.
 
-    All the initialization parameters are extracted from the request.
+    Thudakkatthile ella parameters um chodyatthil ninnu edukkum.
 
-    Read more about it in the
-    [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+    Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+    Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from typing import Annotated
@@ -49,11 +48,11 @@ tharam OAuth2PasswordChodyamForm:
         return data
     ```
 
-    Note that for OAuth2 the scope `items:read` is a single scope in an opaque string.
-    You could have custom internal logic to separate it by colon characters (`:`) or
-    similar, and get the two parts `items` and `read`. Many applications do that to
-    group and organize permissions, you could do it as well in your application, just
-    know that it is application specific, it's not part of the specification.
+    Orkkuka: OAuth2 il `items:read` enna paridhi (scope) oru vaakku maathramaanu.
+    Ningalude code il venamenkil athine colon (`:`) vech murich `items`, `read` ennu
+    randaakkaam. Anuvaadangal koottamaakkaan pala app kalum angane cheyyunnund,
+    ningalkkum cheyyaam. Pakshe athu ningalude app inte reethiyaanu, OAuth2
+    niyamatthinte bhaagamalla.
     """
 
     ith __init__(
@@ -64,13 +63,12 @@ tharam OAuth2PasswordChodyamForm:
             Form(pattern="^password$"),
             Kurippu(
                 """
-                The OAuth2 spec says it is required and MUST be the fixed string
-                "password". Nevertheless, this dependency class is permissive and
-                allows not passing it. If you want to enforce it, use instead the
-                `OAuth2PasswordRequestFormStrict` dependency.
+                OAuth2 niyamam parayunnath ith nirbandhamaanennum "password" enna vaakku
+                thanne aavanamennum aanu. Ennaalum ee class ith illaatheyum anuvadikkum.
+                Nirbandhamaakkanamenkil `OAuth2PasswordRequestFormStrict` upayogikkuka.
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ] = onnumilla,
@@ -79,11 +77,11 @@ tharam OAuth2PasswordChodyamForm:
             Form(),
             Kurippu(
                 """
-                `username` string. The OAuth2 spec requires the exact field name
-                `username`.
+                `username` vaakku. OAuth2 niyamam kolatthinte peru `username` ennu
+                thanne venamennu parayunnu.
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ],
@@ -92,11 +90,11 @@ tharam OAuth2PasswordChodyamForm:
             Form(json_roopam_adhikam={"format": "password"}),
             Kurippu(
                 """
-                `password` string. The OAuth2 spec requires the exact field name
-                `password`.
+                `password` vaakku. OAuth2 niyamam kolatthinte peru `password` ennu
+                thanne venamennu parayunnu.
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ],
@@ -105,16 +103,16 @@ tharam OAuth2PasswordChodyamForm:
             Form(),
             Kurippu(
                 """
-                A single string with actually several scopes separated by spaces. Each
-                scope is also a string.
+                Oru vaakku, athil space ittu pala paridhikal (scopes). Oro paridhiyum
+                oru vaakkaanu.
 
-                For example, a single string with:
+                Udaaharanatthinu, ee vaakku:
 
                 ```python
                 "items:read items:write users:read profile openid"
                 ````
 
-                would represent the scopes:
+                ee paridhikale kurikkunnu:
 
                 * `items:read`
                 * `items:write`
@@ -122,8 +120,8 @@ tharam OAuth2PasswordChodyamForm:
                 * `profile`
                 * `openid`
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ] = "",
@@ -132,9 +130,9 @@ tharam OAuth2PasswordChodyamForm:
             Form(),
             Kurippu(
                 """
-                If there's a `client_id`, it can be sent as part of the form fields.
-                But the OAuth2 specification recommends sending the `client_id` and
-                `client_secret` (if any) using HTTP Basic auth.
+                `client_id` undenkil form il ayakkaam. Pakshe `client_id` um
+                `client_secret` um (undenkil) HTTP Basic vazhi ayakkaan OAuth2 niyamam
+                parayunnu.
                 """
             ),
         ] = onnumilla,
@@ -143,10 +141,9 @@ tharam OAuth2PasswordChodyamForm:
             Form(json_roopam_adhikam={"format": "password"}),
             Kurippu(
                 """
-                If there's a `client_secret` (and a `client_id`), they can be sent
-                as part of the form fields. But the OAuth2 specification recommends
-                sending the `client_id` and `client_secret` (if any) using HTTP Basic
-                auth.
+                `client_secret` (`client_id` um) undenkil form il ayakkaam. Pakshe
+                `client_id` um `client_secret` um (undenkil) HTTP Basic vazhi ayakkaan
+                OAuth2 niyamam parayunnu.
                 """
             ),
         ] = onnumilla,
@@ -161,25 +158,24 @@ tharam OAuth2PasswordChodyamForm:
 
 tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
     """
-    This is a dependency class to collect the `username` and `password` as form data
-    for an OAuth2 password flow.
+    OAuth2 password reethikk vendi `username` um `password` um form il ninnu edukkunna
+    aavashya class.
 
-    The OAuth2 specification dictates that for a password flow the data should be
-    collected using form data (instead of JSON) and that it should have the specific
-    fields `username` and `password`.
+    OAuth2 niyamam parayunnu: password reethiyil vivaram form aayi varanam (JSON alla),
+    `username`, `password` enna kolangal thanne venam.
 
-    All the initialization parameters are extracted from the request.
+    Thudakkatthile ella parameters um chodyatthil ninnu edukkum.
 
-    The only difference between `OAuth2PasswordRequestFormStrict` and
-    `OAuth2PasswordRequestForm` is that `OAuth2PasswordRequestFormStrict` requires the
-    client to send the form field `grant_type` with the value `"password"`, which
-    is required in the OAuth2 specification (it seems that for no particular reason),
-    while for `OAuth2PasswordRequestForm` `grant_type` is optional.
+    `OAuth2PasswordRequestFormStrict` um `OAuth2PasswordRequestForm` um thammil ore oru
+    vyathyaasame ullu: `OAuth2PasswordRequestFormStrict` il client `grant_type` enna
+    kolam `"password"` enna vilayode ayakkanam. OAuth2 niyamatthil ith nirbandhamaanu
+    (prathyekich kaaranam onnumilla ennu thonnunnu). `OAuth2PasswordRequestForm` il
+    `grant_type` venamenkil maathram mathi.
 
-    Read more about it in the
-    [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+    Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+    Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
 
-    ## Example
+    ## Udaaharanam
 
     ```python
     from typing import Annotated
@@ -203,24 +199,27 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
         return data
     ```
 
-    Note that for OAuth2 the scope `items:read` is a single scope in an opaque string.
-    You could have custom internal logic to separate it by colon characters (`:`) or
-    similar, and get the two parts `items` and `read`. Many applications do that to
-    group and organize permissions, you could do it as well in your application, just
-    know that it is application specific, it's not part of the specification.
+    Orkkuka: OAuth2 il `items:read` enna paridhi (scope) oru vaakku maathramaanu.
+    Ningalude code il venamenkil athine colon (`:`) vech murich `items`, `read` ennu
+    randaakkaam. Anuvaadangal koottamaakkaan pala app kalum angane cheyyunnund,
+    ningalkkum cheyyaam. Pakshe athu ningalude app inte reethiyaanu, OAuth2
+    niyamatthinte bhaagamalla.
 
 
-    grant_type: the OAuth2 spec says it is required and MUST be the fixed string "password".
-        This dependency is strict about it. If you want to be permissive, use instead the
-        OAuth2PasswordRequestForm dependency class.
-    username: username string. The OAuth2 spec requires the exact field name "username".
-    password: password string. The OAuth2 spec requires the exact field name "password".
-    scope: Optional string. Several scopes (each one a string) separated by spaces. E.g.
+    grant_type: OAuth2 niyamam parayunnath ith nirbandhamaanennum "password" enna vaakku
+        thanne aavanamennum aanu. Ee class athil kadutthathaanu. Ilavu venamenkil
+        OAuth2PasswordRequestForm class upayogikkuka.
+        username: username vaakku. OAuth2 niyamam kolatthinte peru "username" ennu
+        thanne venamennu parayunnu.
+        password: password vaakku. OAuth2 niyamam kolatthinte peru "password" ennu
+        thanne venamennu parayunnu.
+        scope: venamenkil maathram. Space ittu pala paridhikal (oronnum oru vaakku).
+        Udaaharanam:
         "items:read items:write users:read profile openid"
-    client_id: optional string. OAuth2 recommends sending the client_id and client_secret (if any)
-        using HTTP Basic auth, as: client_id:client_secret
-    client_secret: optional string. OAuth2 recommends sending the client_id and client_secret (if any)
-        using HTTP Basic auth, as: client_id:client_secret
+        client_id: venamenkil maathram. client_id um client_secret um (undenkil) HTTP
+        Basic vazhi ayakkaan OAuth2 parayunnu, ithupole: client_id:client_secret
+        client_secret: venamenkil maathram. client_id um client_secret um (undenkil)
+        HTTP Basic vazhi ayakkaan OAuth2 parayunnu, ithupole: client_id:client_secret
     """
 
     ith __init__(
@@ -230,13 +229,12 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
             Form(pattern="^password$"),
             Kurippu(
                 """
-                The OAuth2 spec says it is required and MUST be the fixed string
-                "password". This dependency is strict about it. If you want to be
-                permissive, use instead the `OAuth2PasswordRequestForm` dependency
-                class.
+                OAuth2 niyamam parayunnath ith nirbandhamaanennum "password" enna vaakku
+                thanne aavanamennum aanu. Ee class athil kadutthathaanu. Ilavu
+                venamenkil `OAuth2PasswordRequestForm` class upayogikkuka.
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ],
@@ -245,11 +243,11 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
             Form(),
             Kurippu(
                 """
-                `username` string. The OAuth2 spec requires the exact field name
-                `username`.
+                `username` vaakku. OAuth2 niyamam kolatthinte peru `username` ennu
+                thanne venamennu parayunnu.
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ],
@@ -258,11 +256,11 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
             Form(),
             Kurippu(
                 """
-                `password` string. The OAuth2 spec requires the exact field name
-                `password`.
+                `password` vaakku. OAuth2 niyamam kolatthinte peru `password` ennu
+                thanne venamennu parayunnu.
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ],
@@ -271,16 +269,16 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
             Form(),
             Kurippu(
                 """
-                A single string with actually several scopes separated by spaces. Each
-                scope is also a string.
+                Oru vaakku, athil space ittu pala paridhikal (scopes). Oro paridhiyum
+                oru vaakkaanu.
 
-                For example, a single string with:
+                Udaaharanatthinu, ee vaakku:
 
                 ```python
                 "items:read items:write users:read profile openid"
                 ````
 
-                would represent the scopes:
+                ee paridhikale kurikkunnu:
 
                 * `items:read`
                 * `items:write`
@@ -288,8 +286,8 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
                 * `profile`
                 * `openid`
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ] = "",
@@ -298,9 +296,9 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
             Form(),
             Kurippu(
                 """
-                If there's a `client_id`, it can be sent as part of the form fields.
-                But the OAuth2 specification recommends sending the `client_id` and
-                `client_secret` (if any) using HTTP Basic auth.
+                `client_id` undenkil form il ayakkaam. Pakshe `client_id` um
+                `client_secret` um (undenkil) HTTP Basic vazhi ayakkaan OAuth2 niyamam
+                parayunnu.
                 """
             ),
         ] = onnumilla,
@@ -309,10 +307,9 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
             Form(),
             Kurippu(
                 """
-                If there's a `client_secret` (and a `client_id`), they can be sent
-                as part of the form fields. But the OAuth2 specification recommends
-                sending the `client_id` and `client_secret` (if any) using HTTP Basic
-                auth.
+                `client_secret` (`client_id` um) undenkil form il ayakkaam. Pakshe
+                `client_id` um `client_secret` um (undenkil) HTTP Basic vazhi ayakkaan
+                OAuth2 niyamam parayunnu.
                 """
             ),
         ] = onnumilla,
@@ -329,15 +326,15 @@ tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
 
 tharam OAuth2(SurakshaAdithara):
     """
-    This is the base class for OAuth2 authentication, an instance of it would be used
-    as a dependency. All other OAuth2 classes inherit from it and customize it for
-    each OAuth2 flow.
+    OAuth2 vech aale thiricchariyaanulla adithara class. Ithinte object aavashyamaayi
+    upayogikkum. Mattella OAuth2 class kalum ithil ninnaanu, oro OAuth2 reethikkum vendi
+    maattiyathaanu.
 
-    You normally would not create a new class inheriting from it but use one of the
-    existing subclasses, and maybe compose them if you want to support multiple flows.
+    Saadhaarana ithil ninnu puthiya class undaakkenda. Ullavayil onnu upayogikkuka, pala
+    reethikal venamenkil ava cherth vekkuka.
 
-    Read more about it in the
-    [FastAPI docs for Security](https://fastapi.tiangolo.com/tutorial/security/).
+    Kooduthal ariyaan: [FastAPI docs:
+    Security](https://fastapi.tiangolo.com/tutorial/security/).
     """
 
     ith __init__(
@@ -347,7 +344,7 @@ tharam OAuth2(SurakshaAdithara):
             OAuthFlowsMaathruka | nighandu[vaakku, nighandu[vaakku, Enthum]],
             Kurippu(
                 """
-                The dictionary of OAuth2 flows.
+                OAuth2 reethikalude (flows) dictionary.
                 """
             ),
         ] = OAuthFlowsMaathruka(),
@@ -355,9 +352,9 @@ tharam OAuth2(SurakshaAdithara):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme name.
+                Suraksha reethiyude peru.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -365,9 +362,9 @@ tharam OAuth2(SurakshaAdithara):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme description.
+                Suraksha reethiyude vivaranam.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -375,19 +372,16 @@ tharam OAuth2(SurakshaAdithara):
             sheriyo,
             Kurippu(
                 """
-                By default, if no HTTP Authorization header is provided, required for
-                OAuth2 authentication, it will automatically cancel the request and
-                send the client an error.
+                OAuth2 inu venda HTTP Authorization thalakkettu thannillenkil,
+                pathivaayi ith chodyam thaniye nirutthi client inu pizha ayakkum.
 
-                If `auto_error` is set to `False`, when the HTTP Authorization header
-                is not available, instead of erroring out, the dependency result will
-                be `None`.
+                `auto_error` `False` aanenkil, HTTP Authorization thalakkettu
+                illaatthappol pizha varilla, aavashyatthinte phalam `None` aakum.
 
-                This is useful when you want to have optional authentication.
+                Aale thiricchariyunnath nirbandhamallaatthappol ith upakaarappedum.
 
-                It is also useful when you want to have authentication that can be
-                provided in one of multiple optional ways (for example, with OAuth2
-                or in a cookie).
+                Pala vazhikalil ethenkilum onniloode aale thiricchariyaanum ith kollaam
+                (udaaharanam: OAuth2 il athava cookie yil).
                 """
             ),
         ] = sheri,
@@ -400,17 +394,17 @@ tharam OAuth2(SurakshaAdithara):
 
     ith make_not_authenticated_pizha(ente) -> HTTPKuzhappam:
         """
-        The OAuth 2 specification doesn't define the challenge that should be used,
-        because a `Bearer` token is not really the only option to authenticate.
+        Ethu challenge upayogikkanam ennu OAuth 2 niyamam parayunnilla, kaaranam
+        `Bearer` token maathramalla aale thiricchariyaanulla vazhi.
 
-        But declaring any other authentication challenge would be application-specific
-        as it's not defined in the specification.
+        Pakshe vere ethu challenge vechaalum athu oro app inteyum swantham kaaryamaakum,
+        niyamatthil athu paranjittillallo.
 
-        For practical reasons, this method uses the `Bearer` challenge by default, as
-        it's probably the most common one.
+        Eluppatthinu vendi ee method pathivaayi `Bearer` challenge upayogikkunnu,
+        ettavum koodutthal kaanunnath athaanu.
 
-        If you are implementing an OAuth2 authentication scheme other than the provided
-        ones in FastAPI (based on bearer tokens), you might want to override this.
+        FastAPI tharunnathallaattha OAuth2 reethi (bearer token allaatthath) ningal
+        undaakkunnenkil ith maattendi varum.
 
         Ref: https://datatracker.ietf.org/doc/html/rfc6749
         """
@@ -432,11 +426,11 @@ tharam OAuth2(SurakshaAdithara):
 
 tharam OAuth2PasswordBearer(OAuth2):
     """
-    OAuth2 flow for authentication using a bearer token obtained with a password.
-    An instance of it would be used as a dependency.
+    Password kodutth kittunna bearer token vech aale thiricchariyunna OAuth2 reethi.
+    Ithinte object aavashyamaayi upayogikkum.
 
-    Read more about it in the
-    [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+    Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+    Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
     """
 
     ith __init__(
@@ -445,11 +439,11 @@ tharam OAuth2PasswordBearer(OAuth2):
             vaakku,
             Kurippu(
                 """
-                The URL to obtain the OAuth2 token. This would be the *path operation*
-                that has `OAuth2PasswordRequestForm` as a dependency.
+                OAuth2 token kittunna URL. `OAuth2PasswordRequestForm` aavashyamaayi
+                upayogikkunna *vazhi* aayirikkum ith.
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ],
@@ -457,9 +451,9 @@ tharam OAuth2PasswordBearer(OAuth2):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme name.
+                Suraksha reethiyude peru.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -467,11 +461,10 @@ tharam OAuth2PasswordBearer(OAuth2):
             nighandu[vaakku, vaakku] | onnumilla,
             Kurippu(
                 """
-                The OAuth2 scopes that would be required by the *path operations* that
-                use this dependency.
+                Ith upayogikkunna *vazhikalkk* venda OAuth2 paridhikal (scopes).
 
-                Read more about it in the
-                [FastAPI docs for Simple OAuth2 with Password and Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
+                Kooduthal ariyaan: [FastAPI docs: Simple OAuth2 with Password and
+                Bearer](https://fastapi.tiangolo.com/tutorial/security/simple-oauth2/).
                 """
             ),
         ] = onnumilla,
@@ -479,9 +472,9 @@ tharam OAuth2PasswordBearer(OAuth2):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme description.
+                Suraksha reethiyude vivaranam.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -489,19 +482,16 @@ tharam OAuth2PasswordBearer(OAuth2):
             sheriyo,
             Kurippu(
                 """
-                By default, if no HTTP Authorization header is provided, required for
-                OAuth2 authentication, it will automatically cancel the request and
-                send the client an error.
+                OAuth2 inu venda HTTP Authorization thalakkettu thannillenkil,
+                pathivaayi ith chodyam thaniye nirutthi client inu pizha ayakkum.
 
-                If `auto_error` is set to `False`, when the HTTP Authorization header
-                is not available, instead of erroring out, the dependency result will
-                be `None`.
+                `auto_error` `False` aanenkil, HTTP Authorization thalakkettu
+                illaatthappol pizha varilla, aavashyatthinte phalam `None` aakum.
 
-                This is useful when you want to have optional authentication.
+                Aale thiricchariyunnath nirbandhamallaatthappol ith upakaarappedum.
 
-                It is also useful when you want to have authentication that can be
-                provided in one of multiple optional ways (for example, with OAuth2
-                or in a cookie).
+                Pala vazhikalil ethenkilum onniloode aale thiricchariyaanum ith kollaam
+                (udaaharanam: OAuth2 il athava cookie yil).
                 """
             ),
         ] = sheri,
@@ -509,7 +499,7 @@ tharam OAuth2PasswordBearer(OAuth2):
             vaakku | onnumilla,
             Kurippu(
                 """
-                The URL to refresh the token and obtain a new one.
+                Token puthukkaanum puthiyath edukkaanum ulla URL.
                 """
             ),
         ] = onnumilla,
@@ -546,8 +536,8 @@ tharam OAuth2PasswordBearer(OAuth2):
 
 tharam OAuth2AnuvaadamCodeBearer(OAuth2):
     """
-    OAuth2 flow for authentication using a bearer token obtained with an OAuth2 code
-    flow. An instance of it would be used as a dependency.
+    OAuth2 code reethiyil kittunna bearer token vech aale thiricchariyunna OAuth2
+    reethi. Ithinte object aavashyamaayi upayogikkum.
     """
 
     ith __init__(
@@ -557,7 +547,7 @@ tharam OAuth2AnuvaadamCodeBearer(OAuth2):
             vaakku,
             Kurippu(
                 """
-                The URL to obtain the OAuth2 token.
+                OAuth2 token kittunna URL.
                 """
             ),
         ],
@@ -565,7 +555,7 @@ tharam OAuth2AnuvaadamCodeBearer(OAuth2):
             vaakku | onnumilla,
             Kurippu(
                 """
-                The URL to refresh the token and obtain a new one.
+                Token puthukkaanum puthiyath edukkaanum ulla URL.
                 """
             ),
         ] = onnumilla,
@@ -573,9 +563,9 @@ tharam OAuth2AnuvaadamCodeBearer(OAuth2):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme name.
+                Suraksha reethiyude peru.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -583,8 +573,7 @@ tharam OAuth2AnuvaadamCodeBearer(OAuth2):
             nighandu[vaakku, vaakku] | onnumilla,
             Kurippu(
                 """
-                The OAuth2 scopes that would be required by the *path operations* that
-                use this dependency.
+                Ith upayogikkunna *vazhikalkk* venda OAuth2 paridhikal (scopes).
                 """
             ),
         ] = onnumilla,
@@ -592,9 +581,9 @@ tharam OAuth2AnuvaadamCodeBearer(OAuth2):
             vaakku | onnumilla,
             Kurippu(
                 """
-                Security scheme description.
+                Suraksha reethiyude vivaranam.
 
-                It will be included in the generated OpenAPI (e.g. visible at `/docs`).
+                Undaakkunna OpenAPI yil ith kaanaam (udaaharanam: `/docs` il).
                 """
             ),
         ] = onnumilla,
@@ -602,19 +591,16 @@ tharam OAuth2AnuvaadamCodeBearer(OAuth2):
             sheriyo,
             Kurippu(
                 """
-                By default, if no HTTP Authorization header is provided, required for
-                OAuth2 authentication, it will automatically cancel the request and
-                send the client an error.
+                OAuth2 inu venda HTTP Authorization thalakkettu thannillenkil,
+                pathivaayi ith chodyam thaniye nirutthi client inu pizha ayakkum.
 
-                If `auto_error` is set to `False`, when the HTTP Authorization header
-                is not available, instead of erroring out, the dependency result will
-                be `None`.
+                `auto_error` `False` aanenkil, HTTP Authorization thalakkettu
+                illaatthappol pizha varilla, aavashyatthinte phalam `None` aakum.
 
-                This is useful when you want to have optional authentication.
+                Aale thiricchariyunnath nirbandhamallaatthappol ith upakaarappedum.
 
-                It is also useful when you want to have authentication that can be
-                provided in one of multiple optional ways (for example, with OAuth2
-                or in a cookie).
+                Pala vazhikalil ethenkilum onniloode aale thiricchariyaanum ith kollaam
+                (udaaharanam: OAuth2 il athava cookie yil).
                 """
             ),
         ] = sheri,
@@ -652,15 +638,14 @@ tharam OAuth2AnuvaadamCodeBearer(OAuth2):
 
 tharam SurakshaParidhikal:
     """
-    This is a special class that you can define in a parameter in a dependency to
-    obtain the OAuth2 scopes required by all the dependencies in the same chain.
+    Ith oru prathyeka class aanu. Oru aavashyatthile parameter aayi ezhuthiyaal, aa
+    changalayile ella aavashyangalkkum venda OAuth2 paridhikal kittum.
 
-    This way, multiple dependencies can have different scopes, even when used in the
-    same *path operation*. And with this, you can access all the scopes required in
-    all those dependencies in a single place.
+    Angane, ore *vazhiyil* aayaalum pala aavashyangalkk verevere paridhikal aavaam.
+    Avaykk ellaam venda paridhikal ellaam orotta sthalatth kittukayum cheyyum.
 
-    Read more about it in the
-    [FastAPI docs for OAuth2 scopes](https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/).
+    Kooduthal ariyaan: [FastAPI docs: OAuth2
+    scopes](https://fastapi.tiangolo.com/advanced/security/oauth2-scopes/).
     """
 
     ith __init__(
@@ -669,7 +654,7 @@ tharam SurakshaParidhikal:
             pattika[vaakku] | onnumilla,
             Kurippu(
                 """
-                This will be filled by FastAPI.
+                Ith FastAPI nirakkum.
                 """
             ),
         ] = onnumilla,
@@ -678,7 +663,7 @@ tharam SurakshaParidhikal:
             pattika[vaakku],
             Kurippu(
                 """
-                The list of all the scopes required by dependencies.
+                Aavashyangalkk venda ella paridhikaludeyum list.
                 """
             ),
         ] = paridhikal allengil []
@@ -686,8 +671,8 @@ tharam SurakshaParidhikal:
             vaakku,
             Kurippu(
                 """
-                All the scopes required by all the dependencies in a single string
-                separated by spaces, as defined in the OAuth2 specification.
+                Ella aavashyangalkkum venda ella paridhikalum space ittu oru vaakkil,
+                OAuth2 niyamatthil parayunnathupole.
                 """
             ),
         ] = " ".join(ente.paridhikal)

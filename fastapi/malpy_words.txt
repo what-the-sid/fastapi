@@ -1,12 +1,12 @@
-# The Malayalam words used for names inside this library.
-# Each line is: English word, Malayalam word. Longer names are built from these,
-# so status_code is avastha_code and RequestModel is ChodyamMaathruka.
-# Changing a word here also means changing it in the .mal files.
+# Ee library kk ullile perukalkk upayogikkunna Malayalam vaakkukal.
+# Oro variyilum: English vaakku, Malayalam vaakku. Neelamulla perukal iva cherthaanu undaakkunnath,
+# athukond status_code avastha_code aakum, RequestModel ChodyamMaathruka aakum.
+# Ivide oru vaakku maattiyaal .mal files ilum athu maattanam.
 
-# whole names
+# muzhuvan perukal
 BaseModel Maathruka
 
-# asking and answering
+# chodikkalum utharam parayalum
 request chodyam
 requests chodyangal
 response utharam
@@ -38,7 +38,7 @@ streaming ozhukunna
 event sambhavam
 events sambhavangal
 
-# finding the way
+# vazhi kandupidikkal
 route vazhi
 routes vazhikal
 router vazhikaatti
@@ -58,7 +58,7 @@ exclude ozhivaakku
 fallback pakaram
 match cherunna
 
-# needs
+# aavashyangal
 depends venam
 dependency aavashyam
 dependencies aavashyangal
@@ -74,7 +74,7 @@ used upayogicha
 cache orma
 cached ormayulla
 
-# data
+# vivarangal
 model maathruka
 models maathrukakal
 field kolam
@@ -129,7 +129,7 @@ digits akkangal
 places sthaanangal
 count ennam
 
-# checking and problems
+# parishodhanayum kuzhappangalum
 exception kuzhappam
 exceptions kuzhappangal
 error pizha
@@ -153,7 +153,7 @@ known ariyaavunna
 valid sheriyaaya
 invalid sheriyallaatha
 
-# safety
+# suraksha
 security suraksha
 scope paridhi
 scopes paridhikal
@@ -163,7 +163,7 @@ username aalperu
 credentials thelivu
 scheme reethi
 
-# doing work
+# pani cheyyal
 background pinnile
 task pani
 tasks panikal
@@ -203,7 +203,7 @@ results phalangal
 stack adukku
 context chuttupaadu
 
-# describing
+# vivarikkal
 annotated kurippode
 annotation kurippadi
 annotations kurippadikal
