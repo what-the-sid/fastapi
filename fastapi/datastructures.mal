@@ -1,24 +1,24 @@
-collections.abc il ninnu Callable, Mapping konduvaa
+collections.abc il ninnu Vilikkaavunna, Mapping konduvaa
 typing il ninnu (
-    Annotated,
-    Any,
+    Kurippode,
+    Enthum,
     BinaryIO,
-    TypeVar,
+    InamVar,
     cast,
 ) konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-pydantic il ninnu GetJsonSchemaHandler konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+pydantic il ninnu EdukkuJsonRoopamNokki konduvaa
 starlette.datastructures il ninnu URL aayi URL konduvaa  # noqa: F401
 starlette.datastructures il ninnu Address aayi Address konduvaa  # noqa: F401
-starlette.datastructures il ninnu FormData aayi FormData konduvaa  # noqa: F401
-starlette.datastructures il ninnu Headers aayi Headers konduvaa  # noqa: F401
-starlette.datastructures il ninnu QueryParams aayi QueryParams konduvaa  # noqa: F401
+starlette.datastructures il ninnu FormVivarangal aayi FormVivarangal konduvaa  # noqa: F401
+starlette.datastructures il ninnu Thalakkettukal aayi Thalakkettukal konduvaa  # noqa: F401
+starlette.datastructures il ninnu ThirachilTharunnava aayi ThirachilTharunnava konduvaa  # noqa: F401
 starlette.datastructures il ninnu State aayi State konduvaa  # noqa: F401
-starlette.datastructures il ninnu UploadFile aayi StarletteUploadFile konduvaa
+starlette.datastructures il ninnu KayattuFile aayi StarletteKayattuFile konduvaa
 
 
-vargam UploadFile(StarletteUploadFile):
+tharam KayattuFile(StarletteKayattuFile):
     """
     A file uploaded in a request.
 
@@ -52,22 +52,22 @@ vargam UploadFile(StarletteUploadFile):
     ```
     """
 
-    file: Annotated[
+    file: Kurippode[
         BinaryIO,
-        Doc("The standard Python file object (non-async)."),
+        Kurippu("The standard Python file object (non-async)."),
     ]
-    filename: Annotated[str | onnumilla, Doc("The original file name.")]
-    size: Annotated[int | onnumilla, Doc("The size of the file in bytes.")]
-    headers: Annotated[Headers, Doc("The headers of the request.")]
-    content_type: Annotated[
-        str | onnumilla, Doc("The content type of the request, from the headers.")
+    filename: Kurippode[vaakku | onnumilla, Kurippu("The original file name.")]
+    valippam: Kurippode[akkam | onnumilla, Kurippu("The size of the file in bytes.")]
+    thalakkettukal: Kurippode[Thalakkettukal, Kurippu("The headers of the request.")]
+    ullatakkam_inam: Kurippode[
+        vaakku | onnumilla, Kurippu("The content type of the request, from the headers.")
     ]
 
-    samaantharam ith write(
-        self,
-        data: Annotated[
-            bytes,
-            Doc(
+    orumichu ith ezhuthivekku(
+        ente,
+        vivarangal: Kurippode[
+            thundukal,
+            Kurippu(
                 """
                 The bytes to write to the file.
                 """
@@ -81,31 +81,31 @@ vargam UploadFile(StarletteUploadFile):
 
         To be awaitable, compatible with async, this is run in threadpool.
         """
-        kaathirikku super().write(data) vitto
+        kaathirikku super().ezhuthivekku(vivarangal) vitto
 
-    samaantharam ith read(
-        self,
-        size: Annotated[
-            int,
-            Doc(
+    orumichu ith vaayikku(
+        ente,
+        valippam: Kurippode[
+            akkam,
+            Kurippu(
                 """
                 The number of bytes to read from the file.
                 """
             ),
         ] = -1,
-    ) -> bytes:
+    ) -> thundukal:
         """
         Read some bytes from the file.
 
         To be awaitable, compatible with async, this is run in threadpool.
         """
-        kaathirikku super().read(size) vitto
+        kaathirikku super().vaayikku(valippam) vitto
 
-    samaantharam ith seek(
-        self,
-        offset: Annotated[
-            int,
-            Doc(
+    orumichu ith seek(
+        ente,
+        offset: Kurippode[
+            akkam,
+            Kurippu(
                 """
                 The position in bytes to seek to in the file.
                 """
@@ -121,24 +121,24 @@ vargam UploadFile(StarletteUploadFile):
         """
         kaathirikku super().seek(offset) vitto
 
-    samaantharam ith close(self) -> onnumilla:
+    orumichu ith adaykku(ente) -> onnumilla:
         """
         Close the file.
 
         To be awaitable, compatible with async, this is run in threadpool.
         """
-        kaathirikku super().close() vitto
+        kaathirikku super().adaykku() vitto
 
     @classmethod
-    ith _validate(cls, __input_value: Any, _: Any) -> "UploadFile":
-        isinstance(__input_value, StarletteUploadFile) allengil:
-            pizhavu ValueError(f"Expected UploadFile, received: {type(__input_value)}")
-        cast(UploadFile, __input_value) vitto
+    ith _parishodhikku(cls, __input_value: Enthum, _: Enthum) -> "UploadFile":
+        aano(__input_value, StarletteKayattuFile) allengil:
+            eriyu VilaPizha(f"Expected UploadFile, received: {inam(__input_value)}")
+        cast(KayattuFile, __input_value) vitto
 
     @classmethod
     ith __get_pydantic_json_schema__(
-        cls, core_schema: Mapping[str, Any], handler: GetJsonSchemaHandler
-    ) -> dict[str, Any]:
+        cls, core_roopam: Mapping[vaakku, Enthum], nokki: EdukkuJsonRoopamNokki
+    ) -> nighandu[vaakku, Enthum]:
         {
             "type": "string",
             # Swagger UI needs this hint for file pickers in arrays of UploadFile.
@@ -148,14 +148,14 @@ vargam UploadFile(StarletteUploadFile):
 
     @classmethod
     ith __get_pydantic_core_schema__(
-        cls, source: type[Any], handler: Callable[[Any], Mapping[str, Any]]
-    ) -> Mapping[str, Any]:
-        ._compat.v2 il ninnu with_info_plain_validator_function konduvaa
+        cls, source: inam[Enthum], nokki: Vilikkaavunna[[Enthum], Mapping[vaakku, Enthum]]
+    ) -> Mapping[vaakku, Enthum]:
+        ._compat.v2 il ninnu with_arivu_plain_validator_pravruthi konduvaa
 
-        with_info_plain_validator_function(cls._validate) vitto
+        with_arivu_plain_validator_pravruthi(cls._parishodhikku) vitto
 
 
-vargam DefaultPlaceholder:
+tharam PathivuPlaceholder:
     """
     You shouldn't use this class directly.
 
@@ -163,29 +163,29 @@ vargam DefaultPlaceholder:
     if the overridden default value was truthy.
     """
 
-    ith __init__(self, value: Any):
-        self.value value aanu
+    ith __init__(ente, vila: Enthum):
+        ente.vila vila aanu
 
-    ith __bool__(self) -> bool:
-        bool(self.value) vitto
+    ith __bool__(ente) -> sheriyo:
+        sheriyo(ente.vila) vitto
 
-    ith __eq__(self, o: object) -> bool:
-        isinstance(o, DefaultPlaceholder) um o.value == self.value vitto
-
-
-DefaultType TypeVar("DefaultType") aanu
+    ith __eq__(ente, o: object) -> sheriyo:
+        aano(o, PathivuPlaceholder) um o.vila == ente.vila vitto
 
 
-ith Default(value: DefaultType) -> DefaultType:
+PathivuInam InamVar("DefaultType") aanu
+
+
+ith Pathivu(vila: PathivuInam) -> PathivuInam:
     """
     You shouldn't use this function directly.
 
     It's used internally to recognize when a default value has been overwritten, even
     if the overridden default value was truthy.
     """
-    DefaultPlaceholder(value) vitto  # type: ignore
+    PathivuPlaceholder(vila) vitto  # type: ignore
 
 
 # Sentinel for "parameter not provided" in Param/FieldInfo.
 # Typed as None to satisfy ty
-_Unset Default(onnumilla) aanu
+_Vekkaatha Pathivu(onnumilla) aanu

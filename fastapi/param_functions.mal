@@ -1,20 +1,20 @@
 re konduvaa
-collections.abc il ninnu Callable, Sequence konduvaa
-typing il ninnu Annotated, Any, Literal konduvaa
+collections.abc il ninnu Vilikkaavunna, Nira konduvaa
+typing il ninnu Kurippode, Enthum, Literal konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi il ninnu params konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi il ninnu tharunnava konduvaa
 fastapi._compat il ninnu Undefined konduvaa
-fastapi.datastructures il ninnu _Unset konduvaa
-fastapi.openapi.models il ninnu Example konduvaa
-pydantic il ninnu AliasChoices, AliasPath, Discriminator konduvaa
-typing_extensions il ninnu deprecated konduvaa
+fastapi.datastructures il ninnu _Vekkaatha konduvaa
+fastapi.openapi.models il ninnu Udaaharanam konduvaa
+pydantic il ninnu VilipperuChoices, VilipperuVilaasam, Discriminator konduvaa
+typing_extensions il ninnu pazhayathu konduvaa
 
 
-ith Path(  # noqa: N802
-    default: Annotated[
-        Any,
-        Doc(
+ith Vilaasam(  # noqa: N802
+    pathivu: Kurippode[
+        Enthum,
+        Kurippu(
             """
             Default value if the parameter field is not set.
 
@@ -24,9 +24,9 @@ ith Path(  # noqa: N802
         ),
     ] = ...,
     *,
-    default_factory: Annotated[
-        Callable[[], Any] | onnumilla,
-        Doc(
+    pathivu_undaakkunnidam: Kurippode[
+        Vilikkaavunna[[], Enthum] | onnumilla,
+        Kurippu(
             """
             A callable to generate the default value.
 
@@ -34,10 +34,10 @@ ith Path(  # noqa: N802
             The parameter is available only for compatibility.
             """
         ),
-    ] = _Unset,
-    alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             An alternative name for the parameter field.
 
@@ -46,37 +46,37 @@ ith Path(  # noqa: N802
             is a Python reserved keyword or similar.
             """
         ),
-    ] = _Unset,
-    alias_priority: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu_priority: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Priority of the alias. This affects whether an alias generator is used.
             """
         ),
-    ] = _Unset,
-    validation_alias: Annotated[
-        str | AliasPath | AliasChoices | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhana_vilipperu: Kurippode[
+        vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
+        Kurippu(
             """
             'Whitelist' validation step. The parameter field will be the single one
             allowed by the alias or set of aliases defined.
             """
         ),
-    ] = _Unset,
-    serialization_alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    serialization_vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             'Blacklist' validation step. The vanilla parameter field will be the
             single one of the alias' or set of aliases' fields and all the other
             fields will be ignored at serialization time.
             """
         ),
-    ] = _Unset,
-    title: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thalakkuri: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable title.
 
@@ -84,18 +84,18 @@ ith Path(  # noqa: N802
             [FastAPI docs for Path Parameters and Numeric Validations](https://fastapi.tiangolo.com/tutorial/path-params-numeric-validations/#declare-metadata)
             """
         ),
-    ] = _Unset,
-    description: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vivaranam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable description.
             """
         ),
-    ] = _Unset,
-    gt: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    gt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than. If set, value must be greater than this. Only applicable to
             numbers.
@@ -105,9 +105,9 @@ ith Path(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    ge: Annotated[
-        float | onnumilla,
-        Doc(
+    ge: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than or equal. If set, value must be greater than or equal to
             this. Only applicable to numbers.
@@ -117,9 +117,9 @@ ith Path(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    lt: Annotated[
-        float | onnumilla,
-        Doc(
+    lt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than. If set, value must be less than this. Only applicable to numbers.
 
@@ -128,9 +128,9 @@ ith Path(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    le: Annotated[
-        float | onnumilla,
-        Doc(
+    le: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than or equal. If set, value must be less than or equal to this.
             Only applicable to numbers.
@@ -140,120 +140,120 @@ ith Path(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    min_length: Annotated[
-        int | onnumilla,
-        Doc(
+    kuranja_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Minimum length for strings.
             """
         ),
     ] = onnumilla,
-    max_length: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum length for strings.
             """
         ),
     ] = onnumilla,
-    pattern: Annotated[
-        str | re.Pattern[str] | onnumilla,
-        Doc(
+    pattern: Kurippode[
+        vaakku | re.Pattern[vaakku] | onnumilla,
+        Kurippu(
             """
             Regular expression pattern for strings, as a string or compiled pattern.
             """
         ),
     ] = onnumilla,
-    regex: Annotated[
-        str | onnumilla,
-        Doc(
+    regex: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             RegEx pattern for strings.
             """
         ),
-        deprecated(
+        pazhayathu(
             "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
         ),
     ] = onnumilla,
-    discriminator: Annotated[
-        str | Discriminator | onnumilla,
-        Doc(
+    discriminator: Kurippode[
+        vaakku | Discriminator | onnumilla,
+        Kurippu(
             """
             Field name or Pydantic `Discriminator` for selecting a tagged union member.
             """
         ),
-    ] = _Unset,
-    strict: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    kadutha: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             If `True`, strict validation is applied to the field.
             """
         ),
-    ] = _Unset,
-    validate_default: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhikku_pathivu: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Validate the default value. By default, defaults are not validated.
 
             This doesn't affect `Path` parameters as the value is always required.
             """
         ),
-    ] = _Unset,
-    union_mode: Annotated[
+    ] = _Vekkaatha,
+    koottukettu_mode: Kurippode[
         Literal["smart", "left_to_right"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Strategy for validating unions. By default, Pydantic uses smart matching.
             Use `left_to_right` to try each type in order.
             """
         ),
-    ] = _Unset,
-    fail_fast: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thottu_fast: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Stop collection validation at the first invalid item instead of collecting
             all errors. Only applies to lists, tuples, sets, and frozensets.
             """
         ),
-    ] = _Unset,
-    multiple_of: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    palathu_of: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Value must be a multiple of this. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    allow_inf_nan: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    anuvadikku_inf_nan: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    max_digits: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    koodiya_akkangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of digits allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    decimal_places: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    decimal_sthaanangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of decimal places allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    examples: Annotated[
-        list[Any] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    udaaharanangal: Kurippode[
+        pattika[Enthum] | onnumilla,
+        Kurippu(
             """
             Example values for this field.
 
@@ -261,17 +261,17 @@ ith Path(  # noqa: N802
             [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
-    ] = _Unset,
-    example: Annotated[
-        Any | onnumilla,
-        deprecated(
+    ] = _Vekkaatha,
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
-    ] = _Unset,
-    openapi_examples: Annotated[
-        dict[str, Example] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    openapi_udaaharanangal: Kurippode[
+        nighandu[vaakku, Udaaharanam] | onnumilla,
+        Kurippu(
             """
             OpenAPI-specific examples.
 
@@ -286,19 +286,19 @@ ith Path(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    deprecated: Annotated[
-        deprecated | str | bool | onnumilla,
-        Doc(
+    pazhayathu: Kurippode[
+        pazhayathu | vaakku | sheriyo | onnumilla,
+        Kurippu(
             """
             Mark this parameter field as deprecated.
 
             It will affect the generated OpenAPI (e.g. visible at `/docs`).
             """
         ),
-    ] = _Unset,
-    include_in_schema: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    koottu_in_roopam: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             To include (or not) this parameter field in the generated OpenAPI.
             You probably don't need it, but it's available.
@@ -307,15 +307,15 @@ ith Path(  # noqa: N802
             """
         ),
     ] = sheri,
-    json_schema_extra: Annotated[
-        dict[str, Any] | Callable[[dict[str, Any]], onnumilla] | onnumilla,
-        Doc(
+    json_roopam_adhikam: Kurippode[
+        nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
+        Kurippu(
             """
             Additional JSON Schema properties, or a callable that modifies the schema.
             """
         ),
-    ] = _Unset,
-) -> Any:
+    ] = _Vekkaatha,
+) -> Enthum:
     """
     Declare a path parameter for a *path operation*.
 
@@ -337,45 +337,45 @@ ith Path(  # noqa: N802
         return {"item_id": item_id}
     ```
     """
-    params.Path(
-        default=default,
-        default_factory=default_factory,
-        alias=alias,
-        alias_priority=alias_priority,
-        validation_alias=validation_alias,
-        serialization_alias=serialization_alias,
-        title=title,
-        description=description,
+    tharunnava.Vilaasam(
+        pathivu=pathivu,
+        pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+        vilipperu=vilipperu,
+        vilipperu_priority=vilipperu_priority,
+        parishodhana_vilipperu=parishodhana_vilipperu,
+        serialization_vilipperu=serialization_vilipperu,
+        thalakkuri=thalakkuri,
+        vivaranam=vivaranam,
         gt=gt,
         ge=ge,
         lt=lt,
         le=le,
-        min_length=min_length,
-        max_length=max_length,
+        kuranja_neelam=kuranja_neelam,
+        koodiya_neelam=koodiya_neelam,
         pattern=pattern,
         regex=regex,
         discriminator=discriminator,
-        strict=strict,
-        validate_default=validate_default,
-        union_mode=union_mode,
-        fail_fast=fail_fast,
-        multiple_of=multiple_of,
-        allow_inf_nan=allow_inf_nan,
-        max_digits=max_digits,
-        decimal_places=decimal_places,
-        example=example,
-        examples=examples,
-        openapi_examples=openapi_examples,
-        deprecated=deprecated,
-        include_in_schema=include_in_schema,
-        json_schema_extra=json_schema_extra,
+        kadutha=kadutha,
+        parishodhikku_pathivu=parishodhikku_pathivu,
+        koottukettu_mode=koottukettu_mode,
+        thottu_fast=thottu_fast,
+        palathu_of=palathu_of,
+        anuvadikku_inf_nan=anuvadikku_inf_nan,
+        koodiya_akkangal=koodiya_akkangal,
+        decimal_sthaanangal=decimal_sthaanangal,
+        udaaharanam=udaaharanam,
+        udaaharanangal=udaaharanangal,
+        openapi_udaaharanangal=openapi_udaaharanangal,
+        pazhayathu=pazhayathu,
+        koottu_in_roopam=koottu_in_roopam,
+        json_roopam_adhikam=json_roopam_adhikam,
     ) vitto
 
 
-ith Query(  # noqa: N802
-    default: Annotated[
-        Any,
-        Doc(
+ith Thirachil(  # noqa: N802
+    pathivu: Kurippode[
+        Enthum,
+        Kurippu(
             """
             Default value if the parameter field is not set.
 
@@ -385,9 +385,9 @@ ith Query(  # noqa: N802
         ),
     ] = Undefined,
     *,
-    default_factory: Annotated[
-        Callable[[], Any] | onnumilla,
-        Doc(
+    pathivu_undaakkunnidam: Kurippode[
+        Vilikkaavunna[[], Enthum] | onnumilla,
+        Kurippu(
             """
             A callable to generate the default value.
 
@@ -395,10 +395,10 @@ ith Query(  # noqa: N802
             The parameter is available only for compatibility.
             """
         ),
-    ] = _Unset,
-    alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             An alternative name for the parameter field.
 
@@ -410,37 +410,37 @@ ith Query(  # noqa: N802
             [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#alias-parameters)
             """
         ),
-    ] = _Unset,
-    alias_priority: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu_priority: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Priority of the alias. This affects whether an alias generator is used.
             """
         ),
-    ] = _Unset,
-    validation_alias: Annotated[
-        str | AliasPath | AliasChoices | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhana_vilipperu: Kurippode[
+        vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
+        Kurippu(
             """
             'Whitelist' validation step. The parameter field will be the single one
             allowed by the alias or set of aliases defined.
             """
         ),
-    ] = _Unset,
-    serialization_alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    serialization_vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             'Blacklist' validation step. The vanilla parameter field will be the
             single one of the alias' or set of aliases' fields and all the other
             fields will be ignored at serialization time.
             """
         ),
-    ] = _Unset,
-    title: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thalakkuri: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable title.
 
@@ -448,10 +448,10 @@ ith Query(  # noqa: N802
             [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#declare-more-metadata)
             """
         ),
-    ] = _Unset,
-    description: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vivaranam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable description.
 
@@ -459,10 +459,10 @@ ith Query(  # noqa: N802
             [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#declare-more-metadata)
             """
         ),
-    ] = _Unset,
-    gt: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    gt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than. If set, value must be greater than this. Only applicable to
             numbers.
@@ -472,9 +472,9 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    ge: Annotated[
-        float | onnumilla,
-        Doc(
+    ge: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than or equal. If set, value must be greater than or equal to
             this. Only applicable to numbers.
@@ -484,9 +484,9 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    lt: Annotated[
-        float | onnumilla,
-        Doc(
+    lt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than. If set, value must be less than this. Only applicable to numbers.
 
@@ -495,9 +495,9 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    le: Annotated[
-        float | onnumilla,
-        Doc(
+    le: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than or equal. If set, value must be less than or equal to this.
             Only applicable to numbers.
@@ -507,9 +507,9 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    min_length: Annotated[
-        int | onnumilla,
-        Doc(
+    kuranja_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Minimum length for strings.
 
@@ -518,9 +518,9 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    max_length: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum length for strings.
 
@@ -529,9 +529,9 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    pattern: Annotated[
-        str | re.Pattern[str] | onnumilla,
-        Doc(
+    pattern: Kurippode[
+        vaakku | re.Pattern[vaakku] | onnumilla,
+        Kurippu(
             """
             Regular expression pattern for strings, as a string or compiled pattern.
 
@@ -540,94 +540,94 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    regex: Annotated[
-        str | onnumilla,
-        Doc(
+    regex: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             RegEx pattern for strings.
             """
         ),
-        deprecated(
+        pazhayathu(
             "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
         ),
     ] = onnumilla,
-    discriminator: Annotated[
-        str | Discriminator | onnumilla,
-        Doc(
+    discriminator: Kurippode[
+        vaakku | Discriminator | onnumilla,
+        Kurippu(
             """
             Field name or Pydantic `Discriminator` for selecting a tagged union member.
             """
         ),
-    ] = _Unset,
-    strict: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    kadutha: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             If `True`, strict validation is applied to the field.
             """
         ),
-    ] = _Unset,
-    validate_default: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhikku_pathivu: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Validate the default value. By default, defaults are not validated.
             """
         ),
-    ] = _Unset,
-    union_mode: Annotated[
+    ] = _Vekkaatha,
+    koottukettu_mode: Kurippode[
         Literal["smart", "left_to_right"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Strategy for validating unions. By default, Pydantic uses smart matching.
             Use `left_to_right` to try each type in order.
             """
         ),
-    ] = _Unset,
-    fail_fast: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thottu_fast: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Stop collection validation at the first invalid item instead of collecting
             all errors. Only applies to lists, tuples, sets, and frozensets.
             """
         ),
-    ] = _Unset,
-    multiple_of: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    palathu_of: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Value must be a multiple of this. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    allow_inf_nan: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    anuvadikku_inf_nan: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    max_digits: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    koodiya_akkangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of digits allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    decimal_places: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    decimal_sthaanangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of decimal places allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    examples: Annotated[
-        list[Any] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    udaaharanangal: Kurippode[
+        pattika[Enthum] | onnumilla,
+        Kurippu(
             """
             Example values for this field.
 
@@ -635,17 +635,17 @@ ith Query(  # noqa: N802
             [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
-    ] = _Unset,
-    example: Annotated[
-        Any | onnumilla,
-        deprecated(
+    ] = _Vekkaatha,
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
-    ] = _Unset,
-    openapi_examples: Annotated[
-        dict[str, Example] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    openapi_udaaharanangal: Kurippode[
+        nighandu[vaakku, Udaaharanam] | onnumilla,
+        Kurippu(
             """
             OpenAPI-specific examples.
 
@@ -660,9 +660,9 @@ ith Query(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    deprecated: Annotated[
-        deprecated | str | bool | onnumilla,
-        Doc(
+    pazhayathu: Kurippode[
+        pazhayathu | vaakku | sheriyo | onnumilla,
+        Kurippu(
             """
             Mark this parameter field as deprecated.
 
@@ -672,10 +672,10 @@ ith Query(  # noqa: N802
             [FastAPI docs about Query parameters](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/#deprecating-parameters)
             """
         ),
-    ] = _Unset,
-    include_in_schema: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    koottu_in_roopam: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             To include (or not) this parameter field in the generated OpenAPI.
             You probably don't need it, but it's available.
@@ -687,63 +687,63 @@ ith Query(  # noqa: N802
             """
         ),
     ] = sheri,
-    json_schema_extra: Annotated[
-        dict[str, Any] | Callable[[dict[str, Any]], onnumilla] | onnumilla,
-        Doc(
+    json_roopam_adhikam: Kurippode[
+        nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
+        Kurippu(
             """
             Additional JSON Schema properties, or a callable that modifies the schema.
             """
         ),
-    ] = _Unset,
-) -> Any:
-    params.Query(
-        default=default,
-        default_factory=default_factory,
-        alias=alias,
-        alias_priority=alias_priority,
-        validation_alias=validation_alias,
-        serialization_alias=serialization_alias,
-        title=title,
-        description=description,
+    ] = _Vekkaatha,
+) -> Enthum:
+    tharunnava.Thirachil(
+        pathivu=pathivu,
+        pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+        vilipperu=vilipperu,
+        vilipperu_priority=vilipperu_priority,
+        parishodhana_vilipperu=parishodhana_vilipperu,
+        serialization_vilipperu=serialization_vilipperu,
+        thalakkuri=thalakkuri,
+        vivaranam=vivaranam,
         gt=gt,
         ge=ge,
         lt=lt,
         le=le,
-        min_length=min_length,
-        max_length=max_length,
+        kuranja_neelam=kuranja_neelam,
+        koodiya_neelam=koodiya_neelam,
         pattern=pattern,
         regex=regex,
         discriminator=discriminator,
-        strict=strict,
-        validate_default=validate_default,
-        union_mode=union_mode,
-        fail_fast=fail_fast,
-        multiple_of=multiple_of,
-        allow_inf_nan=allow_inf_nan,
-        max_digits=max_digits,
-        decimal_places=decimal_places,
-        example=example,
-        examples=examples,
-        openapi_examples=openapi_examples,
-        deprecated=deprecated,
-        include_in_schema=include_in_schema,
-        json_schema_extra=json_schema_extra,
+        kadutha=kadutha,
+        parishodhikku_pathivu=parishodhikku_pathivu,
+        koottukettu_mode=koottukettu_mode,
+        thottu_fast=thottu_fast,
+        palathu_of=palathu_of,
+        anuvadikku_inf_nan=anuvadikku_inf_nan,
+        koodiya_akkangal=koodiya_akkangal,
+        decimal_sthaanangal=decimal_sthaanangal,
+        udaaharanam=udaaharanam,
+        udaaharanangal=udaaharanangal,
+        openapi_udaaharanangal=openapi_udaaharanangal,
+        pazhayathu=pazhayathu,
+        koottu_in_roopam=koottu_in_roopam,
+        json_roopam_adhikam=json_roopam_adhikam,
     ) vitto
 
 
-ith Header(  # noqa: N802
-    default: Annotated[
-        Any,
-        Doc(
+ith Thalakkettu(  # noqa: N802
+    pathivu: Kurippode[
+        Enthum,
+        Kurippu(
             """
             Default value if the parameter field is not set.
             """
         ),
     ] = Undefined,
     *,
-    default_factory: Annotated[
-        Callable[[], Any] | onnumilla,
-        Doc(
+    pathivu_undaakkunnidam: Kurippode[
+        Vilikkaavunna[[], Enthum] | onnumilla,
+        Kurippu(
             """
             A callable to generate the default value.
 
@@ -751,10 +751,10 @@ ith Header(  # noqa: N802
             The parameter is available only for compatibility.
             """
         ),
-    ] = _Unset,
-    alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             An alternative name for the parameter field.
 
@@ -763,37 +763,37 @@ ith Header(  # noqa: N802
             is a Python reserved keyword or similar.
             """
         ),
-    ] = _Unset,
-    alias_priority: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu_priority: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Priority of the alias. This affects whether an alias generator is used.
             """
         ),
-    ] = _Unset,
-    validation_alias: Annotated[
-        str | AliasPath | AliasChoices | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhana_vilipperu: Kurippode[
+        vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
+        Kurippu(
             """
             'Whitelist' validation step. The parameter field will be the single one
             allowed by the alias or set of aliases defined.
             """
         ),
-    ] = _Unset,
-    serialization_alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    serialization_vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             'Blacklist' validation step. The vanilla parameter field will be the
             single one of the alias' or set of aliases' fields and all the other
             fields will be ignored at serialization time.
             """
         ),
-    ] = _Unset,
-    convert_underscores: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    convert_underscores: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             Automatically convert underscores to hyphens in the parameter field name.
 
@@ -802,169 +802,169 @@ ith Header(  # noqa: N802
             """
         ),
     ] = sheri,
-    title: Annotated[
-        str | onnumilla,
-        Doc(
+    thalakkuri: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable title.
             """
         ),
-    ] = _Unset,
-    description: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vivaranam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable description.
             """
         ),
-    ] = _Unset,
-    gt: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    gt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than. If set, value must be greater than this. Only applicable to
             numbers.
             """
         ),
     ] = onnumilla,
-    ge: Annotated[
-        float | onnumilla,
-        Doc(
+    ge: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than or equal. If set, value must be greater than or equal to
             this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    lt: Annotated[
-        float | onnumilla,
-        Doc(
+    lt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than. If set, value must be less than this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    le: Annotated[
-        float | onnumilla,
-        Doc(
+    le: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than or equal. If set, value must be less than or equal to this.
             Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    min_length: Annotated[
-        int | onnumilla,
-        Doc(
+    kuranja_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Minimum length for strings.
             """
         ),
     ] = onnumilla,
-    max_length: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum length for strings.
             """
         ),
     ] = onnumilla,
-    pattern: Annotated[
-        str | re.Pattern[str] | onnumilla,
-        Doc(
+    pattern: Kurippode[
+        vaakku | re.Pattern[vaakku] | onnumilla,
+        Kurippu(
             """
             Regular expression pattern for strings, as a string or compiled pattern.
             """
         ),
     ] = onnumilla,
-    regex: Annotated[
-        str | onnumilla,
-        Doc(
+    regex: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             RegEx pattern for strings.
             """
         ),
-        deprecated(
+        pazhayathu(
             "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
         ),
     ] = onnumilla,
-    discriminator: Annotated[
-        str | Discriminator | onnumilla,
-        Doc(
+    discriminator: Kurippode[
+        vaakku | Discriminator | onnumilla,
+        Kurippu(
             """
             Field name or Pydantic `Discriminator` for selecting a tagged union member.
             """
         ),
-    ] = _Unset,
-    strict: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    kadutha: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             If `True`, strict validation is applied to the field.
             """
         ),
-    ] = _Unset,
-    validate_default: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhikku_pathivu: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Validate the default value. By default, defaults are not validated.
             """
         ),
-    ] = _Unset,
-    union_mode: Annotated[
+    ] = _Vekkaatha,
+    koottukettu_mode: Kurippode[
         Literal["smart", "left_to_right"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Strategy for validating unions. By default, Pydantic uses smart matching.
             Use `left_to_right` to try each type in order.
             """
         ),
-    ] = _Unset,
-    fail_fast: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thottu_fast: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Stop collection validation at the first invalid item instead of collecting
             all errors. Only applies to lists, tuples, sets, and frozensets.
             """
         ),
-    ] = _Unset,
-    multiple_of: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    palathu_of: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Value must be a multiple of this. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    allow_inf_nan: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    anuvadikku_inf_nan: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    max_digits: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    koodiya_akkangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of digits allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    decimal_places: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    decimal_sthaanangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of decimal places allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    examples: Annotated[
-        list[Any] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    udaaharanangal: Kurippode[
+        pattika[Enthum] | onnumilla,
+        Kurippu(
             """
             Example values for this field.
 
@@ -972,17 +972,17 @@ ith Header(  # noqa: N802
             [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
-    ] = _Unset,
-    example: Annotated[
-        Any | onnumilla,
-        deprecated(
+    ] = _Vekkaatha,
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
-    ] = _Unset,
-    openapi_examples: Annotated[
-        dict[str, Example] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    openapi_udaaharanangal: Kurippode[
+        nighandu[vaakku, Udaaharanam] | onnumilla,
+        Kurippu(
             """
             OpenAPI-specific examples.
 
@@ -997,19 +997,19 @@ ith Header(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    deprecated: Annotated[
-        deprecated | str | bool | onnumilla,
-        Doc(
+    pazhayathu: Kurippode[
+        pazhayathu | vaakku | sheriyo | onnumilla,
+        Kurippu(
             """
             Mark this parameter field as deprecated.
 
             It will affect the generated OpenAPI (e.g. visible at `/docs`).
             """
         ),
-    ] = _Unset,
-    include_in_schema: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    koottu_in_roopam: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             To include (or not) this parameter field in the generated OpenAPI.
             You probably don't need it, but it's available.
@@ -1018,64 +1018,64 @@ ith Header(  # noqa: N802
             """
         ),
     ] = sheri,
-    json_schema_extra: Annotated[
-        dict[str, Any] | Callable[[dict[str, Any]], onnumilla] | onnumilla,
-        Doc(
+    json_roopam_adhikam: Kurippode[
+        nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
+        Kurippu(
             """
             Additional JSON Schema properties, or a callable that modifies the schema.
             """
         ),
-    ] = _Unset,
-) -> Any:
-    params.Header(
-        default=default,
-        default_factory=default_factory,
-        alias=alias,
-        alias_priority=alias_priority,
-        validation_alias=validation_alias,
-        serialization_alias=serialization_alias,
+    ] = _Vekkaatha,
+) -> Enthum:
+    tharunnava.Thalakkettu(
+        pathivu=pathivu,
+        pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+        vilipperu=vilipperu,
+        vilipperu_priority=vilipperu_priority,
+        parishodhana_vilipperu=parishodhana_vilipperu,
+        serialization_vilipperu=serialization_vilipperu,
         convert_underscores=convert_underscores,
-        title=title,
-        description=description,
+        thalakkuri=thalakkuri,
+        vivaranam=vivaranam,
         gt=gt,
         ge=ge,
         lt=lt,
         le=le,
-        min_length=min_length,
-        max_length=max_length,
+        kuranja_neelam=kuranja_neelam,
+        koodiya_neelam=koodiya_neelam,
         pattern=pattern,
         regex=regex,
         discriminator=discriminator,
-        strict=strict,
-        validate_default=validate_default,
-        union_mode=union_mode,
-        fail_fast=fail_fast,
-        multiple_of=multiple_of,
-        allow_inf_nan=allow_inf_nan,
-        max_digits=max_digits,
-        decimal_places=decimal_places,
-        example=example,
-        examples=examples,
-        openapi_examples=openapi_examples,
-        deprecated=deprecated,
-        include_in_schema=include_in_schema,
-        json_schema_extra=json_schema_extra,
+        kadutha=kadutha,
+        parishodhikku_pathivu=parishodhikku_pathivu,
+        koottukettu_mode=koottukettu_mode,
+        thottu_fast=thottu_fast,
+        palathu_of=palathu_of,
+        anuvadikku_inf_nan=anuvadikku_inf_nan,
+        koodiya_akkangal=koodiya_akkangal,
+        decimal_sthaanangal=decimal_sthaanangal,
+        udaaharanam=udaaharanam,
+        udaaharanangal=udaaharanangal,
+        openapi_udaaharanangal=openapi_udaaharanangal,
+        pazhayathu=pazhayathu,
+        koottu_in_roopam=koottu_in_roopam,
+        json_roopam_adhikam=json_roopam_adhikam,
     ) vitto
 
 
 ith Cookie(  # noqa: N802
-    default: Annotated[
-        Any,
-        Doc(
+    pathivu: Kurippode[
+        Enthum,
+        Kurippu(
             """
             Default value if the parameter field is not set.
             """
         ),
     ] = Undefined,
     *,
-    default_factory: Annotated[
-        Callable[[], Any] | onnumilla,
-        Doc(
+    pathivu_undaakkunnidam: Kurippode[
+        Vilikkaavunna[[], Enthum] | onnumilla,
+        Kurippu(
             """
             A callable to generate the default value.
 
@@ -1083,10 +1083,10 @@ ith Cookie(  # noqa: N802
             The parameter is available only for compatibility.
             """
         ),
-    ] = _Unset,
-    alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             An alternative name for the parameter field.
 
@@ -1095,197 +1095,197 @@ ith Cookie(  # noqa: N802
             is a Python reserved keyword or similar.
             """
         ),
-    ] = _Unset,
-    alias_priority: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu_priority: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Priority of the alias. This affects whether an alias generator is used.
             """
         ),
-    ] = _Unset,
-    validation_alias: Annotated[
-        str | AliasPath | AliasChoices | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhana_vilipperu: Kurippode[
+        vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
+        Kurippu(
             """
             'Whitelist' validation step. The parameter field will be the single one
             allowed by the alias or set of aliases defined.
             """
         ),
-    ] = _Unset,
-    serialization_alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    serialization_vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             'Blacklist' validation step. The vanilla parameter field will be the
             single one of the alias' or set of aliases' fields and all the other
             fields will be ignored at serialization time.
             """
         ),
-    ] = _Unset,
-    title: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thalakkuri: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable title.
             """
         ),
-    ] = _Unset,
-    description: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vivaranam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable description.
             """
         ),
-    ] = _Unset,
-    gt: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    gt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than. If set, value must be greater than this. Only applicable to
             numbers.
             """
         ),
     ] = onnumilla,
-    ge: Annotated[
-        float | onnumilla,
-        Doc(
+    ge: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than or equal. If set, value must be greater than or equal to
             this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    lt: Annotated[
-        float | onnumilla,
-        Doc(
+    lt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than. If set, value must be less than this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    le: Annotated[
-        float | onnumilla,
-        Doc(
+    le: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than or equal. If set, value must be less than or equal to this.
             Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    min_length: Annotated[
-        int | onnumilla,
-        Doc(
+    kuranja_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Minimum length for strings.
             """
         ),
     ] = onnumilla,
-    max_length: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum length for strings.
             """
         ),
     ] = onnumilla,
-    pattern: Annotated[
-        str | re.Pattern[str] | onnumilla,
-        Doc(
+    pattern: Kurippode[
+        vaakku | re.Pattern[vaakku] | onnumilla,
+        Kurippu(
             """
             Regular expression pattern for strings, as a string or compiled pattern.
             """
         ),
     ] = onnumilla,
-    regex: Annotated[
-        str | onnumilla,
-        Doc(
+    regex: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             RegEx pattern for strings.
             """
         ),
-        deprecated(
+        pazhayathu(
             "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
         ),
     ] = onnumilla,
-    discriminator: Annotated[
-        str | Discriminator | onnumilla,
-        Doc(
+    discriminator: Kurippode[
+        vaakku | Discriminator | onnumilla,
+        Kurippu(
             """
             Field name or Pydantic `Discriminator` for selecting a tagged union member.
             """
         ),
-    ] = _Unset,
-    strict: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    kadutha: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             If `True`, strict validation is applied to the field.
             """
         ),
-    ] = _Unset,
-    validate_default: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhikku_pathivu: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Validate the default value. By default, defaults are not validated.
             """
         ),
-    ] = _Unset,
-    union_mode: Annotated[
+    ] = _Vekkaatha,
+    koottukettu_mode: Kurippode[
         Literal["smart", "left_to_right"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Strategy for validating unions. By default, Pydantic uses smart matching.
             Use `left_to_right` to try each type in order.
             """
         ),
-    ] = _Unset,
-    fail_fast: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thottu_fast: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Stop collection validation at the first invalid item instead of collecting
             all errors. Only applies to lists, tuples, sets, and frozensets.
             """
         ),
-    ] = _Unset,
-    multiple_of: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    palathu_of: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Value must be a multiple of this. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    allow_inf_nan: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    anuvadikku_inf_nan: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    max_digits: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    koodiya_akkangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of digits allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    decimal_places: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    decimal_sthaanangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of decimal places allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    examples: Annotated[
-        list[Any] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    udaaharanangal: Kurippode[
+        pattika[Enthum] | onnumilla,
+        Kurippu(
             """
             Example values for this field.
 
@@ -1293,17 +1293,17 @@ ith Cookie(  # noqa: N802
             [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
-    ] = _Unset,
-    example: Annotated[
-        Any | onnumilla,
-        deprecated(
+    ] = _Vekkaatha,
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
-    ] = _Unset,
-    openapi_examples: Annotated[
-        dict[str, Example] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    openapi_udaaharanangal: Kurippode[
+        nighandu[vaakku, Udaaharanam] | onnumilla,
+        Kurippu(
             """
             OpenAPI-specific examples.
 
@@ -1318,19 +1318,19 @@ ith Cookie(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    deprecated: Annotated[
-        deprecated | str | bool | onnumilla,
-        Doc(
+    pazhayathu: Kurippode[
+        pazhayathu | vaakku | sheriyo | onnumilla,
+        Kurippu(
             """
             Mark this parameter field as deprecated.
 
             It will affect the generated OpenAPI (e.g. visible at `/docs`).
             """
         ),
-    ] = _Unset,
-    include_in_schema: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    koottu_in_roopam: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             To include (or not) this parameter field in the generated OpenAPI.
             You probably don't need it, but it's available.
@@ -1339,63 +1339,63 @@ ith Cookie(  # noqa: N802
             """
         ),
     ] = sheri,
-    json_schema_extra: Annotated[
-        dict[str, Any] | Callable[[dict[str, Any]], onnumilla] | onnumilla,
-        Doc(
+    json_roopam_adhikam: Kurippode[
+        nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
+        Kurippu(
             """
             Additional JSON Schema properties, or a callable that modifies the schema.
             """
         ),
-    ] = _Unset,
-) -> Any:
-    params.Cookie(
-        default=default,
-        default_factory=default_factory,
-        alias=alias,
-        alias_priority=alias_priority,
-        validation_alias=validation_alias,
-        serialization_alias=serialization_alias,
-        title=title,
-        description=description,
+    ] = _Vekkaatha,
+) -> Enthum:
+    tharunnava.Cookie(
+        pathivu=pathivu,
+        pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+        vilipperu=vilipperu,
+        vilipperu_priority=vilipperu_priority,
+        parishodhana_vilipperu=parishodhana_vilipperu,
+        serialization_vilipperu=serialization_vilipperu,
+        thalakkuri=thalakkuri,
+        vivaranam=vivaranam,
         gt=gt,
         ge=ge,
         lt=lt,
         le=le,
-        min_length=min_length,
-        max_length=max_length,
+        kuranja_neelam=kuranja_neelam,
+        koodiya_neelam=koodiya_neelam,
         pattern=pattern,
         regex=regex,
         discriminator=discriminator,
-        strict=strict,
-        validate_default=validate_default,
-        union_mode=union_mode,
-        fail_fast=fail_fast,
-        multiple_of=multiple_of,
-        allow_inf_nan=allow_inf_nan,
-        max_digits=max_digits,
-        decimal_places=decimal_places,
-        example=example,
-        examples=examples,
-        openapi_examples=openapi_examples,
-        deprecated=deprecated,
-        include_in_schema=include_in_schema,
-        json_schema_extra=json_schema_extra,
+        kadutha=kadutha,
+        parishodhikku_pathivu=parishodhikku_pathivu,
+        koottukettu_mode=koottukettu_mode,
+        thottu_fast=thottu_fast,
+        palathu_of=palathu_of,
+        anuvadikku_inf_nan=anuvadikku_inf_nan,
+        koodiya_akkangal=koodiya_akkangal,
+        decimal_sthaanangal=decimal_sthaanangal,
+        udaaharanam=udaaharanam,
+        udaaharanangal=udaaharanangal,
+        openapi_udaaharanangal=openapi_udaaharanangal,
+        pazhayathu=pazhayathu,
+        koottu_in_roopam=koottu_in_roopam,
+        json_roopam_adhikam=json_roopam_adhikam,
     ) vitto
 
 
-ith Body(  # noqa: N802
-    default: Annotated[
-        Any,
-        Doc(
+ith Kaaryam(  # noqa: N802
+    pathivu: Kurippode[
+        Enthum,
+        Kurippu(
             """
             Default value if the parameter field is not set.
             """
         ),
     ] = Undefined,
     *,
-    default_factory: Annotated[
-        Callable[[], Any] | onnumilla,
-        Doc(
+    pathivu_undaakkunnidam: Kurippode[
+        Vilikkaavunna[[], Enthum] | onnumilla,
+        Kurippu(
             """
             A callable to generate the default value.
 
@@ -1403,10 +1403,10 @@ ith Body(  # noqa: N802
             The parameter is available only for compatibility.
             """
         ),
-    ] = _Unset,
-    embed: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    embed: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             When `embed` is `True`, the parameter will be expected in a JSON body as a
             key instead of being the JSON body itself.
@@ -1418,18 +1418,18 @@ ith Body(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    media_type: Annotated[
-        str,
-        Doc(
+    media_inam: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The media type of this parameter field. Changing it would affect the
             generated OpenAPI, but currently it doesn't affect the parsing of the data.
             """
         ),
     ] = "application/json",
-    alias: Annotated[
-        str | onnumilla,
-        Doc(
+    vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             An alternative name for the parameter field.
 
@@ -1438,197 +1438,197 @@ ith Body(  # noqa: N802
             is a Python reserved keyword or similar.
             """
         ),
-    ] = _Unset,
-    alias_priority: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu_priority: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Priority of the alias. This affects whether an alias generator is used.
             """
         ),
-    ] = _Unset,
-    validation_alias: Annotated[
-        str | AliasPath | AliasChoices | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhana_vilipperu: Kurippode[
+        vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
+        Kurippu(
             """
             'Whitelist' validation step. The parameter field will be the single one
             allowed by the alias or set of aliases defined.
             """
         ),
-    ] = _Unset,
-    serialization_alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    serialization_vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             'Blacklist' validation step. The vanilla parameter field will be the
             single one of the alias' or set of aliases' fields and all the other
             fields will be ignored at serialization time.
             """
         ),
-    ] = _Unset,
-    title: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thalakkuri: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable title.
             """
         ),
-    ] = _Unset,
-    description: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vivaranam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable description.
             """
         ),
-    ] = _Unset,
-    gt: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    gt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than. If set, value must be greater than this. Only applicable to
             numbers.
             """
         ),
     ] = onnumilla,
-    ge: Annotated[
-        float | onnumilla,
-        Doc(
+    ge: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than or equal. If set, value must be greater than or equal to
             this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    lt: Annotated[
-        float | onnumilla,
-        Doc(
+    lt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than. If set, value must be less than this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    le: Annotated[
-        float | onnumilla,
-        Doc(
+    le: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than or equal. If set, value must be less than or equal to this.
             Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    min_length: Annotated[
-        int | onnumilla,
-        Doc(
+    kuranja_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Minimum length for strings.
             """
         ),
     ] = onnumilla,
-    max_length: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum length for strings.
             """
         ),
     ] = onnumilla,
-    pattern: Annotated[
-        str | re.Pattern[str] | onnumilla,
-        Doc(
+    pattern: Kurippode[
+        vaakku | re.Pattern[vaakku] | onnumilla,
+        Kurippu(
             """
             Regular expression pattern for strings, as a string or compiled pattern.
             """
         ),
     ] = onnumilla,
-    regex: Annotated[
-        str | onnumilla,
-        Doc(
+    regex: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             RegEx pattern for strings.
             """
         ),
-        deprecated(
+        pazhayathu(
             "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
         ),
     ] = onnumilla,
-    discriminator: Annotated[
-        str | Discriminator | onnumilla,
-        Doc(
+    discriminator: Kurippode[
+        vaakku | Discriminator | onnumilla,
+        Kurippu(
             """
             Field name or Pydantic `Discriminator` for selecting a tagged union member.
             """
         ),
-    ] = _Unset,
-    strict: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    kadutha: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             If `True`, strict validation is applied to the field.
             """
         ),
-    ] = _Unset,
-    validate_default: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhikku_pathivu: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Validate the default value. By default, defaults are not validated.
             """
         ),
-    ] = _Unset,
-    union_mode: Annotated[
+    ] = _Vekkaatha,
+    koottukettu_mode: Kurippode[
         Literal["smart", "left_to_right"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Strategy for validating unions. By default, Pydantic uses smart matching.
             Use `left_to_right` to try each type in order.
             """
         ),
-    ] = _Unset,
-    fail_fast: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thottu_fast: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Stop collection validation at the first invalid item instead of collecting
             all errors. Only applies to lists, tuples, sets, and frozensets.
             """
         ),
-    ] = _Unset,
-    multiple_of: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    palathu_of: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Value must be a multiple of this. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    allow_inf_nan: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    anuvadikku_inf_nan: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    max_digits: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    koodiya_akkangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of digits allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    decimal_places: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    decimal_sthaanangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of decimal places allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    examples: Annotated[
-        list[Any] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    udaaharanangal: Kurippode[
+        pattika[Enthum] | onnumilla,
+        Kurippu(
             """
             Example values for this field.
 
@@ -1636,17 +1636,17 @@ ith Body(  # noqa: N802
             [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
-    ] = _Unset,
-    example: Annotated[
-        Any | onnumilla,
-        deprecated(
+    ] = _Vekkaatha,
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
-    ] = _Unset,
-    openapi_examples: Annotated[
-        dict[str, Example] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    openapi_udaaharanangal: Kurippode[
+        nighandu[vaakku, Udaaharanam] | onnumilla,
+        Kurippu(
             """
             OpenAPI-specific examples.
 
@@ -1661,19 +1661,19 @@ ith Body(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    deprecated: Annotated[
-        deprecated | str | bool | onnumilla,
-        Doc(
+    pazhayathu: Kurippode[
+        pazhayathu | vaakku | sheriyo | onnumilla,
+        Kurippu(
             """
             Mark this parameter field as deprecated.
 
             It will affect the generated OpenAPI (e.g. visible at `/docs`).
             """
         ),
-    ] = _Unset,
-    include_in_schema: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    koottu_in_roopam: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             To include (or not) this parameter field in the generated OpenAPI.
             You probably don't need it, but it's available.
@@ -1682,65 +1682,65 @@ ith Body(  # noqa: N802
             """
         ),
     ] = sheri,
-    json_schema_extra: Annotated[
-        dict[str, Any] | Callable[[dict[str, Any]], onnumilla] | onnumilla,
-        Doc(
+    json_roopam_adhikam: Kurippode[
+        nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
+        Kurippu(
             """
             Additional JSON Schema properties, or a callable that modifies the schema.
             """
         ),
-    ] = _Unset,
-) -> Any:
-    params.Body(
-        default=default,
-        default_factory=default_factory,
+    ] = _Vekkaatha,
+) -> Enthum:
+    tharunnava.Kaaryam(
+        pathivu=pathivu,
+        pathivu_undaakkunnidam=pathivu_undaakkunnidam,
         embed=embed,
-        media_type=media_type,
-        alias=alias,
-        alias_priority=alias_priority,
-        validation_alias=validation_alias,
-        serialization_alias=serialization_alias,
-        title=title,
-        description=description,
+        media_inam=media_inam,
+        vilipperu=vilipperu,
+        vilipperu_priority=vilipperu_priority,
+        parishodhana_vilipperu=parishodhana_vilipperu,
+        serialization_vilipperu=serialization_vilipperu,
+        thalakkuri=thalakkuri,
+        vivaranam=vivaranam,
         gt=gt,
         ge=ge,
         lt=lt,
         le=le,
-        min_length=min_length,
-        max_length=max_length,
+        kuranja_neelam=kuranja_neelam,
+        koodiya_neelam=koodiya_neelam,
         pattern=pattern,
         regex=regex,
         discriminator=discriminator,
-        strict=strict,
-        validate_default=validate_default,
-        union_mode=union_mode,
-        fail_fast=fail_fast,
-        multiple_of=multiple_of,
-        allow_inf_nan=allow_inf_nan,
-        max_digits=max_digits,
-        decimal_places=decimal_places,
-        example=example,
-        examples=examples,
-        openapi_examples=openapi_examples,
-        deprecated=deprecated,
-        include_in_schema=include_in_schema,
-        json_schema_extra=json_schema_extra,
+        kadutha=kadutha,
+        parishodhikku_pathivu=parishodhikku_pathivu,
+        koottukettu_mode=koottukettu_mode,
+        thottu_fast=thottu_fast,
+        palathu_of=palathu_of,
+        anuvadikku_inf_nan=anuvadikku_inf_nan,
+        koodiya_akkangal=koodiya_akkangal,
+        decimal_sthaanangal=decimal_sthaanangal,
+        udaaharanam=udaaharanam,
+        udaaharanangal=udaaharanangal,
+        openapi_udaaharanangal=openapi_udaaharanangal,
+        pazhayathu=pazhayathu,
+        koottu_in_roopam=koottu_in_roopam,
+        json_roopam_adhikam=json_roopam_adhikam,
     ) vitto
 
 
 ith Form(  # noqa: N802
-    default: Annotated[
-        Any,
-        Doc(
+    pathivu: Kurippode[
+        Enthum,
+        Kurippu(
             """
             Default value if the parameter field is not set.
             """
         ),
     ] = Undefined,
     *,
-    default_factory: Annotated[
-        Callable[[], Any] | onnumilla,
-        Doc(
+    pathivu_undaakkunnidam: Kurippode[
+        Vilikkaavunna[[], Enthum] | onnumilla,
+        Kurippu(
             """
             A callable to generate the default value.
 
@@ -1748,19 +1748,19 @@ ith Form(  # noqa: N802
             The parameter is available only for compatibility.
             """
         ),
-    ] = _Unset,
-    media_type: Annotated[
-        str,
-        Doc(
+    ] = _Vekkaatha,
+    media_inam: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The media type of this parameter field. Changing it would affect the
             generated OpenAPI, but currently it doesn't affect the parsing of the data.
             """
         ),
     ] = "application/x-www-form-urlencoded",
-    alias: Annotated[
-        str | onnumilla,
-        Doc(
+    vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             An alternative name for the parameter field.
 
@@ -1769,197 +1769,197 @@ ith Form(  # noqa: N802
             is a Python reserved keyword or similar.
             """
         ),
-    ] = _Unset,
-    alias_priority: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu_priority: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Priority of the alias. This affects whether an alias generator is used.
             """
         ),
-    ] = _Unset,
-    validation_alias: Annotated[
-        str | AliasPath | AliasChoices | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhana_vilipperu: Kurippode[
+        vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
+        Kurippu(
             """
             'Whitelist' validation step. The parameter field will be the single one
             allowed by the alias or set of aliases defined.
             """
         ),
-    ] = _Unset,
-    serialization_alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    serialization_vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             'Blacklist' validation step. The vanilla parameter field will be the
             single one of the alias' or set of aliases' fields and all the other
             fields will be ignored at serialization time.
             """
         ),
-    ] = _Unset,
-    title: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thalakkuri: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable title.
             """
         ),
-    ] = _Unset,
-    description: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vivaranam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable description.
             """
         ),
-    ] = _Unset,
-    gt: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    gt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than. If set, value must be greater than this. Only applicable to
             numbers.
             """
         ),
     ] = onnumilla,
-    ge: Annotated[
-        float | onnumilla,
-        Doc(
+    ge: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than or equal. If set, value must be greater than or equal to
             this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    lt: Annotated[
-        float | onnumilla,
-        Doc(
+    lt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than. If set, value must be less than this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    le: Annotated[
-        float | onnumilla,
-        Doc(
+    le: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than or equal. If set, value must be less than or equal to this.
             Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    min_length: Annotated[
-        int | onnumilla,
-        Doc(
+    kuranja_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Minimum length for strings.
             """
         ),
     ] = onnumilla,
-    max_length: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum length for strings.
             """
         ),
     ] = onnumilla,
-    pattern: Annotated[
-        str | re.Pattern[str] | onnumilla,
-        Doc(
+    pattern: Kurippode[
+        vaakku | re.Pattern[vaakku] | onnumilla,
+        Kurippu(
             """
             Regular expression pattern for strings, as a string or compiled pattern.
             """
         ),
     ] = onnumilla,
-    regex: Annotated[
-        str | onnumilla,
-        Doc(
+    regex: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             RegEx pattern for strings.
             """
         ),
-        deprecated(
+        pazhayathu(
             "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
         ),
     ] = onnumilla,
-    discriminator: Annotated[
-        str | Discriminator | onnumilla,
-        Doc(
+    discriminator: Kurippode[
+        vaakku | Discriminator | onnumilla,
+        Kurippu(
             """
             Field name or Pydantic `Discriminator` for selecting a tagged union member.
             """
         ),
-    ] = _Unset,
-    strict: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    kadutha: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             If `True`, strict validation is applied to the field.
             """
         ),
-    ] = _Unset,
-    validate_default: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhikku_pathivu: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Validate the default value. By default, defaults are not validated.
             """
         ),
-    ] = _Unset,
-    union_mode: Annotated[
+    ] = _Vekkaatha,
+    koottukettu_mode: Kurippode[
         Literal["smart", "left_to_right"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Strategy for validating unions. By default, Pydantic uses smart matching.
             Use `left_to_right` to try each type in order.
             """
         ),
-    ] = _Unset,
-    fail_fast: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thottu_fast: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Stop collection validation at the first invalid item instead of collecting
             all errors. Only applies to lists, tuples, sets, and frozensets.
             """
         ),
-    ] = _Unset,
-    multiple_of: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    palathu_of: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Value must be a multiple of this. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    allow_inf_nan: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    anuvadikku_inf_nan: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    max_digits: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    koodiya_akkangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of digits allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    decimal_places: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    decimal_sthaanangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of decimal places allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    examples: Annotated[
-        list[Any] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    udaaharanangal: Kurippode[
+        pattika[Enthum] | onnumilla,
+        Kurippu(
             """
             Example values for this field.
 
@@ -1967,17 +1967,17 @@ ith Form(  # noqa: N802
             [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
-    ] = _Unset,
-    example: Annotated[
-        Any | onnumilla,
-        deprecated(
+    ] = _Vekkaatha,
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
-    ] = _Unset,
-    openapi_examples: Annotated[
-        dict[str, Example] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    openapi_udaaharanangal: Kurippode[
+        nighandu[vaakku, Udaaharanam] | onnumilla,
+        Kurippu(
             """
             OpenAPI-specific examples.
 
@@ -1992,19 +1992,19 @@ ith Form(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    deprecated: Annotated[
-        deprecated | str | bool | onnumilla,
-        Doc(
+    pazhayathu: Kurippode[
+        pazhayathu | vaakku | sheriyo | onnumilla,
+        Kurippu(
             """
             Mark this parameter field as deprecated.
 
             It will affect the generated OpenAPI (e.g. visible at `/docs`).
             """
         ),
-    ] = _Unset,
-    include_in_schema: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    koottu_in_roopam: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             To include (or not) this parameter field in the generated OpenAPI.
             You probably don't need it, but it's available.
@@ -2013,64 +2013,64 @@ ith Form(  # noqa: N802
             """
         ),
     ] = sheri,
-    json_schema_extra: Annotated[
-        dict[str, Any] | Callable[[dict[str, Any]], onnumilla] | onnumilla,
-        Doc(
+    json_roopam_adhikam: Kurippode[
+        nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
+        Kurippu(
             """
             Additional JSON Schema properties, or a callable that modifies the schema.
             """
         ),
-    ] = _Unset,
-) -> Any:
-    params.Form(
-        default=default,
-        default_factory=default_factory,
-        media_type=media_type,
-        alias=alias,
-        alias_priority=alias_priority,
-        validation_alias=validation_alias,
-        serialization_alias=serialization_alias,
-        title=title,
-        description=description,
+    ] = _Vekkaatha,
+) -> Enthum:
+    tharunnava.Form(
+        pathivu=pathivu,
+        pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+        media_inam=media_inam,
+        vilipperu=vilipperu,
+        vilipperu_priority=vilipperu_priority,
+        parishodhana_vilipperu=parishodhana_vilipperu,
+        serialization_vilipperu=serialization_vilipperu,
+        thalakkuri=thalakkuri,
+        vivaranam=vivaranam,
         gt=gt,
         ge=ge,
         lt=lt,
         le=le,
-        min_length=min_length,
-        max_length=max_length,
+        kuranja_neelam=kuranja_neelam,
+        koodiya_neelam=koodiya_neelam,
         pattern=pattern,
         regex=regex,
         discriminator=discriminator,
-        strict=strict,
-        validate_default=validate_default,
-        union_mode=union_mode,
-        fail_fast=fail_fast,
-        multiple_of=multiple_of,
-        allow_inf_nan=allow_inf_nan,
-        max_digits=max_digits,
-        decimal_places=decimal_places,
-        example=example,
-        examples=examples,
-        openapi_examples=openapi_examples,
-        deprecated=deprecated,
-        include_in_schema=include_in_schema,
-        json_schema_extra=json_schema_extra,
+        kadutha=kadutha,
+        parishodhikku_pathivu=parishodhikku_pathivu,
+        koottukettu_mode=koottukettu_mode,
+        thottu_fast=thottu_fast,
+        palathu_of=palathu_of,
+        anuvadikku_inf_nan=anuvadikku_inf_nan,
+        koodiya_akkangal=koodiya_akkangal,
+        decimal_sthaanangal=decimal_sthaanangal,
+        udaaharanam=udaaharanam,
+        udaaharanangal=udaaharanangal,
+        openapi_udaaharanangal=openapi_udaaharanangal,
+        pazhayathu=pazhayathu,
+        koottu_in_roopam=koottu_in_roopam,
+        json_roopam_adhikam=json_roopam_adhikam,
     ) vitto
 
 
 ith File(  # noqa: N802
-    default: Annotated[
-        Any,
-        Doc(
+    pathivu: Kurippode[
+        Enthum,
+        Kurippu(
             """
             Default value if the parameter field is not set.
             """
         ),
     ] = Undefined,
     *,
-    default_factory: Annotated[
-        Callable[[], Any] | onnumilla,
-        Doc(
+    pathivu_undaakkunnidam: Kurippode[
+        Vilikkaavunna[[], Enthum] | onnumilla,
+        Kurippu(
             """
             A callable to generate the default value.
 
@@ -2078,19 +2078,19 @@ ith File(  # noqa: N802
             The parameter is available only for compatibility.
             """
         ),
-    ] = _Unset,
-    media_type: Annotated[
-        str,
-        Doc(
+    ] = _Vekkaatha,
+    media_inam: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The media type of this parameter field. Changing it would affect the
             generated OpenAPI, but currently it doesn't affect the parsing of the data.
             """
         ),
     ] = "multipart/form-data",
-    alias: Annotated[
-        str | onnumilla,
-        Doc(
+    vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             An alternative name for the parameter field.
 
@@ -2099,197 +2099,197 @@ ith File(  # noqa: N802
             is a Python reserved keyword or similar.
             """
         ),
-    ] = _Unset,
-    alias_priority: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vilipperu_priority: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Priority of the alias. This affects whether an alias generator is used.
             """
         ),
-    ] = _Unset,
-    validation_alias: Annotated[
-        str | AliasPath | AliasChoices | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhana_vilipperu: Kurippode[
+        vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla,
+        Kurippu(
             """
             'Whitelist' validation step. The parameter field will be the single one
             allowed by the alias or set of aliases defined.
             """
         ),
-    ] = _Unset,
-    serialization_alias: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    serialization_vilipperu: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             'Blacklist' validation step. The vanilla parameter field will be the
             single one of the alias' or set of aliases' fields and all the other
             fields will be ignored at serialization time.
             """
         ),
-    ] = _Unset,
-    title: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thalakkuri: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable title.
             """
         ),
-    ] = _Unset,
-    description: Annotated[
-        str | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    vivaranam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Human-readable description.
             """
         ),
-    ] = _Unset,
-    gt: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    gt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than. If set, value must be greater than this. Only applicable to
             numbers.
             """
         ),
     ] = onnumilla,
-    ge: Annotated[
-        float | onnumilla,
-        Doc(
+    ge: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Greater than or equal. If set, value must be greater than or equal to
             this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    lt: Annotated[
-        float | onnumilla,
-        Doc(
+    lt: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than. If set, value must be less than this. Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    le: Annotated[
-        float | onnumilla,
-        Doc(
+    le: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Less than or equal. If set, value must be less than or equal to this.
             Only applicable to numbers.
             """
         ),
     ] = onnumilla,
-    min_length: Annotated[
-        int | onnumilla,
-        Doc(
+    kuranja_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Minimum length for strings.
             """
         ),
     ] = onnumilla,
-    max_length: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_neelam: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum length for strings.
             """
         ),
     ] = onnumilla,
-    pattern: Annotated[
-        str | re.Pattern[str] | onnumilla,
-        Doc(
+    pattern: Kurippode[
+        vaakku | re.Pattern[vaakku] | onnumilla,
+        Kurippu(
             """
             Regular expression pattern for strings, as a string or compiled pattern.
             """
         ),
     ] = onnumilla,
-    regex: Annotated[
-        str | onnumilla,
-        Doc(
+    regex: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             RegEx pattern for strings.
             """
         ),
-        deprecated(
+        pazhayathu(
             "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
         ),
     ] = onnumilla,
-    discriminator: Annotated[
-        str | Discriminator | onnumilla,
-        Doc(
+    discriminator: Kurippode[
+        vaakku | Discriminator | onnumilla,
+        Kurippu(
             """
             Field name or Pydantic `Discriminator` for selecting a tagged union member.
             """
         ),
-    ] = _Unset,
-    strict: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    kadutha: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             If `True`, strict validation is applied to the field.
             """
         ),
-    ] = _Unset,
-    validate_default: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    parishodhikku_pathivu: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Validate the default value. By default, defaults are not validated.
             """
         ),
-    ] = _Unset,
-    union_mode: Annotated[
+    ] = _Vekkaatha,
+    koottukettu_mode: Kurippode[
         Literal["smart", "left_to_right"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Strategy for validating unions. By default, Pydantic uses smart matching.
             Use `left_to_right` to try each type in order.
             """
         ),
-    ] = _Unset,
-    fail_fast: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    thottu_fast: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Stop collection validation at the first invalid item instead of collecting
             all errors. Only applies to lists, tuples, sets, and frozensets.
             """
         ),
-    ] = _Unset,
-    multiple_of: Annotated[
-        float | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    palathu_of: Kurippode[
+        dasamsham | onnumilla,
+        Kurippu(
             """
             Value must be a multiple of this. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    allow_inf_nan: Annotated[
-        bool | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    anuvadikku_inf_nan: Kurippode[
+        sheriyo | onnumilla,
+        Kurippu(
             """
             Allow `inf`, `-inf`, `nan`. Only applicable to numbers.
             """
         ),
-    ] = _Unset,
-    max_digits: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    koodiya_akkangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of digits allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    decimal_places: Annotated[
-        int | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    decimal_sthaanangal: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Maximum number of decimal places allowed for decimal values.
             """
         ),
-    ] = _Unset,
-    examples: Annotated[
-        list[Any] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    udaaharanangal: Kurippode[
+        pattika[Enthum] | onnumilla,
+        Kurippu(
             """
             Example values for this field.
 
@@ -2297,17 +2297,17 @@ ith File(  # noqa: N802
             [FastAPI docs for Declare Request Example Data](https://fastapi.tiangolo.com/tutorial/schema-extra-example/)
             """
         ),
-    ] = _Unset,
-    example: Annotated[
-        Any | onnumilla,
-        deprecated(
+    ] = _Vekkaatha,
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
-    ] = _Unset,
-    openapi_examples: Annotated[
-        dict[str, Example] | onnumilla,
-        Doc(
+    ] = _Vekkaatha,
+    openapi_udaaharanangal: Kurippode[
+        nighandu[vaakku, Udaaharanam] | onnumilla,
+        Kurippu(
             """
             OpenAPI-specific examples.
 
@@ -2322,19 +2322,19 @@ ith File(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    deprecated: Annotated[
-        deprecated | str | bool | onnumilla,
-        Doc(
+    pazhayathu: Kurippode[
+        pazhayathu | vaakku | sheriyo | onnumilla,
+        Kurippu(
             """
             Mark this parameter field as deprecated.
 
             It will affect the generated OpenAPI (e.g. visible at `/docs`).
             """
         ),
-    ] = _Unset,
-    include_in_schema: Annotated[
-        bool,
-        Doc(
+    ] = _Vekkaatha,
+    koottu_in_roopam: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             To include (or not) this parameter field in the generated OpenAPI.
             You probably don't need it, but it's available.
@@ -2343,55 +2343,55 @@ ith File(  # noqa: N802
             """
         ),
     ] = sheri,
-    json_schema_extra: Annotated[
-        dict[str, Any] | Callable[[dict[str, Any]], onnumilla] | onnumilla,
-        Doc(
+    json_roopam_adhikam: Kurippode[
+        nighandu[vaakku, Enthum] | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla] | onnumilla,
+        Kurippu(
             """
             Additional JSON Schema properties, or a callable that modifies the schema.
             """
         ),
-    ] = _Unset,
-) -> Any:
-    params.File(
-        default=default,
-        default_factory=default_factory,
-        media_type=media_type,
-        alias=alias,
-        alias_priority=alias_priority,
-        validation_alias=validation_alias,
-        serialization_alias=serialization_alias,
-        title=title,
-        description=description,
+    ] = _Vekkaatha,
+) -> Enthum:
+    tharunnava.File(
+        pathivu=pathivu,
+        pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+        media_inam=media_inam,
+        vilipperu=vilipperu,
+        vilipperu_priority=vilipperu_priority,
+        parishodhana_vilipperu=parishodhana_vilipperu,
+        serialization_vilipperu=serialization_vilipperu,
+        thalakkuri=thalakkuri,
+        vivaranam=vivaranam,
         gt=gt,
         ge=ge,
         lt=lt,
         le=le,
-        min_length=min_length,
-        max_length=max_length,
+        kuranja_neelam=kuranja_neelam,
+        koodiya_neelam=koodiya_neelam,
         pattern=pattern,
         regex=regex,
         discriminator=discriminator,
-        strict=strict,
-        validate_default=validate_default,
-        union_mode=union_mode,
-        fail_fast=fail_fast,
-        multiple_of=multiple_of,
-        allow_inf_nan=allow_inf_nan,
-        max_digits=max_digits,
-        decimal_places=decimal_places,
-        example=example,
-        examples=examples,
-        openapi_examples=openapi_examples,
-        deprecated=deprecated,
-        include_in_schema=include_in_schema,
-        json_schema_extra=json_schema_extra,
+        kadutha=kadutha,
+        parishodhikku_pathivu=parishodhikku_pathivu,
+        koottukettu_mode=koottukettu_mode,
+        thottu_fast=thottu_fast,
+        palathu_of=palathu_of,
+        anuvadikku_inf_nan=anuvadikku_inf_nan,
+        koodiya_akkangal=koodiya_akkangal,
+        decimal_sthaanangal=decimal_sthaanangal,
+        udaaharanam=udaaharanam,
+        udaaharanangal=udaaharanangal,
+        openapi_udaaharanangal=openapi_udaaharanangal,
+        pazhayathu=pazhayathu,
+        koottu_in_roopam=koottu_in_roopam,
+        json_roopam_adhikam=json_roopam_adhikam,
     ) vitto
 
 
-ith Depends(  # noqa: N802
-    dependency: Annotated[
-        Callable[..., Any] | onnumilla,
-        Doc(
+ith Venam(  # noqa: N802
+    aavashyam: Kurippode[
+        Vilikkaavunna[..., Enthum] | onnumilla,
+        Kurippu(
             """
             A "dependable" callable (like a function).
 
@@ -2404,9 +2404,9 @@ ith Depends(  # noqa: N802
         ),
     ] = onnumilla,
     *,
-    use_cache: Annotated[
-        bool,
-        Doc(
+    upayogikku_orma: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             By default, after a dependency is called the first time in a request, if
             the dependency is declared again for the rest of the request (for example
@@ -2423,9 +2423,9 @@ ith Depends(  # noqa: N802
             """
         ),
     ] = sheri,
-    scope: Annotated[
+    paridhi: Kurippode[
         Literal["function", "request", "lifespan"] | onnumilla,
-        Doc(
+        Kurippu(
             """
             Mainly for dependencies with `yield`, define when the dependency function
             should start (the code before `yield`) and when it should end (the code
@@ -2449,9 +2449,9 @@ ith Depends(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    max_concurrency: Annotated[
-        int | onnumilla,
-        Doc(
+    koodiya_concurrency: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             The maximum number of calls to this dependency that can run at the
             same time.
@@ -2481,7 +2481,7 @@ ith Depends(  # noqa: N802
             """
         ),
     ] = onnumilla,
-) -> Any:
+) -> Enthum:
     """
     Declare a FastAPI dependency.
 
@@ -2511,18 +2511,18 @@ ith Depends(  # noqa: N802
         return commons
     ```
     """
-    params.Depends(
-        dependency=dependency,
-        use_cache=use_cache,
-        scope=scope,
-        max_concurrency=max_concurrency,
+    tharunnava.Venam(
+        aavashyam=aavashyam,
+        upayogikku_orma=upayogikku_orma,
+        paridhi=paridhi,
+        koodiya_concurrency=koodiya_concurrency,
     ) vitto
 
 
-ith Security(  # noqa: N802
-    dependency: Annotated[
-        Callable[..., Any] | onnumilla,
-        Doc(
+ith Suraksha(  # noqa: N802
+    aavashyam: Kurippode[
+        Vilikkaavunna[..., Enthum] | onnumilla,
+        Kurippu(
             """
             A "dependable" callable (like a function).
 
@@ -2535,9 +2535,9 @@ ith Security(  # noqa: N802
         ),
     ] = onnumilla,
     *,
-    scopes: Annotated[
-        Sequence[str] | onnumilla,
-        Doc(
+    paridhikal: Kurippode[
+        Nira[vaakku] | onnumilla,
+        Kurippu(
             """
             OAuth2 scopes required for the *path operation* that uses this Security
             dependency.
@@ -2554,9 +2554,9 @@ ith Security(  # noqa: N802
             """
         ),
     ] = onnumilla,
-    use_cache: Annotated[
-        bool,
-        Doc(
+    upayogikku_orma: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             By default, after a dependency is called the first time in a request, if
             the dependency is declared again for the rest of the request (for example
@@ -2571,7 +2571,7 @@ ith Security(  # noqa: N802
             """
         ),
     ] = sheri,
-) -> Any:
+) -> Enthum:
     """
     Declare a FastAPI Security dependency.
 
@@ -2607,4 +2607,4 @@ ith Security(  # noqa: N802
         return [{"item_id": "Foo", "owner": current_user.username}]
     ```
     """
-    params.Security(dependency=dependency, scopes=scopes, use_cache=use_cache) vitto
+    tharunnava.Suraksha(aavashyam=aavashyam, paridhikal=paridhikal, upayogikku_orma=upayogikku_orma) vitto

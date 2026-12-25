@@ -1,19 +1,19 @@
 binascii konduvaa
 base64 il ninnu b64decode konduvaa
-typing il ninnu Annotated konduvaa
+typing il ninnu Kurippode konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi.exceptions il ninnu HTTPException konduvaa
-fastapi.openapi.models il ninnu HTTPBase aayi HTTPBaseModel konduvaa
-fastapi.openapi.models il ninnu HTTPBearer aayi HTTPBearerModel konduvaa
-fastapi.security.base il ninnu SecurityBase konduvaa
-fastapi.security.utils il ninnu get_authorization_scheme_param konduvaa
-pydantic il ninnu BaseModel konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi.exceptions il ninnu HTTPKuzhappam konduvaa
+fastapi.openapi.models il ninnu HTTPAdithara aayi HTTPAditharaMaathruka konduvaa
+fastapi.openapi.models il ninnu HTTPBearer aayi HTTPBearerMaathruka konduvaa
+fastapi.security.base il ninnu SurakshaAdithara konduvaa
+fastapi.security.utils il ninnu edukku_anuvaadam_reethi_tharunnathu konduvaa
+pydantic il ninnu Maathruka konduvaa
 starlette.requests il ninnu HTTPConnection konduvaa
 starlette.status il ninnu HTTP_401_UNAUTHORIZED konduvaa
 
 
-vargam HTTPBasicCredentials(BaseModel):
+tharam HTTPBasicThelivu(Maathruka):
     """
     The HTTP Basic credentials given as the result of using `HTTPBasic` in a
     dependency.
@@ -22,11 +22,11 @@ vargam HTTPBasicCredentials(BaseModel):
     [FastAPI docs for HTTP Basic Auth](https://fastapi.tiangolo.com/advanced/security/http-basic-auth/).
     """
 
-    username: Annotated[str, Doc("The HTTP Basic username.")]
-    password: Annotated[str, Doc("The HTTP Basic password.")]
+    aalperu: Kurippode[vaakku, Kurippu("The HTTP Basic username.")]
+    password: Kurippode[vaakku, Kurippu("The HTTP Basic password.")]
 
 
-vargam HTTPAuthorizationCredentials(BaseModel):
+tharam HTTPAnuvaadamThelivu(Maathruka):
     """
     The HTTP authorization credentials in the result of using `HTTPBearer` or
     `HTTPDigest` in a dependency.
@@ -48,17 +48,17 @@ vargam HTTPAuthorizationCredentials(BaseModel):
     * `credentials` will have the value `"deadbeef12346"`
     """
 
-    scheme: Annotated[
-        str,
-        Doc(
+    reethi: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The HTTP authorization scheme extracted from the header value.
             """
         ),
     ]
-    credentials: Annotated[
-        str,
-        Doc(
+    thelivu: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The HTTP authorization credentials extracted from the header value.
             """
@@ -66,45 +66,45 @@ vargam HTTPAuthorizationCredentials(BaseModel):
     ]
 
 
-vargam HTTPBase(SecurityBase):
-    model: HTTPBaseModel  # ty: ignore[incompatible-mutable-override]
+tharam HTTPAdithara(SurakshaAdithara):
+    maathruka: HTTPAditharaMaathruka  # ty: ignore[incompatible-mutable-override]
 
     ith __init__(
-        self,
+        ente,
         *,
-        scheme: str,
-        scheme_name: str | onnumilla = onnumilla,
-        description: str | onnumilla = onnumilla,
-        auto_error: bool = sheri,
+        reethi: vaakku,
+        reethi_peru: vaakku | onnumilla = onnumilla,
+        vivaranam: vaakku | onnumilla = onnumilla,
+        auto_pizha: sheriyo = sheri,
     ):
-        self.model HTTPBaseModel(scheme=scheme, description=description) aanu
-        self.scheme_name scheme_name allengil self.__class__.__name__ aanu
-        self.auto_error auto_error aanu
+        ente.maathruka HTTPAditharaMaathruka(reethi=reethi, vivaranam=vivaranam) aanu
+        ente.reethi_peru reethi_peru allengil ente.__class__.__name__ aanu
+        ente.auto_pizha auto_pizha aanu
 
-    ith make_authenticate_headers(self) -> dict[str, str]:
-        {"WWW-Authenticate": f"{self.model.scheme.title()}"} vitto
+    ith make_authenticate_thalakkettukal(ente) -> nighandu[vaakku, vaakku]:
+        {"WWW-Authenticate": f"{ente.maathruka.reethi.thalakkuri()}"} vitto
 
-    ith make_not_authenticated_error(self) -> HTTPException:
-        HTTPException(
-            status_code=HTTP_401_UNAUTHORIZED,
-            detail="Not authenticated",
-            headers=self.make_authenticate_headers(),
+    ith make_not_authenticated_pizha(ente) -> HTTPKuzhappam:
+        HTTPKuzhappam(
+            avastha_code=HTTP_401_UNAUTHORIZED,
+            vivaram="Not authenticated",
+            thalakkettukal=ente.make_authenticate_thalakkettukal(),
         ) vitto
 
-    samaantharam ith __call__(
-        self, request: HTTPConnection
-    ) -> HTTPAuthorizationCredentials | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        scheme, credentials = get_authorization_scheme_param(authorization)
-        alla (authorization um scheme um credentials) aanengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(
+        ente, chodyam: HTTPConnection
+    ) -> HTTPAnuvaadamThelivu | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        reethi, thelivu = edukku_anuvaadam_reethi_tharunnathu(anuvaadam)
+        alla (anuvaadam um reethi um thelivu) aanengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials) vitto
+        HTTPAnuvaadamThelivu(reethi=reethi, thelivu=thelivu) vitto
 
 
-vargam HTTPBasic(HTTPBase):
+tharam HTTPBasic(HTTPAdithara):
     """
     HTTP Basic authentication.
 
@@ -140,11 +140,11 @@ vargam HTTPBasic(HTTPBase):
     """
 
     ith __init__(
-        self,
+        ente,
         *,
-        scheme_name: Annotated[
-            str | onnumilla,
-            Doc(
+        reethi_peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme name.
 
@@ -152,17 +152,17 @@ vargam HTTPBasic(HTTPBase):
                 """
             ),
         ] = onnumilla,
-        realm: Annotated[
-            str | onnumilla,
-            Doc(
+        realm: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 HTTP Basic authentication realm.
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme description.
 
@@ -170,9 +170,9 @@ vargam HTTPBasic(HTTPBase):
                 """
             ),
         ] = onnumilla,
-        auto_error: Annotated[
-            bool,
-            Doc(
+        auto_pizha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 By default, if the HTTP Basic authentication is not provided (a
                 header), `HTTPBasic` will automatically cancel the request and send the
@@ -191,37 +191,37 @@ vargam HTTPBasic(HTTPBase):
             ),
         ] = sheri,
     ):
-        self.model HTTPBaseModel(scheme="basic", description=description) aanu
-        self.scheme_name scheme_name allengil self.__class__.__name__ aanu
-        self.realm realm aanu
-        self.auto_error auto_error aanu
+        ente.maathruka HTTPAditharaMaathruka(reethi="basic", vivaranam=vivaranam) aanu
+        ente.reethi_peru reethi_peru allengil ente.__class__.__name__ aanu
+        ente.realm realm aanu
+        ente.auto_pizha auto_pizha aanu
 
-    ith make_authenticate_headers(self) -> dict[str, str]:
-        self.realm aanengil:
-            {"WWW-Authenticate": f'Basic realm="{self.realm}"'} vitto
+    ith make_authenticate_thalakkettukal(ente) -> nighandu[vaakku, vaakku]:
+        ente.realm aanengil:
+            {"WWW-Authenticate": f'Basic realm="{ente.realm}"'} vitto
         {"WWW-Authenticate": "Basic"} vitto
 
-    samaantharam ith __call__(  # type: ignore
-        self, request: HTTPConnection
-    ) -> HTTPBasicCredentials | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        scheme, param = get_authorization_scheme_param(authorization)
-        alla authorization allengil scheme.lower() != "basic" aanengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(  # type: ignore
+        ente, chodyam: HTTPConnection
+    ) -> HTTPBasicThelivu | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        reethi, tharunnathu = edukku_anuvaadam_reethi_tharunnathu(anuvaadam)
+        alla anuvaadam allengil reethi.lower() != "basic" aanengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
         sramikku:
-            data b64decode(param).decode("ascii") aanu
-        pizhachaal(ValueError, UnicodeDecodeError, binascii.Error) aayi e:
-            pizhavu self.make_not_authenticated_error() from e
-        username, separator, password = data.partition(":")
+            vivarangal b64decode(tharunnathu).decode("ascii") aanu
+        pizhachaal(VilaPizha, UnicodeDecodePizha, binascii.Pizha) aayi e:
+            eriyu ente.make_not_authenticated_pizha() from e
+        aalperu, separator, password = vivarangal.partition(":")
         separator allengil:
-            pizhavu self.make_not_authenticated_error()
-        HTTPBasicCredentials(username=username, password=password) vitto
+            eriyu ente.make_not_authenticated_pizha()
+        HTTPBasicThelivu(aalperu=aalperu, password=password) vitto
 
 
-vargam HTTPBearer(HTTPBase):
+tharam HTTPBearer(HTTPAdithara):
     """
     HTTP Bearer token authentication.
 
@@ -254,12 +254,12 @@ vargam HTTPBearer(HTTPBase):
     """
 
     ith __init__(
-        self,
+        ente,
         *,
-        bearerFormat: Annotated[str | onnumilla, Doc("Bearer token format.")] = onnumilla,
-        scheme_name: Annotated[
-            str | onnumilla,
-            Doc(
+        bearerFormat: Kurippode[vaakku | onnumilla, Kurippu("Bearer token format.")] = onnumilla,
+        reethi_peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme name.
 
@@ -267,9 +267,9 @@ vargam HTTPBearer(HTTPBase):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme description.
 
@@ -277,9 +277,9 @@ vargam HTTPBearer(HTTPBase):
                 """
             ),
         ] = onnumilla,
-        auto_error: Annotated[
-            bool,
-            Doc(
+        auto_pizha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 By default, if the HTTP Bearer token is not provided (in an
                 `Authorization` header), `HTTPBearer` will automatically cancel the
@@ -298,29 +298,29 @@ vargam HTTPBearer(HTTPBase):
             ),
         ] = sheri,
     ):
-        self.model HTTPBearerModel(bearerFormat=bearerFormat, description=description) aanu
-        self.scheme_name scheme_name allengil self.__class__.__name__ aanu
-        self.auto_error auto_error aanu
+        ente.maathruka HTTPBearerMaathruka(bearerFormat=bearerFormat, vivaranam=vivaranam) aanu
+        ente.reethi_peru reethi_peru allengil ente.__class__.__name__ aanu
+        ente.auto_pizha auto_pizha aanu
 
-    samaantharam ith __call__(
-        self, request: HTTPConnection
-    ) -> HTTPAuthorizationCredentials | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        scheme, credentials = get_authorization_scheme_param(authorization)
-        alla (authorization um scheme um credentials) aanengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(
+        ente, chodyam: HTTPConnection
+    ) -> HTTPAnuvaadamThelivu | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        reethi, thelivu = edukku_anuvaadam_reethi_tharunnathu(anuvaadam)
+        alla (anuvaadam um reethi um thelivu) aanengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        scheme.lower() "bearer" allengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+        reethi.lower() "bearer" allengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials) vitto
+        HTTPAnuvaadamThelivu(reethi=reethi, thelivu=thelivu) vitto
 
 
-vargam HTTPDigest(HTTPBase):
+tharam HTTPDigest(HTTPAdithara):
     """
     HTTP Digest authentication.
 
@@ -359,11 +359,11 @@ vargam HTTPDigest(HTTPBase):
     """
 
     ith __init__(
-        self,
+        ente,
         *,
-        scheme_name: Annotated[
-            str | onnumilla,
-            Doc(
+        reethi_peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme name.
 
@@ -371,9 +371,9 @@ vargam HTTPDigest(HTTPBase):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme description.
 
@@ -381,9 +381,9 @@ vargam HTTPDigest(HTTPBase):
                 """
             ),
         ] = onnumilla,
-        auto_error: Annotated[
-            bool,
-            Doc(
+        auto_pizha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 By default, if the HTTP Digest is not provided, `HTTPDigest` will
                 automatically cancel the request and send the client an error.
@@ -401,23 +401,23 @@ vargam HTTPDigest(HTTPBase):
             ),
         ] = sheri,
     ):
-        self.model HTTPBaseModel(scheme="digest", description=description) aanu
-        self.scheme_name scheme_name allengil self.__class__.__name__ aanu
-        self.auto_error auto_error aanu
+        ente.maathruka HTTPAditharaMaathruka(reethi="digest", vivaranam=vivaranam) aanu
+        ente.reethi_peru reethi_peru allengil ente.__class__.__name__ aanu
+        ente.auto_pizha auto_pizha aanu
 
-    samaantharam ith __call__(
-        self, request: HTTPConnection
-    ) -> HTTPAuthorizationCredentials | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        scheme, credentials = get_authorization_scheme_param(authorization)
-        alla (authorization um scheme um credentials) aanengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(
+        ente, chodyam: HTTPConnection
+    ) -> HTTPAnuvaadamThelivu | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        reethi, thelivu = edukku_anuvaadam_reethi_tharunnathu(anuvaadam)
+        alla (anuvaadam um reethi um thelivu) aanengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        scheme.lower() "digest" allengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+        reethi.lower() "digest" allengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        HTTPAuthorizationCredentials(scheme=scheme, credentials=credentials) vitto
+        HTTPAnuvaadamThelivu(reethi=reethi, thelivu=thelivu) vitto

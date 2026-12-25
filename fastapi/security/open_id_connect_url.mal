@@ -1,14 +1,14 @@
-typing il ninnu Annotated konduvaa
+typing il ninnu Kurippode konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi.openapi.models il ninnu OpenIdConnect aayi OpenIdConnectModel konduvaa
-fastapi.security.base il ninnu SecurityBase konduvaa
-starlette.exceptions il ninnu HTTPException konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi.openapi.models il ninnu ThurakkuIdConnect aayi ThurakkuIdConnectMaathruka konduvaa
+fastapi.security.base il ninnu SurakshaAdithara konduvaa
+starlette.exceptions il ninnu HTTPKuzhappam konduvaa
 starlette.requests il ninnu HTTPConnection konduvaa
 starlette.status il ninnu HTTP_401_UNAUTHORIZED konduvaa
 
 
-vargam OpenIdConnect(SecurityBase):
+tharam ThurakkuIdConnect(SurakshaAdithara):
     """
     OpenID Connect authentication class. An instance of it would be used as a
     dependency.
@@ -20,19 +20,19 @@ vargam OpenIdConnect(SecurityBase):
     """
 
     ith __init__(
-        self,
+        ente,
         *,
-        openIdConnectUrl: Annotated[
-            str,
-            Doc(
+        thurakkuIdConnectUrl: Kurippode[
+            vaakku,
+            Kurippu(
                 """
             The OpenID Connect URL.
             """
             ),
         ],
-        scheme_name: Annotated[
-            str | onnumilla,
-            Doc(
+        reethi_peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme name.
 
@@ -40,9 +40,9 @@ vargam OpenIdConnect(SecurityBase):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme description.
 
@@ -50,9 +50,9 @@ vargam OpenIdConnect(SecurityBase):
                 """
             ),
         ] = onnumilla,
-        auto_error: Annotated[
-            bool,
-            Doc(
+        auto_pizha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 By default, if no HTTP Authorization header is provided, required for
                 OpenID Connect authentication, it will automatically cancel the request
@@ -71,24 +71,24 @@ vargam OpenIdConnect(SecurityBase):
             ),
         ] = sheri,
     ):
-        self.model OpenIdConnectModel(
-            openIdConnectUrl=openIdConnectUrl, description=description
+        ente.maathruka ThurakkuIdConnectMaathruka(
+            thurakkuIdConnectUrl=thurakkuIdConnectUrl, vivaranam=vivaranam
         ) aanu
-        self.scheme_name scheme_name allengil self.__class__.__name__ aanu
-        self.auto_error auto_error aanu
+        ente.reethi_peru reethi_peru allengil ente.__class__.__name__ aanu
+        ente.auto_pizha auto_pizha aanu
 
-    ith make_not_authenticated_error(self) -> HTTPException:
-        HTTPException(
-            status_code=HTTP_401_UNAUTHORIZED,
-            detail="Not authenticated",
-            headers={"WWW-Authenticate": "Bearer"},
+    ith make_not_authenticated_pizha(ente) -> HTTPKuzhappam:
+        HTTPKuzhappam(
+            avastha_code=HTTP_401_UNAUTHORIZED,
+            vivaram="Not authenticated",
+            thalakkettukal={"WWW-Authenticate": "Bearer"},
         ) vitto
 
-    samaantharam ith __call__(self, request: HTTPConnection) -> str | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        authorization allengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(ente, chodyam: HTTPConnection) -> vaakku | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        anuvaadam allengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        authorization vitto
+        anuvaadam vitto

@@ -1,6 +1,6 @@
-fastapi.openapi.models il ninnu SecurityBase aayi SecurityBaseModel konduvaa
+fastapi.openapi.models il ninnu SurakshaAdithara aayi SurakshaAditharaMaathruka konduvaa
 
 
-vargam SecurityBase:
-    model: SecurityBaseModel
-    scheme_name: str
+tharam SurakshaAdithara:
+    maathruka: SurakshaAditharaMaathruka
+    reethi_peru: vaakku

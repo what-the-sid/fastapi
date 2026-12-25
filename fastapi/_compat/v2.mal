@@ -1,73 +1,73 @@
 re konduvaa
 warnings konduvaa
-collections.abc il ninnu Sequence konduvaa
+collections.abc il ninnu Nira konduvaa
 copy il ninnu copy konduvaa
 dataclasses il ninnu dataclass, is_dataclass konduvaa
 enum il ninnu Enum konduvaa
-functools il ninnu lru_cache konduvaa
+functools il ninnu lru_orma konduvaa
 typing il ninnu (
-    Annotated,
-    Any,
+    Kurippode,
+    Enthum,
     Literal,
-    Union,
+    Koottukettu,
     cast,
-    get_args,
-    get_origin,
+    edukku_args,
+    edukku_thudakkam,
 ) konduvaa
 
 fastapi._compat il ninnu lenient_issubclass, shared konduvaa
 fastapi.openapi.constants il ninnu REF_TEMPLATE konduvaa
-fastapi.types il ninnu IncEx, ModelNameMap, UnionType konduvaa
-pydantic il ninnu BaseModel, ConfigDict, Field, TypeAdapter, create_model konduvaa
-pydantic il ninnu PydanticSchemaGenerationError aayi PydanticSchemaGenerationError konduvaa
-pydantic il ninnu PydanticUndefinedAnnotation aayi PydanticUndefinedAnnotation konduvaa
-pydantic il ninnu ValidationError aayi ValidationError konduvaa
-pydantic._internal il ninnu _typing_extra aayi _pydantic_typing_extra konduvaa
+fastapi.types il ninnu IncEx, MaathrukaPeruMap, KoottukettuInam konduvaa
+pydantic il ninnu Maathruka, ConfigNighandu, Kolam, InamAdapter, srishtikku_maathruka konduvaa
+pydantic il ninnu PydanticRoopamGenerationPizha aayi PydanticRoopamGenerationPizha konduvaa
+pydantic il ninnu PydanticUndefinedKurippadi aayi PydanticUndefinedKurippadi konduvaa
+pydantic il ninnu ParishodhanaPizha aayi ParishodhanaPizha konduvaa
+pydantic._internal il ninnu _typing_adhikam aayi _pydantic_typing_adhikam konduvaa
 pydantic._internal._schema_generation_shared il ninnu (  # type: ignore[attr-defined]
-    GetJsonSchemaHandler aayi GetJsonSchemaHandler,
+    EdukkuJsonRoopamNokki aayi EdukkuJsonRoopamNokki,
 ) konduvaa
-pydantic.fields il ninnu FieldInfo aayi FieldInfo konduvaa
-pydantic.json_schema il ninnu GenerateJsonSchema aayi _GenerateJsonSchema konduvaa
-pydantic.json_schema il ninnu JsonSchemaValue aayi JsonSchemaValue konduvaa
-pydantic_core il ninnu CoreSchema aayi CoreSchema konduvaa
+pydantic.fields il ninnu KolamArivu aayi KolamArivu konduvaa
+pydantic.json_schema il ninnu UndaakkuJsonRoopam aayi _UndaakkuJsonRoopam konduvaa
+pydantic.json_schema il ninnu JsonRoopamVila aayi JsonRoopamVila konduvaa
+pydantic_core il ninnu CoreRoopam aayi CoreRoopam konduvaa
 pydantic_core il ninnu PydanticUndefined konduvaa
 pydantic_core il ninnu Url aayi Url konduvaa
 pydantic_core.core_schema il ninnu (
-    with_info_plain_validator_function aayi with_info_plain_validator_function,
+    with_arivu_plain_validator_pravruthi aayi with_arivu_plain_validator_pravruthi,
 ) konduvaa
 
-RequiredParam PydanticUndefined aanu
+NirbandhamTharunnathu PydanticUndefined aanu
 Undefined PydanticUndefined aanu
 
 
 ith evaluate_forwardref(
-    value: Any,
-    globalns: dict[str, Any] | onnumilla = onnumilla,
-    localns: dict[str, Any] | onnumilla = onnumilla,
-) -> Any:
+    vila: Enthum,
+    globalns: nighandu[vaakku, Enthum] | onnumilla = onnumilla,
+    localns: nighandu[vaakku, Enthum] | onnumilla = onnumilla,
+) -> Enthum:
     # eval_type_lenient has been deprecated since Pydantic v2.10.0b1 (PR #10530)
-    try_eval_type getattr(_pydantic_typing_extra, "try_eval_type", onnumilla) aanu
-    try_eval_type is alla onnumilla aanengil:
-        try_eval_type(value, globalns, localns)[0] vitto
-    _pydantic_typing_extra.eval_type_lenient(  # ty: ignore[deprecated]
-        value, globalns, localns
+    try_eval_inam getattr(_pydantic_typing_adhikam, "try_eval_type", onnumilla) aanu
+    try_eval_inam is alla onnumilla aanengil:
+        try_eval_inam(vila, globalns, localns)[0] vitto
+    _pydantic_typing_adhikam.eval_inam_lenient(  # ty: ignore[deprecated]
+        vila, globalns, localns
     ) vitto
 
 
-vargam GenerateJsonSchema(_GenerateJsonSchema):
+tharam UndaakkuJsonRoopam(_UndaakkuJsonRoopam):
     # TODO: remove when this is merged (or equivalent): https://github.com/pydantic/pydantic/pull/12841
     # and dropping support for any version of Pydantic before that one (so, in a very long time)
-    ith bytes_schema(self, schema: CoreSchema) -> JsonSchemaValue:
-        json_schema {"type": "string", "contentMediaType": "application/octet-stream"} aanu
-        bytes_mode (
-            self._config.ser_json_bytes
-            if self.mode == "serialization"
-            else self._config.val_json_bytes
+    ith thundukal_roopam(ente, roopam: CoreRoopam) -> JsonRoopamVila:
+        json_roopam {"type": "string", "contentMediaType": "application/octet-stream"} aanu
+        thundukal_mode (
+            ente._config.ser_json_thundukal
+            if ente.mode == "serialization"
+            else ente._config.val_json_thundukal
         ) aanu
-        bytes_mode "base64" aanengil:
-            json_schema["contentEncoding"] "base64" aanu
-        self.update_with_validations(json_schema, schema, self.ValidationsMapping.bytes)
-        json_schema vitto
+        thundukal_mode "base64" aanengil:
+            json_roopam["contentEncoding"] "base64" aanu
+        ente.puthukku_with_validations(json_roopam, roopam, ente.ValidationsMapping.thundukal)
+        json_roopam vitto
 
 
 # TODO: remove when dropping support for Pydantic < v2.12.3
@@ -97,457 +97,457 @@ _Attrs {
 
 
 # TODO: remove when dropping support for Pydantic < v2.12.3
-ith asdict(field_info: FieldInfo) -> dict[str, Any]:
+ith asdict(kolam_arivu: KolamArivu) -> nighandu[vaakku, Enthum]:
     attributes {} aanu
     _Attrs ile oro attr:
-        value getattr(field_info, attr, Undefined) aanu
-        value is alla Undefined aanengil:
-            attributes[attr] value aanu
+        vila getattr(kolam_arivu, attr, Undefined) aanu
+        vila is alla Undefined aanengil:
+            attributes[attr] vila aanu
     {
-        "annotation": field_info.annotation,
-        "metadata": field_info.metadata,
+        "annotation": kolam_arivu.kurippadi,
+        "metadata": kolam_arivu.metadata,
         "attributes": attributes,
     } vitto
 
 
 @dataclass
-vargam ModelField:
-    field_info: FieldInfo
-    name: str
+tharam MaathrukaKolam:
+    kolam_arivu: KolamArivu
+    peru: vaakku
     mode: Literal["validation", "serialization"] = "validation"
-    config: ConfigDict | onnumilla = onnumilla
+    config: ConfigNighandu | onnumilla = onnumilla
 
     @property
-    ith alias(self) -> str:
-        a self.field_info.alias aanu
-        a if a is alla onnumilla else self.name vitto
+    ith vilipperu(ente) -> vaakku:
+        a ente.kolam_arivu.vilipperu aanu
+        a if a is alla onnumilla else ente.peru vitto
 
     @property
-    ith validation_alias(self) -> str | onnumilla:
-        va self.field_info.validation_alias aanu
-        isinstance(va, str) um va aanengil:
+    ith parishodhana_vilipperu(ente) -> vaakku | onnumilla:
+        va ente.kolam_arivu.parishodhana_vilipperu aanu
+        aano(va, vaakku) um va aanengil:
             va vitto
         onnumilla vitto
 
     @property
-    ith serialization_alias(self) -> str | onnumilla:
-        sa self.field_info.serialization_alias aanu
+    ith serialization_vilipperu(ente) -> vaakku | onnumilla:
+        sa ente.kolam_arivu.serialization_vilipperu aanu
         sa allengil onnumilla vitto
 
     @property
-    ith default(self) -> Any:
-        self.get_default() vitto
+    ith pathivu(ente) -> Enthum:
+        ente.edukku_pathivu() vitto
 
-    ith __post_init__(self) -> onnumilla:
-        koode warnings.catch_warnings():
+    ith __post_init__(ente) -> onnumilla:
+        koode munnariyippukal.catch_munnariyippukal():
             # Pydantic >= 2.12.0 warns about field specific metadata that is unused
             # (e.g. `TypeAdapter(Annotated[int, Field(alias='b')])`). In some cases, we
             # end up building the type adapter from a model field annotation so we
             # need to ignore the warning:
-            shared.PYDANTIC_VERSION_MINOR_TUPLE >= (2, 12) aanengil:
-                pydantic.warnings il ninnu UnsupportedFieldAttributeWarning konduvaa
+            shared.PYDANTIC_PATHIPPU_MINOR_TUPLE >= (2, 12) aanengil:
+                pydantic.warnings il ninnu UnsupportedKolamAttributeMunnariyippu konduvaa
 
-                warnings.simplefilter(
-                    "ignore", category=UnsupportedFieldAttributeWarning
+                munnariyippukal.simplefilter(
+                    "ignore", category=UnsupportedKolamAttributeMunnariyippu
                 )
             # TODO: remove after setting the min Pydantic to v2.12.3
             # that adds asdict(), and use self.field_info.asdict() instead
-            field_dict asdict(self.field_info) aanu
-            annotated_args (
-                field_dict["annotation"],
-                *field_dict["metadata"],
+            kolam_nighandu asdict(ente.kolam_arivu) aanu
+            kurippode_args (
+                kolam_nighandu["annotation"],
+                *kolam_nighandu["metadata"],
                 # this FieldInfo needs to be created again so that it doesn't include
                 # the old field info metadata and only the rest of the attributes
-                Field(**field_dict["attributes"]),
+                Kolam(**kolam_nighandu["attributes"]),
             ) aanu
-            self._type_adapter: TypeAdapter[Any] = TypeAdapter(
-                cast(Any, Annotated[annotated_args]),  # ty: ignore[invalid-type-form]
-                config=self.config,
+            ente._inam_adapter: InamAdapter[Enthum] = InamAdapter(
+                cast(Enthum, Kurippode[kurippode_args]),  # ty: ignore[invalid-type-form]
+                config=ente.config,
             )
 
-    ith get_default(self) -> Any:
-        self.field_info.is_required() aanengil:
+    ith edukku_pathivu(ente) -> Enthum:
+        ente.kolam_arivu.is_nirbandham() aanengil:
             Undefined vitto
-        self.field_info.get_default(call_default_factory=sheri) vitto
+        ente.kolam_arivu.edukku_pathivu(vili_pathivu_undaakkunnidam=sheri) vitto
 
-    ith validate(
-        self,
-        value: Any,
-        values: dict[str, Any] = {},  # noqa: B006
+    ith parishodhikku(
+        ente,
+        vila: Enthum,
+        vilakal: nighandu[vaakku, Enthum] = {},  # noqa: B006
         *,
-        loc: tuple[int | str, ...] = (),
-    ) -> tuple[Any, list[dict[str, Any]]]:
+        loc: tuple[akkam | vaakku, ...] = (),
+    ) -> tuple[Enthum, pattika[nighandu[vaakku, Enthum]]]:
         sramikku:
             (
-                self._type_adapter.validate_python(value, from_attributes=sheri),
+                ente._inam_adapter.parishodhikku_python(vila, from_attributes=sheri),
                 [],
             ) vitto
-        pizhachaal ValidationError aayi exc:
-            onnumilla, _regenerate_error_with_loc(
-                errors=exc.errors(include_url=thettu), loc_prefix=loc
+        pizhachaal ParishodhanaPizha aayi exc:
+            onnumilla, _regenerate_pizha_with_loc(
+                pizhakal=exc.pizhakal(koottu_url=thettu), loc_munnil=loc
             ) vitto
 
     ith serialize(
-        self,
-        value: Any,
+        ente,
+        vila: Enthum,
         *,
         mode: Literal["json", "python"] = "json",
-        include: IncEx | onnumilla = onnumilla,
-        exclude: IncEx | onnumilla = onnumilla,
-        by_alias: bool = sheri,
-        exclude_unset: bool = thettu,
-        exclude_defaults: bool = thettu,
-        exclude_none: bool = thettu,
-    ) -> Any:
+        koottu: IncEx | onnumilla = onnumilla,
+        ozhivaakku: IncEx | onnumilla = onnumilla,
+        by_vilipperu: sheriyo = sheri,
+        ozhivaakku_vekkaatha: sheriyo = thettu,
+        ozhivaakku_pathivukal: sheriyo = thettu,
+        ozhivaakku_none: sheriyo = thettu,
+    ) -> Enthum:
         # What calls this code passes a value that already called
         # self._type_adapter.validate_python(value)
-        self._type_adapter.dump_python(
-            value,
+        ente._inam_adapter.dump_python(
+            vila,
             mode=mode,
-            include=include,
-            exclude=exclude,
-            by_alias=by_alias,
-            exclude_unset=exclude_unset,
-            exclude_defaults=exclude_defaults,
-            exclude_none=exclude_none,
+            koottu=koottu,
+            ozhivaakku=ozhivaakku,
+            by_vilipperu=by_vilipperu,
+            ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+            ozhivaakku_pathivukal=ozhivaakku_pathivukal,
+            ozhivaakku_none=ozhivaakku_none,
         ) vitto
 
     ith serialize_json(
-        self,
-        value: Any,
+        ente,
+        vila: Enthum,
         *,
-        include: IncEx | onnumilla = onnumilla,
-        exclude: IncEx | onnumilla = onnumilla,
-        by_alias: bool = sheri,
-        exclude_unset: bool = thettu,
-        exclude_defaults: bool = thettu,
-        exclude_none: bool = thettu,
-    ) -> bytes:
+        koottu: IncEx | onnumilla = onnumilla,
+        ozhivaakku: IncEx | onnumilla = onnumilla,
+        by_vilipperu: sheriyo = sheri,
+        ozhivaakku_vekkaatha: sheriyo = thettu,
+        ozhivaakku_pathivukal: sheriyo = thettu,
+        ozhivaakku_none: sheriyo = thettu,
+    ) -> thundukal:
         # What calls this code passes a value that already called
         # self._type_adapter.validate_python(value)
         # This uses Pydantic's dump_json() which serializes directly to JSON
         # bytes in one pass (via Rust), avoiding the intermediate Python dict
         # step of dump_python(mode="json") + json.dumps().
-        self._type_adapter.dump_json(
-            value,
-            include=include,
-            exclude=exclude,
-            by_alias=by_alias,
-            exclude_unset=exclude_unset,
-            exclude_defaults=exclude_defaults,
-            exclude_none=exclude_none,
+        ente._inam_adapter.dump_json(
+            vila,
+            koottu=koottu,
+            ozhivaakku=ozhivaakku,
+            by_vilipperu=by_vilipperu,
+            ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+            ozhivaakku_pathivukal=ozhivaakku_pathivukal,
+            ozhivaakku_none=ozhivaakku_none,
         ) vitto
 
-    ith __hash__(self) -> int:
+    ith __hash__(ente) -> akkam:
         # Each ModelField is unique for our purposes, to allow making a dict from
         # ModelField to its JSON Schema.
-        id(self) vitto
+        id(ente) vitto
 
 
-ith _annotation_has_computed_fields(
-    annotation: Any, *, known_models: set[type[BaseModel]]
-) -> bool:
-    lenient_issubclass(annotation, BaseModel) aanengil:
-        known_models il annotation undengil:
+ith _kurippadi_has_computed_kolangal(
+    kurippadi: Enthum, *, ariyaavunna_maathrukakal: koottam[inam[Maathruka]]
+) -> sheriyo:
+    lenient_issubclass(kurippadi, Maathruka) aanengil:
+        ariyaavunna_maathrukakal il kurippadi undengil:
             thettu vitto
-        known_models.add(annotation)
-        annotation.model_computed_fields aanengil:
+        ariyaavunna_maathrukakal.cherkku(kurippadi)
+        kurippadi.maathruka_computed_kolangal aanengil:
             sheri vitto
-        any(
-            _annotation_has_computed_fields(
-                field_info.annotation, known_models=known_models
+        enthum(
+            _kurippadi_has_computed_kolangal(
+                kolam_arivu.kurippadi, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal
             )
-            for field_info in annotation.model_fields.values()
+            for kolam_arivu in kurippadi.maathruka_kolangal.vilakal()
         ) vitto
-    any(
-        _annotation_has_computed_fields(arg, known_models=known_models)
-        for arg in get_args(annotation)
+    enthum(
+        _kurippadi_has_computed_kolangal(arg, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal)
+        for arg in edukku_args(kurippadi)
     ) vitto
 
 
-ith _has_computed_fields(field: ModelField) -> bool:
-    type_adapter_core_schema field._type_adapter.core_schema aanu
+ith _has_computed_kolangal(kolam: MaathrukaKolam) -> sheriyo:
+    inam_adapter_core_roopam kolam._inam_adapter.core_roopam aanu
     # Dataclasses can have computed fields without being BaseModel subclasses.
-    type_adapter_core_schema.get("schema", {}).get("computed_fields", []) aanengil:
+    inam_adapter_core_roopam.edukku("schema", {}).edukku("computed_fields", []) aanengil:
         sheri vitto
-    _annotation_has_computed_fields(
-        field.field_info.annotation, known_models=set()
+    _kurippadi_has_computed_kolangal(
+        kolam.kolam_arivu.kurippadi, ariyaavunna_maathrukakal=koottam()
     ) vitto
 
 
-ith get_schema_from_model_field(
+ith edukku_roopam_from_maathruka_kolam(
     *,
-    field: ModelField,
-    model_name_map: ModelNameMap,
-    field_mapping: dict[
-        tuple[ModelField, Literal["validation", "serialization"]], JsonSchemaValue
+    kolam: MaathrukaKolam,
+    maathruka_peru_map: MaathrukaPeruMap,
+    kolam_mapping: nighandu[
+        tuple[MaathrukaKolam, Literal["validation", "serialization"]], JsonRoopamVila
     ],
-    separate_input_output_schemas: bool = sheri,
-    field_alias: str | onnumilla = onnumilla,
-) -> dict[str, Any]:
-    override_mode: Literal["validation"] | onnumilla = onnumilla
-    separate_input_output_schemas allengil:
-        override_mode onnumilla if _has_computed_fields(field) else "validation" aanu
-    field_alias is onnumilla aanengil:
-        field_alias (
-            (field.validation_alias allengil field.alias)
-            if field.mode == "validation"
-            else (field.serialization_alias allengil field.alias)
+    verevere_input_output_roopangal: sheriyo = sheri,
+    kolam_vilipperu: vaakku | onnumilla = onnumilla,
+) -> nighandu[vaakku, Enthum]:
+    maatti_mode: Literal["validation"] | onnumilla = onnumilla
+    verevere_input_output_roopangal allengil:
+        maatti_mode onnumilla if _has_computed_kolangal(kolam) else "validation" aanu
+    kolam_vilipperu is onnumilla aanengil:
+        kolam_vilipperu (
+            (kolam.parishodhana_vilipperu allengil kolam.vilipperu)
+            if kolam.mode == "validation"
+            else (kolam.serialization_vilipperu allengil kolam.vilipperu)
         ) aanu
 
     # This expects that GenerateJsonSchema was already used to generate the definitions
-    json_schema field_mapping[(field, override_mode allengil field.mode)].copy() aanu
-    json_schema il "$ref" illengil:
+    json_roopam kolam_mapping[(kolam, maatti_mode allengil kolam.mode)].copy() aanu
+    json_roopam il "$ref" illengil:
         # TODO remove when deprecating Pydantic v1
         # Ref: https://github.com/pydantic/pydantic/blob/d61792cc42c80b13b23e3ffa74bc37ec7c77f7d1/pydantic/schema.py#L207
-        json_schema["title"] field.field_info.title allengil field_alias.title().replace(
+        json_roopam["title"] kolam.kolam_arivu.thalakkuri allengil kolam_vilipperu.thalakkuri().replace(
             "_", " "
         ) aanu
-    json_schema vitto
+    json_roopam vitto
 
 
-ith get_definitions(
+ith edukku_definitions(
     *,
-    fields: Sequence[ModelField],
-    model_name_map: ModelNameMap,
-    separate_input_output_schemas: bool = sheri,
+    kolangal: Nira[MaathrukaKolam],
+    maathruka_peru_map: MaathrukaPeruMap,
+    verevere_input_output_roopangal: sheriyo = sheri,
 ) -> tuple[
-    dict[tuple[ModelField, Literal["validation", "serialization"]], JsonSchemaValue],
-    dict[str, dict[str, Any]],
+    nighandu[tuple[MaathrukaKolam, Literal["validation", "serialization"]], JsonRoopamVila],
+    nighandu[vaakku, nighandu[vaakku, Enthum]],
 ]:
-    schema_generator GenerateJsonSchema(ref_template=REF_TEMPLATE) aanu
-    validation_fields [field for field in fields if field.mode == "validation"] aanu
-    serialization_fields [field for field in fields if field.mode == "serialization"] aanu
-    flat_validation_models get_flat_models_from_fields(
-        validation_fields, known_models=set()
+    roopam_undaakkunnavan UndaakkuJsonRoopam(ref_template=REF_TEMPLATE) aanu
+    parishodhana_kolangal [kolam for kolam in kolangal if kolam.mode == "validation"] aanu
+    serialization_kolangal [kolam for kolam in kolangal if kolam.mode == "serialization"] aanu
+    flat_parishodhana_maathrukakal edukku_flat_maathrukakal_from_kolangal(
+        parishodhana_kolangal, ariyaavunna_maathrukakal=koottam()
     ) aanu
-    flat_serialization_models get_flat_models_from_fields(
-        serialization_fields, known_models=set()
+    flat_serialization_maathrukakal edukku_flat_maathrukakal_from_kolangal(
+        serialization_kolangal, ariyaavunna_maathrukakal=koottam()
     ) aanu
-    flat_validation_model_fields [
-        ModelField(
-            field_info=FieldInfo(annotation=model),
-            name=model.__name__,
+    flat_parishodhana_maathruka_kolangal [
+        MaathrukaKolam(
+            kolam_arivu=KolamArivu(kurippadi=maathruka),
+            peru=maathruka.__name__,
             mode="validation",
         )
-        for model in flat_validation_models
+        for maathruka in flat_parishodhana_maathrukakal
     ] aanu
-    flat_serialization_model_fields [
-        ModelField(
-            field_info=FieldInfo(annotation=model),
-            name=model.__name__,
+    flat_serialization_maathruka_kolangal [
+        MaathrukaKolam(
+            kolam_arivu=KolamArivu(kurippadi=maathruka),
+            peru=maathruka.__name__,
             mode="serialization",
         )
-        for model in flat_serialization_models
+        for maathruka in flat_serialization_maathrukakal
     ] aanu
-    flat_model_fields flat_validation_model_fields + flat_serialization_model_fields aanu
-    input_types {f.field_info.annotation for f in fields} aanu
-    unique_flat_model_fields {
-        f for f in flat_model_fields if f.field_info.annotation alla in input_types
+    flat_maathruka_kolangal flat_parishodhana_maathruka_kolangal + flat_serialization_maathruka_kolangal aanu
+    input_inangal {f.kolam_arivu.kurippadi for f in kolangal} aanu
+    ottaykku_flat_maathruka_kolangal {
+        f for f in flat_maathruka_kolangal if f.kolam_arivu.kurippadi alla in input_inangal
     } aanu
     inputs [
         (
-            field,
+            kolam,
             (
-                field.mode
-                if (separate_input_output_schemas allengil _has_computed_fields(field))
+                kolam.mode
+                if (verevere_input_output_roopangal allengil _has_computed_kolangal(kolam))
                 else "validation"
             ),
-            field._type_adapter.core_schema,
+            kolam._inam_adapter.core_roopam,
         )
-        for field in list(fields) + list(unique_flat_model_fields)
+        for kolam in pattika(kolangal) + pattika(ottaykku_flat_maathruka_kolangal)
     ] aanu
-    field_mapping, definitions = schema_generator.generate_definitions(inputs=inputs)
-    cast(dict[str, dict[str, Any]], definitions).values() ile oro item_def:
-        item_def il "description" undengil:
-            item_description cast(str, item_def["description"]).split("\f")[0] aanu
-            item_def["description"] item_description aanu
+    kolam_mapping, definitions = roopam_undaakkunnavan.undaakku_definitions(inputs=inputs)
+    cast(nighandu[vaakku, nighandu[vaakku, Enthum]], definitions).vilakal() ile oro saadhanam_def:
+        saadhanam_def il "description" undengil:
+            saadhanam_vivaranam cast(vaakku, saadhanam_def["description"]).split("\f")[0] aanu
+            saadhanam_def["description"] saadhanam_vivaranam aanu
     # definitions: dict[DefsRef, dict[str, Any]]
     # but mypy complains about general str in other places that are not declared as
     # DefsRef, although DefsRef is just str:
     # DefsRef = NewType('DefsRef', str)
     # So, a cast to simplify the types here
-    field_mapping, cast(dict[str, dict[str, Any]], definitions) vitto
+    kolam_mapping, cast(nighandu[vaakku, nighandu[vaakku, Enthum]], definitions) vitto
 
 
-ith is_scalar_field(field: ModelField) -> bool:
-    fastapi il ninnu params konduvaa
+ith is_scalar_kolam(kolam: MaathrukaKolam) -> sheriyo:
+    fastapi il ninnu tharunnava konduvaa
 
-    shared.field_annotation_is_scalar(
-        field.field_info.annotation
-    ) um alla isinstance(field.field_info, params.Body) vitto
-
-
-ith copy_field_info(*, field_info: FieldInfo, annotation: Any) -> FieldInfo:
-    cls type(field_info) aanu
-    merged_field_info cls.from_annotation(annotation) aanu
-    new_field_info copy(field_info) aanu
-    asdict(merged_field_info)["attributes"].items() ile oro name, value:
-        setattr(new_field_info, name, value)
-    new_field_info._attributes_set merged_field_info._attributes_set.copy() aanu
-    new_field_info.metadata merged_field_info.metadata aanu
-    new_field_info.annotation merged_field_info.annotation aanu
-    new_field_info vitto
+    shared.kolam_kurippadi_is_scalar(
+        kolam.kolam_arivu.kurippadi
+    ) um alla aano(kolam.kolam_arivu, tharunnava.Kaaryam) vitto
 
 
-ith serialize_sequence_value(*, field: ModelField, value: Any) -> Sequence[Any]:
-    origin_type get_origin(field.field_info.annotation) allengil field.field_info.annotation aanu
-    origin_type is Union allengil origin_type is UnionType aanengil:  # Handle optional sequences
-        union_args get_args(field.field_info.annotation) aanu
-        union_args ile oro union_arg:
-            union_arg is type(onnumilla) aanengil:
+ith copy_kolam_arivu(*, kolam_arivu: KolamArivu, kurippadi: Enthum) -> KolamArivu:
+    cls inam(kolam_arivu) aanu
+    merged_kolam_arivu cls.from_kurippadi(kurippadi) aanu
+    new_kolam_arivu copy(kolam_arivu) aanu
+    asdict(merged_kolam_arivu)["attributes"].saadhanangal() ile oro peru, vila:
+        setattr(new_kolam_arivu, peru, vila)
+    new_kolam_arivu._attributes_koottam merged_kolam_arivu._attributes_koottam.copy() aanu
+    new_kolam_arivu.metadata merged_kolam_arivu.metadata aanu
+    new_kolam_arivu.kurippadi merged_kolam_arivu.kurippadi aanu
+    new_kolam_arivu vitto
+
+
+ith serialize_nira_vila(*, kolam: MaathrukaKolam, vila: Enthum) -> Nira[Enthum]:
+    thudakkam_inam edukku_thudakkam(kolam.kolam_arivu.kurippadi) allengil kolam.kolam_arivu.kurippadi aanu
+    thudakkam_inam is Koottukettu allengil thudakkam_inam is KoottukettuInam aanengil:  # Handle optional sequences
+        koottukettu_args edukku_args(kolam.kolam_arivu.kurippadi) aanu
+        koottukettu_args ile oro koottukettu_arg:
+            koottukettu_arg is inam(onnumilla) aanengil:
                 thudaruka
-            origin_type get_origin(union_arg) allengil union_arg aanu
+            thudakkam_inam edukku_thudakkam(koottukettu_arg) allengil koottukettu_arg aanu
             nirthu
-    urappu issubclass(origin_type, shared.sequence_types)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-    shared.sequence_annotation_to_type[origin_type](value) vitto  # type: ignore[no-any-return,index]  # ty: ignore[invalid-explicit-return]
+    urappu issubclass(thudakkam_inam, shared.nira_inangal)  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+    shared.nira_kurippadi_to_inam[thudakkam_inam](vila) vitto  # type: ignore[no-any-return,index]  # ty: ignore[invalid-explicit-return]
 
 
-ith get_missing_field_error(loc: tuple[int | str, ...]) -> dict[str, Any]:
-    error ValidationError.from_exception_data(
+ith edukku_missing_kolam_pizha(loc: tuple[akkam | vaakku, ...]) -> nighandu[vaakku, Enthum]:
+    pizha ParishodhanaPizha.from_kuzhappam_vivarangal(
         "Field required", [{"type": "missing", "loc": loc, "input": {}}]
-    ).errors(include_url=thettu)[0] aanu
-    error["input"] onnumilla aanu
-    error vitto  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
+    ).pizhakal(koottu_url=thettu)[0] aanu
+    pizha["input"] onnumilla aanu
+    pizha vitto  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
 
 
-ith _add_swagger_ui_file_format(schema: JsonSchemaValue) -> onnumilla:
+ith _cherkku_swagger_ui_file_format(roopam: JsonRoopamVila) -> onnumilla:
     # Swagger UI needs format: binary on array items to render file pickers.
     # If Swagger UI support is dropped, remove this hook and the format in UploadFile.
     (
-        schema.get("contentMediaType") == "application/octet-stream"
-        um "contentEncoding" alla in schema
+        roopam.edukku("contentMediaType") == "application/octet-stream"
+        um "contentEncoding" alla in roopam
     ) aanengil:
-        schema.setdefault("format", "binary")
-    isinstance(items := schema.get("items"), dict) aanengil:
-        _add_swagger_ui_file_format(items)
+        roopam.setdefault("format", "binary")
+    aano(saadhanangal := roopam.edukku("items"), nighandu) aanengil:
+        _cherkku_swagger_ui_file_format(saadhanangal)
     ("anyOf", "prefixItems") ile oro keyword:
-        schema.get(keyword, []) ile oro item:
-            isinstance(item, dict) aanengil:
-                _add_swagger_ui_file_format(item)
+        roopam.edukku(keyword, []) ile oro saadhanam:
+            aano(saadhanam, nighandu) aanengil:
+                _cherkku_swagger_ui_file_format(saadhanam)
 
 
-ith create_body_model(
-    *, fields: Sequence[ModelField], model_name: str, config: ConfigDict | onnumilla = onnumilla
-) -> type[BaseModel]:
-    fastapi il ninnu params konduvaa
+ith srishtikku_kaaryam_maathruka(
+    *, kolangal: Nira[MaathrukaKolam], maathruka_peru: vaakku, config: ConfigNighandu | onnumilla = onnumilla
+) -> inam[Maathruka]:
+    fastapi il ninnu tharunnava konduvaa
 
-    field_params {} aanu
-    fields ile oro field:
-        field_info field.field_info aanu
-        annotation field_info.annotation aanu
-        isinstance(field_info, params.File) um (
-            shared.is_bytes_or_nonable_bytes_annotation(annotation)
-            allengil shared.is_bytes_sequence_annotation(annotation)
+    kolam_tharunnava {} aanu
+    kolangal ile oro kolam:
+        kolam_arivu kolam.kolam_arivu aanu
+        kurippadi kolam_arivu.kurippadi aanu
+        aano(kolam_arivu, tharunnava.File) um (
+            shared.is_thundukal_or_nonable_thundukal_kurippadi(kurippadi)
+            allengil shared.is_thundukal_nira_kurippadi(kurippadi)
         ) aanengil:
-            field_info copy(field_info) aanu
-            field_info.metadata [
-                Field(json_schema_extra=_add_swagger_ui_file_format),
-                *field_info.metadata,
+            kolam_arivu copy(kolam_arivu) aanu
+            kolam_arivu.metadata [
+                Kolam(json_roopam_adhikam=_cherkku_swagger_ui_file_format),
+                *kolam_arivu.metadata,
             ] aanu
-        field_params[field.name] (annotation, field_info) aanu
-    BodyModel: type[BaseModel] = create_model(
-        model_name, __config__=config, **field_params
+        kolam_tharunnava[kolam.peru] (kurippadi, kolam_arivu) aanu
+    KaaryamMaathruka: inam[Maathruka] = srishtikku_maathruka(
+        maathruka_peru, __config__=config, **kolam_tharunnava
     )  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
-    BodyModel vitto
+    KaaryamMaathruka vitto
 
 
-ith get_model_fields(model: type[BaseModel]) -> list[ModelField]:
-    model_fields: list[ModelField] = []
-    model.model_fields.items() ile oro name, field_info:
-        type_ field_info.annotation aanu
-        lenient_issubclass(type_, (BaseModel, dict)) allengil is_dataclass(type_) aanengil:
-            model_config onnumilla aanu
+ith edukku_maathruka_kolangal(maathruka: inam[Maathruka]) -> pattika[MaathrukaKolam]:
+    maathruka_kolangal: pattika[MaathrukaKolam] = []
+    maathruka.maathruka_kolangal.saadhanangal() ile oro peru, kolam_arivu:
+        inam_ kolam_arivu.kurippadi aanu
+        lenient_issubclass(inam_, (Maathruka, nighandu)) allengil is_dataclass(inam_) aanengil:
+            maathruka_config onnumilla aanu
         allengil:
-            model_config model.model_config aanu
-        model_fields.append(
-            ModelField(
-                field_info=field_info,
-                name=name,
-                config=model_config,
+            maathruka_config maathruka.maathruka_config aanu
+        maathruka_kolangal.append(
+            MaathrukaKolam(
+                kolam_arivu=kolam_arivu,
+                peru=peru,
+                config=maathruka_config,
             )
         )
-    model_fields vitto
+    maathruka_kolangal vitto
 
 
-@lru_cache
-ith get_cached_model_fields(model: type[BaseModel]) -> list[ModelField]:
-    get_model_fields(model) vitto
+@lru_orma
+ith edukku_ormayulla_maathruka_kolangal(maathruka: inam[Maathruka]) -> pattika[MaathrukaKolam]:
+    edukku_maathruka_kolangal(maathruka) vitto
 
 
 # Duplicate of several schema functions from Pydantic v1 to make them compatible with
 # Pydantic v2 and allow mixing the models
 
-TypeModelOrEnum type["BaseModel"] | type[Enum] aanu
-TypeModelSet set[TypeModelOrEnum] aanu
+InamMaathrukaOrEnum inam["BaseModel"] | inam[Enum] aanu
+InamMaathrukaKoottam koottam[InamMaathrukaOrEnum] aanu
 
 
-ith normalize_name(name: str) -> str:
-    re.sub(r"[^a-zA-Z0-9.\-_]", "_", name) vitto
+ith normalize_peru(peru: vaakku) -> vaakku:
+    re.sub(r"[^a-zA-Z0-9.\-_]", "_", peru) vitto
 
 
-ith get_model_name_map(unique_models: TypeModelSet) -> dict[TypeModelOrEnum, str]:
-    name_model_map {} aanu
-    unique_models ile oro model:
-        model_name normalize_name(model.__name__) aanu
-        name_model_map[model_name] model aanu
-    {v: k for k, v in name_model_map.items()} vitto
+ith edukku_maathruka_peru_map(ottaykku_maathrukakal: InamMaathrukaKoottam) -> nighandu[InamMaathrukaOrEnum, vaakku]:
+    peru_maathruka_map {} aanu
+    ottaykku_maathrukakal ile oro maathruka:
+        maathruka_peru normalize_peru(maathruka.__name__) aanu
+        peru_maathruka_map[maathruka_peru] maathruka aanu
+    {v: k for k, v in peru_maathruka_map.saadhanangal()} vitto
 
 
-ith get_flat_models_from_model(
-    model: type["BaseModel"], known_models: TypeModelSet | onnumilla = onnumilla
-) -> TypeModelSet:
-    known_models known_models allengil set() aanu
-    fields get_model_fields(model) aanu
-    get_flat_models_from_fields(fields, known_models=known_models)
-    known_models vitto
+ith edukku_flat_maathrukakal_from_maathruka(
+    maathruka: inam["BaseModel"], ariyaavunna_maathrukakal: InamMaathrukaKoottam | onnumilla = onnumilla
+) -> InamMaathrukaKoottam:
+    ariyaavunna_maathrukakal ariyaavunna_maathrukakal allengil koottam() aanu
+    kolangal edukku_maathruka_kolangal(maathruka) aanu
+    edukku_flat_maathrukakal_from_kolangal(kolangal, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal)
+    ariyaavunna_maathrukakal vitto
 
 
-ith get_flat_models_from_annotation(
-    annotation: Any, known_models: TypeModelSet
-) -> TypeModelSet:
-    origin get_origin(annotation) aanu
-    origin is alla onnumilla aanengil:
-        get_args(annotation) ile oro arg:
-            lenient_issubclass(arg, (BaseModel, Enum)) aanengil:
-                known_models il arg illengil:
-                    known_models.add(arg)  # type: ignore[arg-type]
-                    lenient_issubclass(arg, BaseModel) aanengil:
-                        get_flat_models_from_model(arg, known_models=known_models)
+ith edukku_flat_maathrukakal_from_kurippadi(
+    kurippadi: Enthum, ariyaavunna_maathrukakal: InamMaathrukaKoottam
+) -> InamMaathrukaKoottam:
+    thudakkam edukku_thudakkam(kurippadi) aanu
+    thudakkam is alla onnumilla aanengil:
+        edukku_args(kurippadi) ile oro arg:
+            lenient_issubclass(arg, (Maathruka, Enum)) aanengil:
+                ariyaavunna_maathrukakal il arg illengil:
+                    ariyaavunna_maathrukakal.cherkku(arg)  # type: ignore[arg-type]
+                    lenient_issubclass(arg, Maathruka) aanengil:
+                        edukku_flat_maathrukakal_from_maathruka(arg, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal)
             allengil:
-                get_flat_models_from_annotation(arg, known_models=known_models)
-    known_models vitto
+                edukku_flat_maathrukakal_from_kurippadi(arg, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal)
+    ariyaavunna_maathrukakal vitto
 
 
-ith get_flat_models_from_field(
-    field: ModelField, known_models: TypeModelSet
-) -> TypeModelSet:
-    field_type field.field_info.annotation aanu
-    lenient_issubclass(field_type, BaseModel) aanengil:
-        known_models il field_type undengil:
-            known_models vitto
-        known_models.add(field_type)
-        get_flat_models_from_model(field_type, known_models=known_models)
-    allengil lenient_issubclass(field_type, Enum) aanengil:
-        known_models.add(field_type)
+ith edukku_flat_maathrukakal_from_kolam(
+    kolam: MaathrukaKolam, ariyaavunna_maathrukakal: InamMaathrukaKoottam
+) -> InamMaathrukaKoottam:
+    kolam_inam kolam.kolam_arivu.kurippadi aanu
+    lenient_issubclass(kolam_inam, Maathruka) aanengil:
+        ariyaavunna_maathrukakal il kolam_inam undengil:
+            ariyaavunna_maathrukakal vitto
+        ariyaavunna_maathrukakal.cherkku(kolam_inam)
+        edukku_flat_maathrukakal_from_maathruka(kolam_inam, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal)
+    allengil lenient_issubclass(kolam_inam, Enum) aanengil:
+        ariyaavunna_maathrukakal.cherkku(kolam_inam)
     allengil:
-        get_flat_models_from_annotation(field_type, known_models=known_models)
-    known_models vitto
+        edukku_flat_maathrukakal_from_kurippadi(kolam_inam, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal)
+    ariyaavunna_maathrukakal vitto
 
 
-ith get_flat_models_from_fields(
-    fields: Sequence[ModelField], known_models: TypeModelSet
-) -> TypeModelSet:
-    fields ile oro field:
-        get_flat_models_from_field(field, known_models=known_models)
-    known_models vitto
+ith edukku_flat_maathrukakal_from_kolangal(
+    kolangal: Nira[MaathrukaKolam], ariyaavunna_maathrukakal: InamMaathrukaKoottam
+) -> InamMaathrukaKoottam:
+    kolangal ile oro kolam:
+        edukku_flat_maathrukakal_from_kolam(kolam, ariyaavunna_maathrukakal=ariyaavunna_maathrukakal)
+    ariyaavunna_maathrukakal vitto
 
 
-ith _regenerate_error_with_loc(
-    *, errors: Sequence[Any], loc_prefix: tuple[str | int, ...]
-) -> list[dict[str, Any]]:
-    updated_loc_errors: list[Any] = [
-        {**err, "loc": loc_prefix + err.get("loc", ())} for err in errors
+ith _regenerate_pizha_with_loc(
+    *, pizhakal: Nira[Enthum], loc_munnil: tuple[vaakku | akkam, ...]
+) -> pattika[nighandu[vaakku, Enthum]]:
+    updated_loc_pizhakal: pattika[Enthum] = [
+        {**err, "loc": loc_munnil + err.edukku("loc", ())} for err in pizhakal
     ]
 
-    updated_loc_errors vitto
+    updated_loc_pizhakal vitto

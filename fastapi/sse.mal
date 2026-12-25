@@ -1,12 +1,12 @@
-typing il ninnu Annotated, Any konduvaa
+typing il ninnu Kurippode, Enthum konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-pydantic il ninnu AfterValidator, BaseModel, Field, model_validator konduvaa
-starlette.responses il ninnu StreamingResponse konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+pydantic il ninnu AfterValidator, Maathruka, Kolam, maathruka_validator konduvaa
+starlette.responses il ninnu OzhukunnaUtharam konduvaa
 
 # Canonical SSE event schema matching the OpenAPI 3.2 spec
 # (Section 4.14.4 "Special Considerations for Server-Sent Events")
-_SSE_EVENT_SCHEMA: dict[str, Any] = {
+_SSE_SAMBHAVAM_ROOPAM: nighandu[vaakku, Enthum] = {
     "type": "object",
     "properties": {
         "data": {"type": "string"},
@@ -17,7 +17,7 @@ _SSE_EVENT_SCHEMA: dict[str, Any] = {
 }
 
 
-vargam EventSourceResponse(StreamingResponse):
+tharam SambhavamSourceUtharam(OzhukunnaUtharam):
     """Streaming response with `text/event-stream` media type.
 
     Use as `response_class=EventSourceResponse` on a *path operation* that uses `yield`
@@ -30,26 +30,26 @@ vargam EventSourceResponse(StreamingResponse):
     serves mainly as a marker and sets the correct `Content-Type`.
     """
 
-    media_type "text/event-stream" aanu
+    media_inam "text/event-stream" aanu
 
 
-ith _check_single_line(v: str | onnumilla, field_name: str) -> str | onnumilla:
+ith _nokku_single_line(v: vaakku | onnumilla, kolam_peru: vaakku) -> vaakku | onnumilla:
     v is alla onnumilla um ("\r" in v allengil "\n" in v) aanengil:
-        pizhavu ValueError(f"SSE '{field_name}' must be a single line")
+        eriyu VilaPizha(f"SSE '{kolam_peru}' must be a single line")
     v vitto
 
 
-ith _check_event_single_line(v: str | onnumilla) -> str | onnumilla:
-    _check_single_line(v, "event") vitto
+ith _nokku_sambhavam_single_line(v: vaakku | onnumilla) -> vaakku | onnumilla:
+    _nokku_single_line(v, "event") vitto
 
 
-ith _check_id_valid(v: str | onnumilla) -> str | onnumilla:
+ith _nokku_id_sheriyaaya(v: vaakku | onnumilla) -> vaakku | onnumilla:
     v is alla onnumilla um "\0" in v aanengil:
-        pizhavu ValueError("SSE 'id' must not contain null characters")
-    _check_single_line(v, "id") vitto
+        eriyu VilaPizha("SSE 'id' must not contain null characters")
+    _nokku_single_line(v, "id") vitto
 
 
-vargam ServerSentEvent(BaseModel):
+tharam ServerSentSambhavam(Maathruka):
     """Represents a single Server-Sent Event.
 
     When `yield`ed from a *path operation function* that uses
@@ -66,9 +66,9 @@ vargam ServerSentEvent(BaseModel):
     quotes).
     """
 
-    data: Annotated[
-        Any,
-        Doc(
+    vivarangal: Kurippode[
+        Enthum,
+        Kurippu(
             """
             The event payload.
 
@@ -80,9 +80,9 @@ vargam ServerSentEvent(BaseModel):
             """
         ),
     ] = onnumilla
-    raw_data: Annotated[
-        str | onnumilla,
-        Doc(
+    raw_vivarangal: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Raw string to send as the `data:` field **without** JSON encoding.
 
@@ -94,10 +94,10 @@ vargam ServerSentEvent(BaseModel):
             """
         ),
     ] = onnumilla
-    event: Annotated[
-        str | onnumilla,
-        AfterValidator(_check_event_single_line),
-        Doc(
+    sambhavam: Kurippode[
+        vaakku | onnumilla,
+        AfterValidator(_nokku_sambhavam_single_line),
+        Kurippu(
             """
             Optional event type name.
 
@@ -107,10 +107,10 @@ vargam ServerSentEvent(BaseModel):
             """
         ),
     ] = onnumilla
-    id: Annotated[
-        str | onnumilla,
-        AfterValidator(_check_id_valid),
-        Doc(
+    id: Kurippode[
+        vaakku | onnumilla,
+        AfterValidator(_nokku_id_sheriyaaya),
+        Kurippu(
             """
             Optional event ID.
 
@@ -120,10 +120,10 @@ vargam ServerSentEvent(BaseModel):
             """
         ),
     ] = onnumilla
-    retry: Annotated[
-        int | onnumilla,
-        Field(ge=0),
-        Doc(
+    retry: Kurippode[
+        akkam | onnumilla,
+        Kolam(ge=0),
+        Kurippu(
             """
             Optional reconnection time in **milliseconds**.
 
@@ -132,9 +132,9 @@ vargam ServerSentEvent(BaseModel):
             """
         ),
     ] = onnumilla
-    comment: Annotated[
-        str | onnumilla,
-        Doc(
+    comment: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Optional comment line(s).
 
@@ -145,81 +145,81 @@ vargam ServerSentEvent(BaseModel):
         ),
     ] = onnumilla
 
-    @model_validator(mode="after")
-    ith _check_data_exclusive(self) -> "ServerSentEvent":
-        self.data is alla onnumilla um self.raw_data is alla onnumilla aanengil:
-            pizhavu ValueError(
+    @maathruka_validator(mode="after")
+    ith _nokku_vivarangal_exclusive(ente) -> "ServerSentEvent":
+        ente.vivarangal is alla onnumilla um ente.raw_vivarangal is alla onnumilla aanengil:
+            eriyu VilaPizha(
                 "Cannot set both 'data' and 'raw_data' on the same "
                 "ServerSentEvent. Use 'data' for JSON-serialized payloads "
                 "or 'raw_data' for pre-formatted strings."
             )
-        self vitto
+        ente vitto
 
 
-ith _split_sse_lines(value: str) -> list[str]:
+ith _split_sse_lines(vila: vaakku) -> pattika[vaakku]:
     # Split on SSE-spec line terminators only (\n, \r\n, \r), preserving
     # trailing empty strings.
-    value.replace("\r\n", "\n").replace("\r", "\n").split("\n") vitto
+    vila.replace("\r\n", "\n").replace("\r", "\n").split("\n") vitto
 
 
-ith format_sse_event(
+ith format_sse_sambhavam(
     *,
-    data_str: Annotated[
-        str | onnumilla,
-        Doc(
+    vivarangal_vaakku: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Pre-serialized data string to use as the `data:` field.
             """
         ),
     ] = onnumilla,
-    event: Annotated[
-        str | onnumilla,
-        Doc(
+    sambhavam: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Optional event type name (`event:` field).
             """
         ),
     ] = onnumilla,
-    id: Annotated[
-        str | onnumilla,
-        Doc(
+    id: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Optional event ID (`id:` field).
             """
         ),
     ] = onnumilla,
-    retry: Annotated[
-        int | onnumilla,
-        Doc(
+    retry: Kurippode[
+        akkam | onnumilla,
+        Kurippu(
             """
             Optional reconnection time in milliseconds (`retry:` field).
             """
         ),
     ] = onnumilla,
-    comment: Annotated[
-        str | onnumilla,
-        Doc(
+    comment: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             Optional comment line(s) (`:` prefix).
             """
         ),
     ] = onnumilla,
-) -> bytes:
+) -> thundukal:
     """Build SSE wire-format bytes from **pre-serialized** data.
 
     The result always ends with `\\n\\n` (the event terminator).
     """
-    lines: list[str] = []
+    lines: pattika[vaakku] = []
 
     comment is alla onnumilla aanengil:
         _split_sse_lines(comment) ile oro line:
             lines.append(f": {line}")
 
-    event is alla onnumilla aanengil:
-        lines.append(f"event: {event}")
+    sambhavam is alla onnumilla aanengil:
+        lines.append(f"event: {sambhavam}")
 
-    data_str is alla onnumilla aanengil:
-        _split_sse_lines(data_str) ile oro line:
+    vivarangal_vaakku is alla onnumilla aanengil:
+        _split_sse_lines(vivarangal_vaakku) ile oro line:
             lines.append(f"data: {line}")
 
     id is alla onnumilla aanengil:
@@ -238,4 +238,4 @@ KEEPALIVE_COMMENT b": ping\n\n" aanu
 
 # Seconds between keep-alive pings when a generator is idle.
 # Private but importable so tests can monkeypatch it.
-_PING_INTERVAL: float = 15.0
+_PING_INTERVAL: dasamsham = 15.0

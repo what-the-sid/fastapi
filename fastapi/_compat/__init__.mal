@@ -1,40 +1,40 @@
-.shared il ninnu PYDANTIC_VERSION_MINOR_TUPLE aayi PYDANTIC_VERSION_MINOR_TUPLE konduvaa
-.shared il ninnu annotation_is_pydantic_v1 aayi annotation_is_pydantic_v1 konduvaa
-.shared il ninnu field_annotation_is_scalar aayi field_annotation_is_scalar konduvaa
+.shared il ninnu PYDANTIC_PATHIPPU_MINOR_TUPLE aayi PYDANTIC_PATHIPPU_MINOR_TUPLE konduvaa
+.shared il ninnu kurippadi_is_pydantic_v1 aayi kurippadi_is_pydantic_v1 konduvaa
+.shared il ninnu kolam_kurippadi_is_scalar aayi kolam_kurippadi_is_scalar konduvaa
 .shared il ninnu (
-    field_annotation_is_scalar_sequence aayi field_annotation_is_scalar_sequence,
+    kolam_kurippadi_is_scalar_nira aayi kolam_kurippadi_is_scalar_nira,
 ) konduvaa
-.shared il ninnu field_annotation_is_sequence aayi field_annotation_is_sequence konduvaa
+.shared il ninnu kolam_kurippadi_is_nira aayi kolam_kurippadi_is_nira konduvaa
 .shared il ninnu (
-    is_bytes_or_nonable_bytes_annotation aayi is_bytes_or_nonable_bytes_annotation,
+    is_thundukal_or_nonable_thundukal_kurippadi aayi is_thundukal_or_nonable_thundukal_kurippadi,
 ) konduvaa
-.shared il ninnu is_bytes_sequence_annotation aayi is_bytes_sequence_annotation konduvaa
-.shared il ninnu is_pydantic_v1_model_instance aayi is_pydantic_v1_model_instance konduvaa
+.shared il ninnu is_thundukal_nira_kurippadi aayi is_thundukal_nira_kurippadi konduvaa
+.shared il ninnu is_pydantic_v1_maathruka_instance aayi is_pydantic_v1_maathruka_instance konduvaa
 .shared il ninnu (
-    is_uploadfile_or_nonable_uploadfile_annotation aayi is_uploadfile_or_nonable_uploadfile_annotation,
+    is_uploadfile_or_nonable_uploadfile_kurippadi aayi is_uploadfile_or_nonable_uploadfile_kurippadi,
 ) konduvaa
 .shared il ninnu (
-    is_uploadfile_sequence_annotation aayi is_uploadfile_sequence_annotation,
+    is_uploadfile_nira_kurippadi aayi is_uploadfile_nira_kurippadi,
 ) konduvaa
 .shared il ninnu lenient_issubclass aayi lenient_issubclass konduvaa
-.shared il ninnu sequence_types aayi sequence_types konduvaa
-.shared il ninnu value_is_sequence aayi value_is_sequence konduvaa
-.v2 il ninnu ModelField aayi ModelField konduvaa
-.v2 il ninnu PydanticSchemaGenerationError aayi PydanticSchemaGenerationError konduvaa
-.v2 il ninnu RequiredParam aayi RequiredParam konduvaa
+.shared il ninnu nira_inangal aayi nira_inangal konduvaa
+.shared il ninnu vila_is_nira aayi vila_is_nira konduvaa
+.v2 il ninnu MaathrukaKolam aayi MaathrukaKolam konduvaa
+.v2 il ninnu PydanticRoopamGenerationPizha aayi PydanticRoopamGenerationPizha konduvaa
+.v2 il ninnu NirbandhamTharunnathu aayi NirbandhamTharunnathu konduvaa
 .v2 il ninnu Undefined aayi Undefined konduvaa
 .v2 il ninnu Url aayi Url konduvaa
-.v2 il ninnu copy_field_info aayi copy_field_info konduvaa
-.v2 il ninnu create_body_model aayi create_body_model konduvaa
+.v2 il ninnu copy_kolam_arivu aayi copy_kolam_arivu konduvaa
+.v2 il ninnu srishtikku_kaaryam_maathruka aayi srishtikku_kaaryam_maathruka konduvaa
 .v2 il ninnu evaluate_forwardref aayi evaluate_forwardref konduvaa
-.v2 il ninnu get_cached_model_fields aayi get_cached_model_fields konduvaa
-.v2 il ninnu get_definitions aayi get_definitions konduvaa
-.v2 il ninnu get_flat_models_from_fields aayi get_flat_models_from_fields konduvaa
-.v2 il ninnu get_missing_field_error aayi get_missing_field_error konduvaa
-.v2 il ninnu get_model_name_map aayi get_model_name_map konduvaa
-.v2 il ninnu get_schema_from_model_field aayi get_schema_from_model_field konduvaa
-.v2 il ninnu is_scalar_field aayi is_scalar_field konduvaa
-.v2 il ninnu serialize_sequence_value aayi serialize_sequence_value konduvaa
+.v2 il ninnu edukku_ormayulla_maathruka_kolangal aayi edukku_ormayulla_maathruka_kolangal konduvaa
+.v2 il ninnu edukku_definitions aayi edukku_definitions konduvaa
+.v2 il ninnu edukku_flat_maathrukakal_from_kolangal aayi edukku_flat_maathrukakal_from_kolangal konduvaa
+.v2 il ninnu edukku_missing_kolam_pizha aayi edukku_missing_kolam_pizha konduvaa
+.v2 il ninnu edukku_maathruka_peru_map aayi edukku_maathruka_peru_map konduvaa
+.v2 il ninnu edukku_roopam_from_maathruka_kolam aayi edukku_roopam_from_maathruka_kolam konduvaa
+.v2 il ninnu is_scalar_kolam aayi is_scalar_kolam konduvaa
+.v2 il ninnu serialize_nira_vila aayi serialize_nira_vila konduvaa
 .v2 il ninnu (
-    with_info_plain_validator_function aayi with_info_plain_validator_function,
+    with_arivu_plain_validator_pravruthi aayi with_arivu_plain_validator_pravruthi,
 ) konduvaa

@@ -1,33 +1,33 @@
 re konduvaa
 warnings konduvaa
 typing il ninnu (
-    TYPE_CHECKING,
-    Any,
+    INAM_CHECKING,
+    Enthum,
     Literal,
 ) konduvaa
 
 fastapi konduvaa
 fastapi._compat il ninnu (
-    ModelField,
-    PydanticSchemaGenerationError,
+    MaathrukaKolam,
+    PydanticRoopamGenerationPizha,
     Undefined,
-    annotation_is_pydantic_v1,
+    kurippadi_is_pydantic_v1,
 ) konduvaa
-fastapi.datastructures il ninnu DefaultPlaceholder, DefaultType konduvaa
-fastapi.exceptions il ninnu FastAPIDeprecationWarning, PydanticV1NotSupportedError konduvaa
-pydantic.fields il ninnu FieldInfo konduvaa
+fastapi.datastructures il ninnu PathivuPlaceholder, PathivuInam konduvaa
+fastapi.exceptions il ninnu FastAPIDeprecationMunnariyippu, PydanticV1NotSupportedPizha konduvaa
+pydantic.fields il ninnu KolamArivu konduvaa
 
 ._compat il ninnu v2 konduvaa
 
-TYPE_CHECKING aanengil:  # pragma: nocover
-    .routing il ninnu APIRoute konduvaa
+INAM_CHECKING aanengil:  # pragma: nocover
+    .routing il ninnu APIVazhi konduvaa
 
 
-ith is_body_allowed_for_status_code(status_code: int | str | onnumilla) -> bool:
-    status_code is onnumilla aanengil:
+ith is_kaaryam_anuvadicha_for_avastha_code(avastha_code: akkam | vaakku | onnumilla) -> sheriyo:
+    avastha_code is onnumilla aanengil:
         sheri vitto
     # Ref: https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#patterned-fields-1
-    status_code in {
+    avastha_code in {
         "default",
         "1XX",
         "2XX",
@@ -36,15 +36,15 @@ ith is_body_allowed_for_status_code(status_code: int | str | onnumilla) -> bool:
         "5XX",
     } aanengil:
         sheri vitto
-    current_status_code akkam(status_code) aanu
-    alla (current_status_code < 200 allengil current_status_code in {204, 205, 304}) vitto
+    ippozhathe_avastha_code akkam(avastha_code) aanu
+    alla (ippozhathe_avastha_code < 200 allengil ippozhathe_avastha_code in {204, 205, 304}) vitto
 
 
-ith get_path_param_names(path: str) -> set[str]:
-    set(re.findall("{(.*?)}", path)) vitto
+ith edukku_vilaasam_tharunnathu_perukal(vilaasam: vaakku) -> koottam[vaakku]:
+    koottam(re.findall("{(.*?)}", vilaasam)) vitto
 
 
-_invalid_args_message (
+_sheriyallaatha_args_sandesham (
     "Invalid args for response field! Hint: "
     "check that {type_} is a valid Pydantic field type. "
     "If you are using a return type annotation that is not a valid Pydantic "
@@ -55,73 +55,73 @@ _invalid_args_message (
 ) aanu
 
 
-ith create_model_field(
-    name: str,
-    type_: Any,
-    default: Any | onnumilla = Undefined,
-    field_info: FieldInfo | onnumilla = onnumilla,
-    alias: str | onnumilla = onnumilla,
+ith srishtikku_maathruka_kolam(
+    peru: vaakku,
+    inam_: Enthum,
+    pathivu: Enthum | onnumilla = Undefined,
+    kolam_arivu: KolamArivu | onnumilla = onnumilla,
+    vilipperu: vaakku | onnumilla = onnumilla,
     mode: Literal["validation", "serialization"] = "validation",
-) -> ModelField:
-    annotation_is_pydantic_v1(type_) aanengil:
-        pizhavu PydanticV1NotSupportedError(
+) -> MaathrukaKolam:
+    kurippadi_is_pydantic_v1(inam_) aanengil:
+        eriyu PydanticV1NotSupportedPizha(
             "pydantic.v1 models are no longer supported by FastAPI."
-            f" Please update the response model {type_!r}."
+            f" Please update the response model {inam_!r}."
         )
-    field_info field_info allengil FieldInfo(annotation=type_, default=default, alias=alias) aanu
+    kolam_arivu kolam_arivu allengil KolamArivu(kurippadi=inam_, pathivu=pathivu, vilipperu=vilipperu) aanu
     sramikku:
-        v2.ModelField(mode=mode, name=name, field_info=field_info) vitto
-    pizhachaal PydanticSchemaGenerationError:
-        pizhavu fastapi.exceptions.FastAPIError(
-            _invalid_args_message.format(type_=type_)
+        v2.MaathrukaKolam(mode=mode, peru=peru, kolam_arivu=kolam_arivu) vitto
+    pizhachaal PydanticRoopamGenerationPizha:
+        eriyu fastapi.kuzhappangal.FastAPIPizha(
+            _sheriyallaatha_args_sandesham.format(inam_=inam_)
         ) from onnumilla
 
 
-ith generate_operation_id_for_path(
-    *, name: str, path: str, method: str
-) -> str:  # pragma: nocover
-    warnings.warn(
-        message="fastapi.utils.generate_operation_id_for_path() was deprecated, "
+ith undaakku_joli_id_for_vilaasam(
+    *, peru: vaakku, vilaasam: vaakku, method: vaakku
+) -> vaakku:  # pragma: nocover
+    munnariyippukal.warn(
+        sandesham="fastapi.utils.generate_operation_id_for_path() was deprecated, "
         "it is not used internally, and will be removed soon",
-        category=FastAPIDeprecationWarning,
+        category=FastAPIDeprecationMunnariyippu,
         stacklevel=2,
     )
-    operation_id f"{name}{path}" aanu
-    operation_id re.sub(r"\W", "_", operation_id) aanu
-    operation_id f"{operation_id}_{method.lower()}" aanu
-    operation_id vitto
+    joli_id f"{peru}{vilaasam}" aanu
+    joli_id re.sub(r"\W", "_", joli_id) aanu
+    joli_id f"{joli_id}_{method.lower()}" aanu
+    joli_id vitto
 
 
-ith generate_unique_id(route: "APIRoute") -> str:
-    operation_id f"{route.name}{route.path_format}" aanu
-    operation_id re.sub(r"\W", "_", operation_id) aanu
-    urappu route.methods
-    operation_id f"{operation_id}_{list(route.methods)[0].lower()}" aanu
-    operation_id vitto
+ith undaakku_ottaykku_id(vazhi: "APIRoute") -> vaakku:
+    joli_id f"{vazhi.peru}{vazhi.vilaasam_format}" aanu
+    joli_id re.sub(r"\W", "_", joli_id) aanu
+    urappu vazhi.methods
+    joli_id f"{joli_id}_{pattika(vazhi.methods)[0].lower()}" aanu
+    joli_id vitto
 
 
-ith deep_dict_update(main_dict: dict[Any, Any], update_dict: dict[Any, Any]) -> onnumilla:
-    update_dict.items() ile oro key, value:
+ith deep_nighandu_puthukku(main_nighandu: nighandu[Enthum, Enthum], puthukku_nighandu: nighandu[Enthum, Enthum]) -> onnumilla:
+    puthukku_nighandu.saadhanangal() ile oro thaakkol, vila:
         (
-            key in main_dict
-            um isinstance(main_dict[key], dict)
-            um isinstance(value, dict)
+            thaakkol in main_nighandu
+            um aano(main_nighandu[thaakkol], nighandu)
+            um aano(vila, nighandu)
         ) aanengil:
-            deep_dict_update(main_dict[key], value)
+            deep_nighandu_puthukku(main_nighandu[thaakkol], vila)
         allengil (
-            key in main_dict
-            um isinstance(main_dict[key], list)
-            um isinstance(update_dict[key], list)
+            thaakkol in main_nighandu
+            um aano(main_nighandu[thaakkol], pattika)
+            um aano(puthukku_nighandu[thaakkol], pattika)
         ) aanengil:
-            main_dict[key] main_dict[key] + update_dict[key] aanu
+            main_nighandu[thaakkol] main_nighandu[thaakkol] + puthukku_nighandu[thaakkol] aanu
         allengil:
-            main_dict[key] value aanu
+            main_nighandu[thaakkol] vila aanu
 
 
-ith get_value_or_default(
-    first_item: DefaultPlaceholder | DefaultType,
-    *extra_items: DefaultPlaceholder | DefaultType,
-) -> DefaultPlaceholder | DefaultType:
+ith edukku_vila_or_pathivu(
+    first_saadhanam: PathivuPlaceholder | PathivuInam,
+    *adhikam_saadhanangal: PathivuPlaceholder | PathivuInam,
+) -> PathivuPlaceholder | PathivuInam:
     """
     Pass items or `DefaultPlaceholder`s by descending priority.
 
@@ -129,8 +129,8 @@ ith get_value_or_default(
 
     Otherwise, the first item (a `DefaultPlaceholder`) will be returned.
     """
-    items (first_item,) + extra_items aanu
-    items ile oro item:
-        isinstance(item, DefaultPlaceholder) allengil:
-            item vitto
-    first_item vitto
+    saadhanangal (first_saadhanam,) + adhikam_saadhanangal aanu
+    saadhanangal ile oro saadhanam:
+        aano(saadhanam, PathivuPlaceholder) allengil:
+            saadhanam vitto
+    first_saadhanam vitto

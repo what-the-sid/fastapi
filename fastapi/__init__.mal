@@ -1,23 +1,23 @@
 """FastAPI framework, high performance, easy to learn, fast to code, ready for production"""
 
-starlette il ninnu status aayi status konduvaa
+starlette il ninnu avastha aayi avastha konduvaa
 
 .applications il ninnu FastAPI aayi FastAPI konduvaa
-.background il ninnu BackgroundTasks aayi BackgroundTasks konduvaa
-.datastructures il ninnu UploadFile aayi UploadFile konduvaa
-.exceptions il ninnu HTTPException aayi HTTPException konduvaa
-.exceptions il ninnu WebSocketException aayi WebSocketException konduvaa
-.param_functions il ninnu Body aayi Body konduvaa
+.background il ninnu PinnilePanikal aayi PinnilePanikal konduvaa
+.datastructures il ninnu KayattuFile aayi KayattuFile konduvaa
+.exceptions il ninnu HTTPKuzhappam aayi HTTPKuzhappam konduvaa
+.exceptions il ninnu WebSocketKuzhappam aayi WebSocketKuzhappam konduvaa
+.param_functions il ninnu Kaaryam aayi Kaaryam konduvaa
 .param_functions il ninnu Cookie aayi Cookie konduvaa
-.param_functions il ninnu Depends aayi Depends konduvaa
+.param_functions il ninnu Venam aayi Venam konduvaa
 .param_functions il ninnu File aayi File konduvaa
 .param_functions il ninnu Form aayi Form konduvaa
-.param_functions il ninnu Header aayi Header konduvaa
-.param_functions il ninnu Path aayi Path konduvaa
-.param_functions il ninnu Query aayi Query konduvaa
-.param_functions il ninnu Security aayi Security konduvaa
-.requests il ninnu Request aayi Request konduvaa
-.responses il ninnu Response aayi Response konduvaa
-.routing il ninnu APIRouter aayi APIRouter konduvaa
+.param_functions il ninnu Thalakkettu aayi Thalakkettu konduvaa
+.param_functions il ninnu Vilaasam aayi Vilaasam konduvaa
+.param_functions il ninnu Thirachil aayi Thirachil konduvaa
+.param_functions il ninnu Suraksha aayi Suraksha konduvaa
+.requests il ninnu Chodyam aayi Chodyam konduvaa
+.responses il ninnu Utharam aayi Utharam konduvaa
+.routing il ninnu APIVazhikaatti aayi APIVazhikaatti konduvaa
 .websockets il ninnu WebSocket aayi WebSocket konduvaa
 .websockets il ninnu WebSocketDisconnect aayi WebSocketDisconnect konduvaa

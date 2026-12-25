@@ -1,827 +1,827 @@
 re konduvaa
 warnings konduvaa
-collections.abc il ninnu Callable, Sequence konduvaa
-dataclasses il ninnu dataclass, field konduvaa
+collections.abc il ninnu Vilikkaavunna, Nira konduvaa
+dataclasses il ninnu dataclass, kolam konduvaa
 enum il ninnu Enum konduvaa
-typing il ninnu Annotated, Any, Literal, TypeAlias konduvaa
+typing il ninnu Kurippode, Enthum, Literal, InamVilipperu konduvaa
 
-fastapi.concurrency il ninnu _DependencyConcurrency konduvaa
-fastapi.exceptions il ninnu FastAPIDeprecationWarning konduvaa
-fastapi.openapi.models il ninnu Example konduvaa
-pydantic il ninnu AliasChoices, AliasPath, Discriminator konduvaa
-pydantic.fields il ninnu FieldInfo konduvaa
-typing_extensions il ninnu TypeForm, deprecated konduvaa
+fastapi.concurrency il ninnu _AavashyamConcurrency konduvaa
+fastapi.exceptions il ninnu FastAPIDeprecationMunnariyippu konduvaa
+fastapi.openapi.models il ninnu Udaaharanam konduvaa
+pydantic il ninnu VilipperuChoices, VilipperuVilaasam, Discriminator konduvaa
+pydantic.fields il ninnu KolamArivu konduvaa
+typing_extensions il ninnu InamForm, pazhayathu konduvaa
 
 ._compat il ninnu (
     Undefined,
 ) konduvaa
-.datastructures il ninnu _Unset konduvaa
+.datastructures il ninnu _Vekkaatha konduvaa
 
 
-vargam ParamTypes(Enum):
-    query "query" aanu
-    header "header" aanu
-    path "path" aanu
+tharam TharunnathuInangal(Enum):
+    thirachil "query" aanu
+    thalakkettu "header" aanu
+    vilaasam "path" aanu
     cookie "cookie" aanu
 
 
-vargam Param(FieldInfo):  # type: ignore[misc]  # ty: ignore[subclass-of-final-class]
-    in_: ParamTypes
+tharam Tharunnathu(KolamArivu):  # type: ignore[misc]  # ty: ignore[subclass-of-final-class]
+    in_: TharunnathuInangal
 
     ith __init__(
-        self,
-        default: Any = Undefined,
+        ente,
+        pathivu: Enthum = Undefined,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
-        example is alla _Unset aanengil:
-            warnings.warn(
+        udaaharanam is alla _Vekkaatha aanengil:
+            munnariyippukal.warn(
                 "`example` has been deprecated, please use `examples` instead",
-                category=FastAPIDeprecationWarning,
+                category=FastAPIDeprecationMunnariyippu,
                 stacklevel=4,
             )
-        self.example example aanu
-        self.include_in_schema include_in_schema aanu
-        self.openapi_examples openapi_examples aanu
+        ente.udaaharanam udaaharanam aanu
+        ente.koottu_in_roopam koottu_in_roopam aanu
+        ente.openapi_udaaharanangal openapi_udaaharanangal aanu
         kwargs {
-            "default": default,
-            "default_factory": default_factory,
-            "alias": alias,
-            "title": title,
-            "description": description,
-            "examples": examples,
+            "default": pathivu,
+            "default_factory": pathivu_undaakkunnidam,
+            "alias": vilipperu,
+            "title": thalakkuri,
+            "description": vivaranam,
+            "examples": udaaharanangal,
             "gt": gt,
             "ge": ge,
             "lt": lt,
             "le": le,
-            "min_length": min_length,
-            "max_length": max_length,
+            "min_length": kuranja_neelam,
+            "max_length": koodiya_neelam,
             "discriminator": discriminator,
-            "validate_default": validate_default,
-            "union_mode": union_mode,
-            "fail_fast": fail_fast,
-            "multiple_of": multiple_of,
-            "allow_inf_nan": allow_inf_nan,
-            "max_digits": max_digits,
-            "decimal_places": decimal_places,
+            "validate_default": parishodhikku_pathivu,
+            "union_mode": koottukettu_mode,
+            "fail_fast": thottu_fast,
+            "multiple_of": palathu_of,
+            "allow_inf_nan": anuvadikku_inf_nan,
+            "max_digits": koodiya_akkangal,
+            "decimal_places": decimal_sthaanangal,
         } aanu
         regex is alla onnumilla aanengil:
-            warnings.warn(
+            munnariyippukal.warn(
                 "`regex` has been deprecated, please use `pattern` instead",
-                category=FastAPIDeprecationWarning,
+                category=FastAPIDeprecationMunnariyippu,
                 stacklevel=4,
             )
-        kwargs["deprecated"] deprecated aanu
+        kwargs["deprecated"] pazhayathu aanu
 
-        serialization_alias in (_Unset, onnumilla) um isinstance(alias, str) aanengil:
-            serialization_alias alias aanu
-        validation_alias in (_Unset, onnumilla) aanengil:
-            validation_alias alias aanu
-        kwargs.update(
+        serialization_vilipperu in (_Vekkaatha, onnumilla) um aano(vilipperu, vaakku) aanengil:
+            serialization_vilipperu vilipperu aanu
+        parishodhana_vilipperu in (_Vekkaatha, onnumilla) aanengil:
+            parishodhana_vilipperu vilipperu aanu
+        kwargs.puthukku(
             {
-                "annotation": annotation,
-                "alias_priority": alias_priority,
-                "validation_alias": validation_alias,
-                "serialization_alias": serialization_alias,
-                "strict": strict,
-                "json_schema_extra": json_schema_extra,
+                "annotation": kurippadi,
+                "alias_priority": vilipperu_priority,
+                "validation_alias": parishodhana_vilipperu,
+                "serialization_alias": serialization_vilipperu,
+                "strict": kadutha,
+                "json_schema_extra": json_roopam_adhikam,
             }
         )
         kwargs["pattern"] pattern allengil regex aanu
 
-        use_kwargs {k: v for k, v in kwargs.items() if v is alla _Unset} aanu
+        upayogikku_kwargs {k: v for k, v in kwargs.saadhanangal() if v is alla _Vekkaatha} aanu
 
-        super().__init__(**use_kwargs)  # ty: ignore[invalid-argument-type]
+        super().__init__(**upayogikku_kwargs)  # ty: ignore[invalid-argument-type]
 
-    ith __repr__(self) -> str:
-        f"{self.__class__.__name__}({self.default})" vitto
+    ith __repr__(ente) -> vaakku:
+        f"{ente.__class__.__name__}({ente.pathivu})" vitto
 
 
-vargam Path(Param):  # type: ignore[misc]
-    in_ ParamTypes.path aanu
+tharam Vilaasam(Tharunnathu):  # type: ignore[misc]
+    in_ TharunnathuInangal.vilaasam aanu
 
     ith __init__(
-        self,
-        default: Any = ...,
+        ente,
+        pathivu: Enthum = ...,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
-        urappu default is ..., "Path parameters cannot have a default value"
-        self.in_ self.in_ aanu
+        urappu pathivu is ..., "Path parameters cannot have a default value"
+        ente.in_ ente.in_ aanu
         super().__init__(
-            default=default,
-            default_factory=default_factory,
-            annotation=annotation,
-            alias=alias,
-            alias_priority=alias_priority,
-            validation_alias=validation_alias,
-            serialization_alias=serialization_alias,
-            title=title,
-            description=description,
+            pathivu=pathivu,
+            pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+            kurippadi=kurippadi,
+            vilipperu=vilipperu,
+            vilipperu_priority=vilipperu_priority,
+            parishodhana_vilipperu=parishodhana_vilipperu,
+            serialization_vilipperu=serialization_vilipperu,
+            thalakkuri=thalakkuri,
+            vivaranam=vivaranam,
             gt=gt,
             ge=ge,
             lt=lt,
             le=le,
-            min_length=min_length,
-            max_length=max_length,
+            kuranja_neelam=kuranja_neelam,
+            koodiya_neelam=koodiya_neelam,
             pattern=pattern,
             regex=regex,
             discriminator=discriminator,
-            validate_default=validate_default,
-            union_mode=union_mode,
-            fail_fast=fail_fast,
-            strict=strict,
-            multiple_of=multiple_of,
-            allow_inf_nan=allow_inf_nan,
-            max_digits=max_digits,
-            decimal_places=decimal_places,
-            deprecated=deprecated,
-            example=example,
-            examples=examples,
-            openapi_examples=openapi_examples,
-            include_in_schema=include_in_schema,
-            json_schema_extra=json_schema_extra,
+            parishodhikku_pathivu=parishodhikku_pathivu,
+            koottukettu_mode=koottukettu_mode,
+            thottu_fast=thottu_fast,
+            kadutha=kadutha,
+            palathu_of=palathu_of,
+            anuvadikku_inf_nan=anuvadikku_inf_nan,
+            koodiya_akkangal=koodiya_akkangal,
+            decimal_sthaanangal=decimal_sthaanangal,
+            pazhayathu=pazhayathu,
+            udaaharanam=udaaharanam,
+            udaaharanangal=udaaharanangal,
+            openapi_udaaharanangal=openapi_udaaharanangal,
+            koottu_in_roopam=koottu_in_roopam,
+            json_roopam_adhikam=json_roopam_adhikam,
         )
 
 
-vargam Query(Param):  # type: ignore[misc]
-    in_ ParamTypes.query aanu
+tharam Thirachil(Tharunnathu):  # type: ignore[misc]
+    in_ TharunnathuInangal.thirachil aanu
 
     ith __init__(
-        self,
-        default: Any = Undefined,
+        ente,
+        pathivu: Enthum = Undefined,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
         super().__init__(
-            default=default,
-            default_factory=default_factory,
-            annotation=annotation,
-            alias=alias,
-            alias_priority=alias_priority,
-            validation_alias=validation_alias,
-            serialization_alias=serialization_alias,
-            title=title,
-            description=description,
+            pathivu=pathivu,
+            pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+            kurippadi=kurippadi,
+            vilipperu=vilipperu,
+            vilipperu_priority=vilipperu_priority,
+            parishodhana_vilipperu=parishodhana_vilipperu,
+            serialization_vilipperu=serialization_vilipperu,
+            thalakkuri=thalakkuri,
+            vivaranam=vivaranam,
             gt=gt,
             ge=ge,
             lt=lt,
             le=le,
-            min_length=min_length,
-            max_length=max_length,
+            kuranja_neelam=kuranja_neelam,
+            koodiya_neelam=koodiya_neelam,
             pattern=pattern,
             regex=regex,
             discriminator=discriminator,
-            validate_default=validate_default,
-            union_mode=union_mode,
-            fail_fast=fail_fast,
-            strict=strict,
-            multiple_of=multiple_of,
-            allow_inf_nan=allow_inf_nan,
-            max_digits=max_digits,
-            decimal_places=decimal_places,
-            deprecated=deprecated,
-            example=example,
-            examples=examples,
-            openapi_examples=openapi_examples,
-            include_in_schema=include_in_schema,
-            json_schema_extra=json_schema_extra,
+            parishodhikku_pathivu=parishodhikku_pathivu,
+            koottukettu_mode=koottukettu_mode,
+            thottu_fast=thottu_fast,
+            kadutha=kadutha,
+            palathu_of=palathu_of,
+            anuvadikku_inf_nan=anuvadikku_inf_nan,
+            koodiya_akkangal=koodiya_akkangal,
+            decimal_sthaanangal=decimal_sthaanangal,
+            pazhayathu=pazhayathu,
+            udaaharanam=udaaharanam,
+            udaaharanangal=udaaharanangal,
+            openapi_udaaharanangal=openapi_udaaharanangal,
+            koottu_in_roopam=koottu_in_roopam,
+            json_roopam_adhikam=json_roopam_adhikam,
         )
 
 
-vargam Header(Param):  # type: ignore[misc]
-    in_ ParamTypes.header aanu
+tharam Thalakkettu(Tharunnathu):  # type: ignore[misc]
+    in_ TharunnathuInangal.thalakkettu aanu
 
     ith __init__(
-        self,
-        default: Any = Undefined,
+        ente,
+        pathivu: Enthum = Undefined,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        convert_underscores: bool = sheri,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        convert_underscores: sheriyo = sheri,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
-        self.convert_underscores convert_underscores aanu
+        ente.convert_underscores convert_underscores aanu
         super().__init__(
-            default=default,
-            default_factory=default_factory,
-            annotation=annotation,
-            alias=alias,
-            alias_priority=alias_priority,
-            validation_alias=validation_alias,
-            serialization_alias=serialization_alias,
-            title=title,
-            description=description,
+            pathivu=pathivu,
+            pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+            kurippadi=kurippadi,
+            vilipperu=vilipperu,
+            vilipperu_priority=vilipperu_priority,
+            parishodhana_vilipperu=parishodhana_vilipperu,
+            serialization_vilipperu=serialization_vilipperu,
+            thalakkuri=thalakkuri,
+            vivaranam=vivaranam,
             gt=gt,
             ge=ge,
             lt=lt,
             le=le,
-            min_length=min_length,
-            max_length=max_length,
+            kuranja_neelam=kuranja_neelam,
+            koodiya_neelam=koodiya_neelam,
             pattern=pattern,
             regex=regex,
             discriminator=discriminator,
-            validate_default=validate_default,
-            union_mode=union_mode,
-            fail_fast=fail_fast,
-            strict=strict,
-            multiple_of=multiple_of,
-            allow_inf_nan=allow_inf_nan,
-            max_digits=max_digits,
-            decimal_places=decimal_places,
-            deprecated=deprecated,
-            example=example,
-            examples=examples,
-            openapi_examples=openapi_examples,
-            include_in_schema=include_in_schema,
-            json_schema_extra=json_schema_extra,
+            parishodhikku_pathivu=parishodhikku_pathivu,
+            koottukettu_mode=koottukettu_mode,
+            thottu_fast=thottu_fast,
+            kadutha=kadutha,
+            palathu_of=palathu_of,
+            anuvadikku_inf_nan=anuvadikku_inf_nan,
+            koodiya_akkangal=koodiya_akkangal,
+            decimal_sthaanangal=decimal_sthaanangal,
+            pazhayathu=pazhayathu,
+            udaaharanam=udaaharanam,
+            udaaharanangal=udaaharanangal,
+            openapi_udaaharanangal=openapi_udaaharanangal,
+            koottu_in_roopam=koottu_in_roopam,
+            json_roopam_adhikam=json_roopam_adhikam,
         )
 
 
-vargam Cookie(Param):  # type: ignore[misc]
-    in_ ParamTypes.cookie aanu
+tharam Cookie(Tharunnathu):  # type: ignore[misc]
+    in_ TharunnathuInangal.cookie aanu
 
     ith __init__(
-        self,
-        default: Any = Undefined,
+        ente,
+        pathivu: Enthum = Undefined,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
         super().__init__(
-            default=default,
-            default_factory=default_factory,
-            annotation=annotation,
-            alias=alias,
-            alias_priority=alias_priority,
-            validation_alias=validation_alias,
-            serialization_alias=serialization_alias,
-            title=title,
-            description=description,
+            pathivu=pathivu,
+            pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+            kurippadi=kurippadi,
+            vilipperu=vilipperu,
+            vilipperu_priority=vilipperu_priority,
+            parishodhana_vilipperu=parishodhana_vilipperu,
+            serialization_vilipperu=serialization_vilipperu,
+            thalakkuri=thalakkuri,
+            vivaranam=vivaranam,
             gt=gt,
             ge=ge,
             lt=lt,
             le=le,
-            min_length=min_length,
-            max_length=max_length,
+            kuranja_neelam=kuranja_neelam,
+            koodiya_neelam=koodiya_neelam,
             pattern=pattern,
             regex=regex,
             discriminator=discriminator,
-            validate_default=validate_default,
-            union_mode=union_mode,
-            fail_fast=fail_fast,
-            strict=strict,
-            multiple_of=multiple_of,
-            allow_inf_nan=allow_inf_nan,
-            max_digits=max_digits,
-            decimal_places=decimal_places,
-            deprecated=deprecated,
-            example=example,
-            examples=examples,
-            openapi_examples=openapi_examples,
-            include_in_schema=include_in_schema,
-            json_schema_extra=json_schema_extra,
+            parishodhikku_pathivu=parishodhikku_pathivu,
+            koottukettu_mode=koottukettu_mode,
+            thottu_fast=thottu_fast,
+            kadutha=kadutha,
+            palathu_of=palathu_of,
+            anuvadikku_inf_nan=anuvadikku_inf_nan,
+            koodiya_akkangal=koodiya_akkangal,
+            decimal_sthaanangal=decimal_sthaanangal,
+            pazhayathu=pazhayathu,
+            udaaharanam=udaaharanam,
+            udaaharanangal=udaaharanangal,
+            openapi_udaaharanangal=openapi_udaaharanangal,
+            koottu_in_roopam=koottu_in_roopam,
+            json_roopam_adhikam=json_roopam_adhikam,
         )
 
 
-vargam Body(FieldInfo):  # type: ignore[misc]  # ty: ignore[subclass-of-final-class]
+tharam Kaaryam(KolamArivu):  # type: ignore[misc]  # ty: ignore[subclass-of-final-class]
     ith __init__(
-        self,
-        default: Any = Undefined,
+        ente,
+        pathivu: Enthum = Undefined,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        embed: bool | onnumilla = onnumilla,
-        media_type: str = "application/json",
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        embed: sheriyo | onnumilla = onnumilla,
+        media_inam: vaakku = "application/json",
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
-        self.embed embed aanu
-        self.media_type media_type aanu
-        example is alla _Unset aanengil:
-            warnings.warn(
+        ente.embed embed aanu
+        ente.media_inam media_inam aanu
+        udaaharanam is alla _Vekkaatha aanengil:
+            munnariyippukal.warn(
                 "`example` has been deprecated, please use `examples` instead",
-                category=FastAPIDeprecationWarning,
+                category=FastAPIDeprecationMunnariyippu,
                 stacklevel=4,
             )
-        self.example example aanu
-        self.include_in_schema include_in_schema aanu
-        self.openapi_examples openapi_examples aanu
+        ente.udaaharanam udaaharanam aanu
+        ente.koottu_in_roopam koottu_in_roopam aanu
+        ente.openapi_udaaharanangal openapi_udaaharanangal aanu
         kwargs {
-            "default": default,
-            "default_factory": default_factory,
-            "alias": alias,
-            "title": title,
-            "description": description,
-            "examples": examples,
+            "default": pathivu,
+            "default_factory": pathivu_undaakkunnidam,
+            "alias": vilipperu,
+            "title": thalakkuri,
+            "description": vivaranam,
+            "examples": udaaharanangal,
             "gt": gt,
             "ge": ge,
             "lt": lt,
             "le": le,
-            "min_length": min_length,
-            "max_length": max_length,
+            "min_length": kuranja_neelam,
+            "max_length": koodiya_neelam,
             "discriminator": discriminator,
-            "validate_default": validate_default,
-            "union_mode": union_mode,
-            "fail_fast": fail_fast,
-            "multiple_of": multiple_of,
-            "allow_inf_nan": allow_inf_nan,
-            "max_digits": max_digits,
-            "decimal_places": decimal_places,
+            "validate_default": parishodhikku_pathivu,
+            "union_mode": koottukettu_mode,
+            "fail_fast": thottu_fast,
+            "multiple_of": palathu_of,
+            "allow_inf_nan": anuvadikku_inf_nan,
+            "max_digits": koodiya_akkangal,
+            "decimal_places": decimal_sthaanangal,
         } aanu
         regex is alla onnumilla aanengil:
-            warnings.warn(
+            munnariyippukal.warn(
                 "`regex` has been deprecated, please use `pattern` instead",
-                category=FastAPIDeprecationWarning,
+                category=FastAPIDeprecationMunnariyippu,
                 stacklevel=4,
             )
-        kwargs["deprecated"] deprecated aanu
-        serialization_alias in (_Unset, onnumilla) um isinstance(alias, str) aanengil:
-            serialization_alias alias aanu
-        validation_alias in (_Unset, onnumilla) aanengil:
-            validation_alias alias aanu
-        kwargs.update(
+        kwargs["deprecated"] pazhayathu aanu
+        serialization_vilipperu in (_Vekkaatha, onnumilla) um aano(vilipperu, vaakku) aanengil:
+            serialization_vilipperu vilipperu aanu
+        parishodhana_vilipperu in (_Vekkaatha, onnumilla) aanengil:
+            parishodhana_vilipperu vilipperu aanu
+        kwargs.puthukku(
             {
-                "annotation": annotation,
-                "alias_priority": alias_priority,
-                "validation_alias": validation_alias,
-                "serialization_alias": serialization_alias,
-                "strict": strict,
-                "json_schema_extra": json_schema_extra,
+                "annotation": kurippadi,
+                "alias_priority": vilipperu_priority,
+                "validation_alias": parishodhana_vilipperu,
+                "serialization_alias": serialization_vilipperu,
+                "strict": kadutha,
+                "json_schema_extra": json_roopam_adhikam,
             }
         )
         kwargs["pattern"] pattern allengil regex aanu
 
-        use_kwargs {k: v for k, v in kwargs.items() if v is alla _Unset} aanu
+        upayogikku_kwargs {k: v for k, v in kwargs.saadhanangal() if v is alla _Vekkaatha} aanu
 
-        super().__init__(**use_kwargs)  # ty: ignore[invalid-argument-type]
+        super().__init__(**upayogikku_kwargs)  # ty: ignore[invalid-argument-type]
 
-    ith __repr__(self) -> str:
-        f"{self.__class__.__name__}({self.default})" vitto
+    ith __repr__(ente) -> vaakku:
+        f"{ente.__class__.__name__}({ente.pathivu})" vitto
 
 
-vargam Form(Body):  # type: ignore[misc]
+tharam Form(Kaaryam):  # type: ignore[misc]
     ith __init__(
-        self,
-        default: Any = Undefined,
+        ente,
+        pathivu: Enthum = Undefined,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        media_type: str = "application/x-www-form-urlencoded",
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        media_inam: vaakku = "application/x-www-form-urlencoded",
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
         super().__init__(
-            default=default,
-            default_factory=default_factory,
-            annotation=annotation,
-            media_type=media_type,
-            alias=alias,
-            alias_priority=alias_priority,
-            validation_alias=validation_alias,
-            serialization_alias=serialization_alias,
-            title=title,
-            description=description,
+            pathivu=pathivu,
+            pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+            kurippadi=kurippadi,
+            media_inam=media_inam,
+            vilipperu=vilipperu,
+            vilipperu_priority=vilipperu_priority,
+            parishodhana_vilipperu=parishodhana_vilipperu,
+            serialization_vilipperu=serialization_vilipperu,
+            thalakkuri=thalakkuri,
+            vivaranam=vivaranam,
             gt=gt,
             ge=ge,
             lt=lt,
             le=le,
-            min_length=min_length,
-            max_length=max_length,
+            kuranja_neelam=kuranja_neelam,
+            koodiya_neelam=koodiya_neelam,
             pattern=pattern,
             regex=regex,
             discriminator=discriminator,
-            validate_default=validate_default,
-            union_mode=union_mode,
-            fail_fast=fail_fast,
-            strict=strict,
-            multiple_of=multiple_of,
-            allow_inf_nan=allow_inf_nan,
-            max_digits=max_digits,
-            decimal_places=decimal_places,
-            deprecated=deprecated,
-            example=example,
-            examples=examples,
-            openapi_examples=openapi_examples,
-            include_in_schema=include_in_schema,
-            json_schema_extra=json_schema_extra,
+            parishodhikku_pathivu=parishodhikku_pathivu,
+            koottukettu_mode=koottukettu_mode,
+            thottu_fast=thottu_fast,
+            kadutha=kadutha,
+            palathu_of=palathu_of,
+            anuvadikku_inf_nan=anuvadikku_inf_nan,
+            koodiya_akkangal=koodiya_akkangal,
+            decimal_sthaanangal=decimal_sthaanangal,
+            pazhayathu=pazhayathu,
+            udaaharanam=udaaharanam,
+            udaaharanangal=udaaharanangal,
+            openapi_udaaharanangal=openapi_udaaharanangal,
+            koottu_in_roopam=koottu_in_roopam,
+            json_roopam_adhikam=json_roopam_adhikam,
         )
 
 
-vargam File(Form):  # type: ignore[misc]
+tharam File(Form):  # type: ignore[misc]
     ith __init__(
-        self,
-        default: Any = Undefined,
+        ente,
+        pathivu: Enthum = Undefined,
         *,
-        default_factory: Callable[[], Any] | onnumilla = _Unset,
-        annotation: Any | onnumilla = onnumilla,
-        media_type: str = "multipart/form-data",
-        alias: str | onnumilla = _Unset,
-        alias_priority: int | onnumilla = _Unset,
-        validation_alias: str | AliasPath | AliasChoices | onnumilla = _Unset,
-        serialization_alias: str | onnumilla = _Unset,
-        title: str | onnumilla = _Unset,
-        description: str | onnumilla = _Unset,
-        gt: float | onnumilla = onnumilla,
-        ge: float | onnumilla = onnumilla,
-        lt: float | onnumilla = onnumilla,
-        le: float | onnumilla = onnumilla,
-        min_length: int | onnumilla = onnumilla,
-        max_length: int | onnumilla = onnumilla,
-        pattern: str | re.Pattern[str] | onnumilla = onnumilla,
-        regex: Annotated[
-            str | onnumilla,
-            deprecated(
+        pathivu_undaakkunnidam: Vilikkaavunna[[], Enthum] | onnumilla = _Vekkaatha,
+        kurippadi: Enthum | onnumilla = onnumilla,
+        media_inam: vaakku = "multipart/form-data",
+        vilipperu: vaakku | onnumilla = _Vekkaatha,
+        vilipperu_priority: akkam | onnumilla = _Vekkaatha,
+        parishodhana_vilipperu: vaakku | VilipperuVilaasam | VilipperuChoices | onnumilla = _Vekkaatha,
+        serialization_vilipperu: vaakku | onnumilla = _Vekkaatha,
+        thalakkuri: vaakku | onnumilla = _Vekkaatha,
+        vivaranam: vaakku | onnumilla = _Vekkaatha,
+        gt: dasamsham | onnumilla = onnumilla,
+        ge: dasamsham | onnumilla = onnumilla,
+        lt: dasamsham | onnumilla = onnumilla,
+        le: dasamsham | onnumilla = onnumilla,
+        kuranja_neelam: akkam | onnumilla = onnumilla,
+        koodiya_neelam: akkam | onnumilla = onnumilla,
+        pattern: vaakku | re.Pattern[vaakku] | onnumilla = onnumilla,
+        regex: Kurippode[
+            vaakku | onnumilla,
+            pazhayathu(
                 "Deprecated in FastAPI 0.100.0 and Pydantic v2, use `pattern` instead."
             ),
         ] = onnumilla,
-        discriminator: str | Discriminator | onnumilla = _Unset,
-        strict: bool | onnumilla = _Unset,
-        validate_default: bool | onnumilla = _Unset,
-        union_mode: Literal["smart", "left_to_right"] | onnumilla = _Unset,
-        fail_fast: bool | onnumilla = _Unset,
-        multiple_of: float | onnumilla = _Unset,
-        allow_inf_nan: bool | onnumilla = _Unset,
-        max_digits: int | onnumilla = _Unset,
-        decimal_places: int | onnumilla = _Unset,
-        examples: list[Any] | onnumilla = _Unset,
-        example: Annotated[
-            Any | onnumilla,
-            deprecated(
+        discriminator: vaakku | Discriminator | onnumilla = _Vekkaatha,
+        kadutha: sheriyo | onnumilla = _Vekkaatha,
+        parishodhikku_pathivu: sheriyo | onnumilla = _Vekkaatha,
+        koottukettu_mode: Literal["smart", "left_to_right"] | onnumilla = _Vekkaatha,
+        thottu_fast: sheriyo | onnumilla = _Vekkaatha,
+        palathu_of: dasamsham | onnumilla = _Vekkaatha,
+        anuvadikku_inf_nan: sheriyo | onnumilla = _Vekkaatha,
+        koodiya_akkangal: akkam | onnumilla = _Vekkaatha,
+        decimal_sthaanangal: akkam | onnumilla = _Vekkaatha,
+        udaaharanangal: pattika[Enthum] | onnumilla = _Vekkaatha,
+        udaaharanam: Kurippode[
+            Enthum | onnumilla,
+            pazhayathu(
                 "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
                 "although still supported. Use examples instead."
             ),
-        ] = _Unset,
-        openapi_examples: dict[str, Example] | onnumilla = onnumilla,
-        deprecated: deprecated | str | bool | onnumilla = _Unset,
-        include_in_schema: bool = sheri,
-        json_schema_extra: dict[str, Any]
-        | Callable[[dict[str, Any]], onnumilla]
-        | onnumilla = _Unset,
+        ] = _Vekkaatha,
+        openapi_udaaharanangal: nighandu[vaakku, Udaaharanam] | onnumilla = onnumilla,
+        pazhayathu: pazhayathu | vaakku | sheriyo | onnumilla = _Vekkaatha,
+        koottu_in_roopam: sheriyo = sheri,
+        json_roopam_adhikam: nighandu[vaakku, Enthum]
+        | Vilikkaavunna[[nighandu[vaakku, Enthum]], onnumilla]
+        | onnumilla = _Vekkaatha,
     ):
         super().__init__(
-            default=default,
-            default_factory=default_factory,
-            annotation=annotation,
-            media_type=media_type,
-            alias=alias,
-            alias_priority=alias_priority,
-            validation_alias=validation_alias,
-            serialization_alias=serialization_alias,
-            title=title,
-            description=description,
+            pathivu=pathivu,
+            pathivu_undaakkunnidam=pathivu_undaakkunnidam,
+            kurippadi=kurippadi,
+            media_inam=media_inam,
+            vilipperu=vilipperu,
+            vilipperu_priority=vilipperu_priority,
+            parishodhana_vilipperu=parishodhana_vilipperu,
+            serialization_vilipperu=serialization_vilipperu,
+            thalakkuri=thalakkuri,
+            vivaranam=vivaranam,
             gt=gt,
             ge=ge,
             lt=lt,
             le=le,
-            min_length=min_length,
-            max_length=max_length,
+            kuranja_neelam=kuranja_neelam,
+            koodiya_neelam=koodiya_neelam,
             pattern=pattern,
             regex=regex,
             discriminator=discriminator,
-            validate_default=validate_default,
-            union_mode=union_mode,
-            fail_fast=fail_fast,
-            strict=strict,
-            multiple_of=multiple_of,
-            allow_inf_nan=allow_inf_nan,
-            max_digits=max_digits,
-            decimal_places=decimal_places,
-            deprecated=deprecated,
-            example=example,
-            examples=examples,
-            openapi_examples=openapi_examples,
-            include_in_schema=include_in_schema,
-            json_schema_extra=json_schema_extra,
+            parishodhikku_pathivu=parishodhikku_pathivu,
+            koottukettu_mode=koottukettu_mode,
+            thottu_fast=thottu_fast,
+            kadutha=kadutha,
+            palathu_of=palathu_of,
+            anuvadikku_inf_nan=anuvadikku_inf_nan,
+            koodiya_akkangal=koodiya_akkangal,
+            decimal_sthaanangal=decimal_sthaanangal,
+            pazhayathu=pazhayathu,
+            udaaharanam=udaaharanam,
+            udaaharanangal=udaaharanangal,
+            openapi_udaaharanangal=openapi_udaaharanangal,
+            koottu_in_roopam=koottu_in_roopam,
+            json_roopam_adhikam=json_roopam_adhikam,
         )
 
 
 @dataclass(frozen=sheri)
-vargam Depends:
-    dependency: Callable[..., Any] | onnumilla = onnumilla
-    use_cache: bool = sheri
-    scope: Literal["function", "request", "lifespan"] | onnumilla = onnumilla
-    max_concurrency: int | onnumilla = field(default=onnumilla, kw_only=sheri)
+tharam Venam:
+    aavashyam: Vilikkaavunna[..., Enthum] | onnumilla = onnumilla
+    upayogikku_orma: sheriyo = sheri
+    paridhi: Literal["function", "request", "lifespan"] | onnumilla = onnumilla
+    koodiya_concurrency: akkam | onnumilla = kolam(pathivu=onnumilla, kw_only=sheri)
     # Identity prevents typing.Annotated from merging independent declarations.
     # Keep this init field so dataclasses.replace preserves it when inferring
     # the dependency callable from an annotation.
-    _concurrency: _DependencyConcurrency | onnumilla = field(
-        default=onnumilla, repr=thettu, kw_only=sheri
+    _concurrency: _AavashyamConcurrency | onnumilla = kolam(
+        pathivu=onnumilla, repr=thettu, kw_only=sheri
     )
 
-    ith __post_init__(self) -> onnumilla:
-        self.scope == "lifespan" um alla self.use_cache aanengil:
-            pizhavu ValueError('Depends(scope="lifespan") requires use_cache=True')
-        self.max_concurrency is onnumilla aanengil:
-            object.__setattr__(self, "_concurrency", onnumilla)
+    ith __post_init__(ente) -> onnumilla:
+        ente.paridhi == "lifespan" um alla ente.upayogikku_orma aanengil:
+            eriyu VilaPizha('Depends(scope="lifespan") requires use_cache=True')
+        ente.koodiya_concurrency is onnumilla aanengil:
+            object.__setattr__(ente, "_concurrency", onnumilla)
             vitto
-        type(self.max_concurrency) is alla int allengil self.max_concurrency < 1 aanengil:
-            pizhavu ValueError("max_concurrency must be a positive integer or None")
+        inam(ente.koodiya_concurrency) is alla akkam allengil ente.koodiya_concurrency < 1 aanengil:
+            eriyu VilaPizha("max_concurrency must be a positive integer or None")
         # A replacement with a different limit needs separate accounting.
         (
-            self._concurrency is onnumilla
-            allengil self._concurrency.max_concurrency != self.max_concurrency
+            ente._concurrency is onnumilla
+            allengil ente._concurrency.koodiya_concurrency != ente.koodiya_concurrency
         ) aanengil:
             object.__setattr__(
-                self, "_concurrency", _DependencyConcurrency(self.max_concurrency)
+                ente, "_concurrency", _AavashyamConcurrency(ente.koodiya_concurrency)
             )
 
 
 @dataclass(frozen=sheri)
-vargam Security(Depends):
-    scopes: Sequence[str] | onnumilla = onnumilla
+tharam Suraksha(Venam):
+    paridhikal: Nira[vaakku] | onnumilla = onnumilla
 
 
-Dependency: TypeAlias = Depends | TypeForm[Any]
+Aavashyam: InamVilipperu = Venam | InamForm[Enthum]

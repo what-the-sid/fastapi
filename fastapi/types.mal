@@ -1,12 +1,12 @@
 types konduvaa
-collections.abc il ninnu Callable konduvaa
+collections.abc il ninnu Vilikkaavunna konduvaa
 enum il ninnu Enum konduvaa
-typing il ninnu Any, TypeVar, Union konduvaa
+typing il ninnu Enthum, InamVar, Koottukettu konduvaa
 
-pydantic il ninnu BaseModel konduvaa
+pydantic il ninnu Maathruka konduvaa
 pydantic.main il ninnu IncEx aayi IncEx konduvaa
 
-DecoratedCallable TypeVar("DecoratedCallable", bound=Callable[..., Any]) aanu
-UnionType getattr(types, "UnionType", Union) aanu
-ModelNameMap dict[type[BaseModel] | type[Enum], str] aanu
-DependencyCacheKey tuple[Callable[..., Any] | onnumilla, tuple[str, ...], str] aanu
+DecoratedVilikkaavunna InamVar("DecoratedCallable", bound=Vilikkaavunna[..., Enthum]) aanu
+KoottukettuInam getattr(inangal, "UnionType", Koottukettu) aanu
+MaathrukaPeruMap nighandu[inam[Maathruka] | inam[Enum], vaakku] aanu
+AavashyamOrmaThaakkol tuple[Vilikkaavunna[..., Enthum] | onnumilla, tuple[vaakku, ...], vaakku] aanu

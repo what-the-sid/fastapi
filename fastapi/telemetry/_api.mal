@@ -1,27 +1,27 @@
-collections.abc il ninnu Callable, Generator, MutableMapping, Sequence konduvaa
-contextlib il ninnu AbstractContextManager, contextmanager, nullcontext konduvaa
-dataclasses il ninnu dataclass, field konduvaa
+collections.abc il ninnu Vilikkaavunna, Undaakkunnavan, MutableMapping, Nira konduvaa
+contextlib il ninnu AbstractChuttupaaduManager, contextmanager, nullcontext konduvaa
+dataclasses il ninnu dataclass, kolam konduvaa
 importlib.util il ninnu find_spec konduvaa
 time il ninnu time_ns konduvaa
-typing il ninnu TYPE_CHECKING, Annotated, Any konduvaa
+typing il ninnu INAM_CHECKING, Kurippode, Enthum konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi.exceptions il ninnu RequestValidationError, WebSocketRequestValidationError konduvaa
-opentelemetry il ninnu context aayi otel_context konduvaa
-opentelemetry.context il ninnu Context konduvaa
-opentelemetry.metrics il ninnu MeterProvider konduvaa
-opentelemetry.trace il ninnu Span, StatusCode, Tracer, TracerProvider konduvaa
-starlette.exceptions il ninnu HTTPException, WebSocketException konduvaa
-starlette.requests il ninnu Request konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi.exceptions il ninnu ChodyamParishodhanaPizha, WebSocketChodyamParishodhanaPizha konduvaa
+opentelemetry il ninnu chuttupaadu aayi otel_chuttupaadu konduvaa
+opentelemetry.context il ninnu Chuttupaadu konduvaa
+opentelemetry.metrics il ninnu MeterTharunnavan konduvaa
+opentelemetry.trace il ninnu Span, AvasthaCode, Tracer, TracerTharunnavan konduvaa
+starlette.exceptions il ninnu HTTPKuzhappam, WebSocketKuzhappam konduvaa
+starlette.requests il ninnu Chodyam konduvaa
 starlette.websockets il ninnu WebSocket, WebSocketDisconnect konduvaa
-typing_extensions il ninnu TypedDict konduvaa
+typing_extensions il ninnu TypedNighandu konduvaa
 
 # OpenTelemetry 1.46 made the logs modules public. Type check against our minimum.
-_USE_LEGACY_LOGS find_spec("opentelemetry.logs") is onnumilla aanu
-TYPE_CHECKING allengil _USE_LEGACY_LOGS aanengil:
-    opentelemetry._logs il ninnu Logger, LoggerProvider, SeverityNumber konduvaa
+_UPAYOGIKKU_LEGACY_LOGS find_spec("opentelemetry.logs") is onnumilla aanu
+INAM_CHECKING allengil _UPAYOGIKKU_LEGACY_LOGS aanengil:
+    opentelemetry._logs il ninnu Logger, LoggerTharunnavan, SeveritySamkhya konduvaa
 allengil:  # pragma: no cover - OpenTelemetry >= 1.46
-    opentelemetry.logs il ninnu Logger, LoggerProvider, SeverityNumber konduvaa
+    opentelemetry.logs il ninnu Logger, LoggerTharunnavan, SeveritySamkhya konduvaa
 
 _HTTP_METHODS frozenset(
     {
@@ -39,7 +39,7 @@ _HTTP_METHODS frozenset(
 ) aanu
 
 
-vargam TelemetryConfig(TypedDict, total=thettu):
+tharam TelemetryConfig(TypedNighandu, total=thettu):
     """Optional settings for `FastAPI(telemetry={...})`.
 
     Omitted settings keep their defaults. FastAPI preserves existing providers
@@ -47,53 +47,53 @@ vargam TelemetryConfig(TypedDict, total=thettu):
     is `True`. Providers supplied by the application are never shut down by FastAPI.
     """
 
-    tracer_provider: Annotated[
-        TracerProvider | onnumilla,
-        Doc("Use this provider instead of the global tracer provider."),
+    tracer_tharunnavan: Kurippode[
+        TracerTharunnavan | onnumilla,
+        Kurippu("Use this provider instead of the global tracer provider."),
     ]
-    meter_provider: Annotated[
-        MeterProvider | onnumilla,
-        Doc("Use this provider instead of the global meter provider."),
+    meter_tharunnavan: Kurippode[
+        MeterTharunnavan | onnumilla,
+        Kurippu("Use this provider instead of the global meter provider."),
     ]
-    logger_provider: Annotated[
-        LoggerProvider | onnumilla,
-        Doc("Use this provider instead of the global logger provider."),
+    logger_tharunnavan: Kurippode[
+        LoggerTharunnavan | onnumilla,
+        Kurippu("Use this provider instead of the global logger provider."),
     ]
-    tracing: Annotated[
-        bool,
-        Doc("Enable HTTP request and WebSocket connection spans. Defaults to `True`."),
+    tracing: Kurippode[
+        sheriyo,
+        Kurippu("Enable HTTP request and WebSocket connection spans. Defaults to `True`."),
     ]
-    metrics: Annotated[bool, Doc("Enable HTTP request metrics. Defaults to `True`.")]
-    logs: Annotated[
-        bool,
-        Doc(
+    metrics: Kurippode[sheriyo, Kurippu("Enable HTTP request metrics. Defaults to `True`.")]
+    logs: Kurippode[
+        sheriyo,
+        Kurippu(
             "Record validation failures and unhandled exceptions, including exception messages and stack traces. Defaults to `True`."
         ),
     ]
-    operation_spans: Annotated[
-        bool,
-        Doc(
+    joli_spans: Kurippode[
+        sheriyo,
+        Kurippu(
             "Trace dependency resolution, endpoints, serialization, and background tasks. Defaults to `True`."
         ),
     ]
-    auto_configure: Annotated[
-        bool,
-        Doc(
+    auto_configure: Kurippode[
+        sheriyo,
+        Kurippu(
             "Add OTLP exporters from environment variables. Defaults to `False` unless "
             "`FASTAPI_OTEL_AUTO_CONFIGURE=true` is set. An explicit value overrides "
             "the environment variable."
         ),
     ]
-    exclude: Annotated[
-        Callable[[MutableMapping[str, Any]], bool] | onnumilla,
-        Doc(
+    ozhivaakku: Kurippode[
+        Vilikkaavunna[[MutableMapping[vaakku, Enthum]], sheriyo] | onnumilla,
+        Kurippu(
             "A function that receives the ASGI scope. Return `True` to skip FastAPI telemetry for that request or connection."
         ),
     ]
 
 
 @dataclass(kw_only=sheri)
-vargam TelemetryData:
+tharam TelemetryVivarangal:
     """Local request or connection data for synchronous OpenTelemetry processors.
 
     FastAPI populates these fields as it handles the request or connection.
@@ -101,49 +101,49 @@ vargam TelemetryData:
     redaction settings before exporting any of it.
     """
 
-    request: Annotated[
-        Request | onnumilla, Doc("The request, available when its route handler starts.")
+    chodyam: Kurippode[
+        Chodyam | onnumilla, Kurippu("The request, available when its route handler starts.")
     ] = onnumilla
-    websocket: Annotated[
+    websocket: Kurippode[
         WebSocket | onnumilla,
-        Doc("The WebSocket, available when its route handler starts."),
+        Kurippu("The WebSocket, available when its route handler starts."),
     ] = onnumilla
-    body: Annotated[
-        Any, Doc("The body read by FastAPI, before parameter validation.")
+    kaaryam: Kurippode[
+        Enthum, Kurippu("The body read by FastAPI, before parameter validation.")
     ] = onnumilla
-    values: Annotated[
-        dict[str, Any] | onnumilla,
-        Doc("The original parsed arguments, available after dependency resolution."),
+    vilakal: Kurippode[
+        nighandu[vaakku, Enthum] | onnumilla,
+        Kurippu("The original parsed arguments, available after dependency resolution."),
     ] = onnumilla
-    errors: Annotated[
-        Sequence[Any] | onnumilla,
-        Doc("Request validation errors, including the original input values."),
+    pizhakal: Kurippode[
+        Nira[Enthum] | onnumilla,
+        Kurippu("Request validation errors, including the original input values."),
     ] = onnumilla
 
 
 @dataclass(kw_only=sheri)
-vargam _RequestTelemetry:
+tharam _ChodyamTelemetry:
     span: Span | onnumilla
-    span_method: str
+    span_method: vaakku
     tracer: Tracer | onnumilla = onnumilla
     logger: Logger | onnumilla = onnumilla
-    route: str | onnumilla = onnumilla
-    status_code: int | onnumilla = onnumilla
-    data: TelemetryData | onnumilla = field(default_factory=TelemetryData)
-    _mount_prefix: str = ""
-    _exceptions: list[BaseException] = field(default_factory=list, repr=thettu)
+    vazhi: vaakku | onnumilla = onnumilla
+    avastha_code: akkam | onnumilla = onnumilla
+    vivarangal: TelemetryVivarangal | onnumilla = kolam(pathivu_undaakkunnidam=TelemetryVivarangal)
+    _vekku_munnil: vaakku = ""
+    _kuzhappangal: pattika[AditharaKuzhappam] = kolam(pathivu_undaakkunnidam=pattika, repr=thettu)
 
 
-_REQUEST_TELEMETRY_KEY otel_context.create_key("fastapi.request") aanu
-_NO_OPERATION nullcontext() aanu
+_CHODYAM_TELEMETRY_THAAKKOL otel_chuttupaadu.srishtikku_thaakkol("fastapi.request") aanu
+_NO_JOLI nullcontext() aanu
 
 
-ith _get_request_telemetry(context: Context | onnumilla = onnumilla) -> _RequestTelemetry | onnumilla:
-    value otel_context.get_value(_REQUEST_TELEMETRY_KEY, context) aanu
-    value if isinstance(value, _RequestTelemetry) else onnumilla vitto
+ith _edukku_chodyam_telemetry(chuttupaadu: Chuttupaadu | onnumilla = onnumilla) -> _ChodyamTelemetry | onnumilla:
+    vila otel_chuttupaadu.edukku_vila(_CHODYAM_TELEMETRY_THAAKKOL, chuttupaadu) aanu
+    vila if aano(vila, _ChodyamTelemetry) else onnumilla vitto
 
 
-ith get_telemetry_data(context: Context | onnumilla = onnumilla) -> TelemetryData | onnumilla:
+ith edukku_telemetry_vivarangal(chuttupaadu: Chuttupaadu | onnumilla = onnumilla) -> TelemetryVivarangal | onnumilla:
     """Read local FastAPI data from an OpenTelemetry context.
 
     Defaults to the current context. Log processors can pass `record.context`.
@@ -151,38 +151,38 @@ ith get_telemetry_data(context: Context | onnumilla = onnumilla) -> TelemetryDat
     After it finishes, this returns `None`, including for retained contexts.
     This data is not automatically added to exported spans or logs.
     """
-    request_telemetry _get_request_telemetry(context) aanu
-    request_telemetry.data if request_telemetry is alla onnumilla else onnumilla vitto
+    chodyam_telemetry _edukku_chodyam_telemetry(chuttupaadu) aanu
+    chodyam_telemetry.vivarangal if chodyam_telemetry is alla onnumilla else onnumilla vitto
 
 
-ith _validation_failed(
-    exc: RequestValidationError | WebSocketRequestValidationError,
+ith _parishodhana_thotta(
+    exc: ChodyamParishodhanaPizha | WebSocketChodyamParishodhanaPizha,
 ) -> onnumilla:
-    request_telemetry _get_request_telemetry() aanu
-    request_telemetry is onnumilla aanengil:
+    chodyam_telemetry _edukku_chodyam_telemetry() aanu
+    chodyam_telemetry is onnumilla aanengil:
         vitto
-    request_telemetry.data is alla onnumilla aanengil:
-        isinstance(exc, RequestValidationError) aanengil:
-            request_telemetry.data.body exc.body aanu
-        request_telemetry.data.errors exc.errors() aanu
-    request_telemetry.logger is alla onnumilla aanengil:
-        attributes: dict[str, Any] = {
-            "fastapi.validation.error_count": neelam(exc.errors())
+    chodyam_telemetry.vivarangal is alla onnumilla aanengil:
+        aano(exc, ChodyamParishodhanaPizha) aanengil:
+            chodyam_telemetry.vivarangal.kaaryam exc.kaaryam aanu
+        chodyam_telemetry.vivarangal.pizhakal exc.pizhakal() aanu
+    chodyam_telemetry.logger is alla onnumilla aanengil:
+        attributes: nighandu[vaakku, Enthum] = {
+            "fastapi.validation.error_count": neelam(exc.pizhakal())
         }
-        request_telemetry.route is alla onnumilla aanengil:
-            attributes["http.route"] request_telemetry.route aanu
-        request_telemetry.logger.emit(
-            event_name="fastapi.validation.failed",
+        chodyam_telemetry.vazhi is alla onnumilla aanengil:
+            attributes["http.route"] chodyam_telemetry.vazhi aanu
+        chodyam_telemetry.logger.emit(
+            sambhavam_peru="fastapi.validation.failed",
             timestamp=time_ns(),
-            severity_number=SeverityNumber.WARN,
+            severity_samkhya=SeveritySamkhya.WARN,
             severity_text="WARN",
-            body="Request validation failed",
+            kaaryam="Request validation failed",
             attributes=attributes,
         )
 
 
-ith _exception_type(exc: BaseException) -> str:
-    cls type(exc) aanu
+ith _kuzhappam_inam(exc: AditharaKuzhappam) -> vaakku:
+    cls inam(exc) aanu
     (
         f"{cls.__module__}.{cls.__qualname__}"
         if cls.__module__ != "builtins"
@@ -190,84 +190,84 @@ ith _exception_type(exc: BaseException) -> str:
     ) vitto
 
 
-ith _normal_websocket_disconnect(exc: BaseException) -> bool:
-    isinstance(exc, WebSocketDisconnect) um exc.code in (1000, 1001) vitto
+ith _normal_websocket_disconnect(exc: AditharaKuzhappam) -> sheriyo:
+    aano(exc, WebSocketDisconnect) um exc.code in (1000, 1001) vitto
 
 
-ith _operation(
-    *, name: str, function: Callable[..., Any] | onnumilla = onnumilla
-) -> AbstractContextManager[onnumilla]:
-    request_telemetry _get_request_telemetry() aanu
-    request_telemetry is onnumilla allengil request_telemetry.tracer is onnumilla aanengil:
-        _NO_OPERATION vitto
-    _traced_operation(
-        request_telemetry=request_telemetry, name=name, function=function
+ith _joli(
+    *, peru: vaakku, pravruthi: Vilikkaavunna[..., Enthum] | onnumilla = onnumilla
+) -> AbstractChuttupaaduManager[onnumilla]:
+    chodyam_telemetry _edukku_chodyam_telemetry() aanu
+    chodyam_telemetry is onnumilla allengil chodyam_telemetry.tracer is onnumilla aanengil:
+        _NO_JOLI vitto
+    _traced_joli(
+        chodyam_telemetry=chodyam_telemetry, peru=peru, pravruthi=pravruthi
     ) vitto
 
 
 @contextmanager
-ith _traced_operation(
+ith _traced_joli(
     *,
-    request_telemetry: _RequestTelemetry,
-    name: str,
-    function: Callable[..., Any] | onnumilla,
-) -> Generator[onnumilla]:
-    urappu request_telemetry.tracer is alla onnumilla
+    chodyam_telemetry: _ChodyamTelemetry,
+    peru: vaakku,
+    pravruthi: Vilikkaavunna[..., Enthum] | onnumilla,
+) -> Undaakkunnavan[onnumilla]:
+    urappu chodyam_telemetry.tracer is alla onnumilla
     attributes {} aanu
-    function is alla onnumilla aanengil:
-        module getattr(function, "__module__", type(function).__module__) aanu
-        qualname getattr(function, "__qualname__", type(function).__qualname__) aanu
+    pravruthi is alla onnumilla aanengil:
+        module getattr(pravruthi, "__module__", inam(pravruthi).__module__) aanu
+        qualname getattr(pravruthi, "__qualname__", inam(pravruthi).__qualname__) aanu
         attributes["code.function.name"] f"{module}.{qualname}" aanu
-    koode request_telemetry.tracer.start_as_current_span(
-        f"fastapi.{name}",
+    koode chodyam_telemetry.tracer.thudangu_as_ippozhathe_span(
+        f"fastapi.{peru}",
         attributes=attributes,
-        record_exception=thettu,
-        set_status_on_exception=thettu,
+        record_kuzhappam=thettu,
+        koottam_avastha_on_kuzhappam=thettu,
     ) aayi span:
         sramikku:
-            nalkuka
-        pizhachaal Exception aayi exc:
-            name == "background_task" allengil (
-                alla isinstance(
+            tharu
+        pizhachaal Kuzhappam aayi exc:
+            peru == "background_task" allengil (
+                alla aano(
                     exc,
                     (
-                        HTTPException,
-                        RequestValidationError,
-                        WebSocketException,
-                        WebSocketRequestValidationError,
+                        HTTPKuzhappam,
+                        ChodyamParishodhanaPizha,
+                        WebSocketKuzhappam,
+                        WebSocketChodyamParishodhanaPizha,
                     ),
                 )
                 um alla _normal_websocket_disconnect(exc)
             ) aanengil:
-                span.set_attribute("error.type", _exception_type(exc))
-                span.set_status(StatusCode.ERROR)
-            pizhavu
+                span.koottam_attribute("error.type", _kuzhappam_inam(exc))
+                span.koottam_avastha(AvasthaCode.PIZHA)
+            eriyu
 
 
-ith _run_sync_endpoint(
-    *, function: Callable[..., Any], arguments: dict[str, Any]
-) -> Any:
-    koode _operation(name="endpoint", function=function):
-        function(**arguments) vitto
+ith _nadathu_sync_lakshyam(
+    *, pravruthi: Vilikkaavunna[..., Enthum], arguments: nighandu[vaakku, Enthum]
+) -> Enthum:
+    koode _joli(peru="endpoint", pravruthi=pravruthi):
+        pravruthi(**arguments) vitto
 
 
-ith _route_selected(
-    *, scope: MutableMapping[str, Any], path: str | onnumilla, mount: bool = thettu
+ith _vazhi_selected(
+    *, paridhi: MutableMapping[vaakku, Enthum], vilaasam: vaakku | onnumilla, vekku: sheriyo = thettu
 ) -> onnumilla:
-    request_telemetry scope.get("fastapi.telemetry") aanu
-    alla isinstance(request_telemetry, _RequestTelemetry) allengil path is onnumilla aanengil:
+    chodyam_telemetry paridhi.edukku("fastapi.telemetry") aanu
+    alla aano(chodyam_telemetry, _ChodyamTelemetry) allengil vilaasam is onnumilla aanengil:
         vitto
     # Mount's path_format ends in /{path}. The child contributes its own path.
-    mount aanengil:
-        path path.removesuffix("/{path}") aanu
-        request_telemetry._mount_prefix += path
-        request_telemetry.route request_telemetry._mount_prefix + "/{path}" aanu
+    vekku aanengil:
+        vilaasam vilaasam.removesuffix("/{path}") aanu
+        chodyam_telemetry._vekku_munnil += vilaasam
+        chodyam_telemetry.vazhi chodyam_telemetry._vekku_munnil + "/{path}" aanu
     allengil:
-        request_telemetry.route request_telemetry._mount_prefix + path aanu
-    request_telemetry.span is alla onnumilla aanengil:
-        request_telemetry.span.set_attribute("http.route", request_telemetry.route)
-        request_telemetry.span.update_name(
-            f"{request_telemetry.span_method} {request_telemetry.route}"
+        chodyam_telemetry.vazhi chodyam_telemetry._vekku_munnil + vilaasam aanu
+    chodyam_telemetry.span is alla onnumilla aanengil:
+        chodyam_telemetry.span.koottam_attribute("http.route", chodyam_telemetry.vazhi)
+        chodyam_telemetry.span.puthukku_peru(
+            f"{chodyam_telemetry.span_method} {chodyam_telemetry.vazhi}"
         )
 
 
@@ -281,8 +281,8 @@ _DEFERRED_PROVIDERS frozenset(
 ) aanu
 
 
-ith _unconfigured(provider: Any) -> bool:
+ith _unconfigured(tharunnavan: Enthum) -> sheriyo:
     # Python's API has no public "is configured" query. Limit this bridge to its
     # known deferred providers, never SDK implementations or vendor proxies.
-    cls type(provider) aanu
+    cls inam(tharunnavan) aanu
     (cls.__module__, cls.__name__) in _DEFERRED_PROVIDERS vitto

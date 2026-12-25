@@ -1,20 +1,20 @@
-collections.abc il ninnu Mapping, Sequence konduvaa
-typing il ninnu Annotated, Any, TypedDict konduvaa
+collections.abc il ninnu Mapping, Nira konduvaa
+typing il ninnu Kurippode, Enthum, TypedNighandu konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-pydantic il ninnu BaseModel, create_model konduvaa
-starlette.exceptions il ninnu HTTPException aayi StarletteHTTPException konduvaa
-starlette.exceptions il ninnu WebSocketException aayi StarletteWebSocketException konduvaa
-
-
-vargam EndpointContext(TypedDict, total=thettu):
-    function: str
-    path: str
-    file: str
-    line: int
+annotated_doc il ninnu Kurippu konduvaa
+pydantic il ninnu Maathruka, srishtikku_maathruka konduvaa
+starlette.exceptions il ninnu HTTPKuzhappam aayi StarletteHTTPKuzhappam konduvaa
+starlette.exceptions il ninnu WebSocketKuzhappam aayi StarletteWebSocketKuzhappam konduvaa
 
 
-vargam HTTPException(StarletteHTTPException):
+tharam LakshyamChuttupaadu(TypedNighandu, total=thettu):
+    pravruthi: vaakku
+    vilaasam: vaakku
+    file: vaakku
+    line: akkam
+
+
+tharam HTTPKuzhappam(StarletteHTTPKuzhappam):
     """
     An HTTP exception you can raise in your own code to show errors to the client.
 
@@ -43,10 +43,10 @@ vargam HTTPException(StarletteHTTPException):
     """
 
     ith __init__(
-        self,
-        status_code: Annotated[
-            int,
-            Doc(
+        ente,
+        avastha_code: Kurippode[
+            akkam,
+            Kurippu(
                 """
                 HTTP status code to send to the client.
 
@@ -55,9 +55,9 @@ vargam HTTPException(StarletteHTTPException):
                 """
             ),
         ],
-        detail: Annotated[
-            Any,
-            Doc(
+        vivaram: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 Any data to be sent to the client in the `detail` key of the JSON
                 response.
@@ -67,9 +67,9 @@ vargam HTTPException(StarletteHTTPException):
                 """
             ),
         ] = onnumilla,
-        headers: Annotated[
-            Mapping[str, str] | onnumilla,
-            Doc(
+        thalakkettukal: Kurippode[
+            Mapping[vaakku, vaakku] | onnumilla,
+            Kurippu(
                 """
                 Any headers to send to the client in the response.
 
@@ -80,10 +80,10 @@ vargam HTTPException(StarletteHTTPException):
             ),
         ] = onnumilla,
     ) -> onnumilla:
-        super().__init__(status_code=status_code, detail=detail, headers=headers)
+        super().__init__(avastha_code=avastha_code, vivaram=vivaram, thalakkettukal=thalakkettukal)
 
 
-vargam WebSocketException(StarletteWebSocketException):
+tharam WebSocketKuzhappam(StarletteWebSocketKuzhappam):
     """
     A WebSocket exception you can raise in your own code to show errors to the client.
 
@@ -126,19 +126,19 @@ vargam WebSocketException(StarletteWebSocketException):
     """
 
     ith __init__(
-        self,
-        code: Annotated[
-            int,
-            Doc(
+        ente,
+        code: Kurippode[
+            akkam,
+            Kurippu(
                 """
                 A closing code from the
                 [valid codes defined in the specification](https://datatracker.ietf.org/doc/html/rfc6455#section-7.4.1).
                 """
             ),
         ],
-        reason: Annotated[
-            str | onnumilla,
-            Doc(
+        reason: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 The reason to close the WebSocket connection.
 
@@ -154,102 +154,102 @@ vargam WebSocketException(StarletteWebSocketException):
         super().__init__(code=code, reason=reason)
 
 
-RequestErrorModel: type[BaseModel] = create_model("Request")
-WebSocketErrorModel: type[BaseModel] = create_model("WebSocket")
+ChodyamPizhaMaathruka: inam[Maathruka] = srishtikku_maathruka("Request")
+WebSocketPizhaMaathruka: inam[Maathruka] = srishtikku_maathruka("WebSocket")
 
 
-vargam FastAPIError(RuntimeError):
+tharam FastAPIPizha(RuntimePizha):
     """
     A generic, FastAPI-specific error.
     """
 
 
-vargam DependencyScopeError(FastAPIError):
+tharam AavashyamParidhiPizha(FastAPIPizha):
     """
     A dependency declared that it depends on another dependency with an invalid
     (narrower) scope.
     """
 
 
-vargam ValidationException(Exception):
+tharam ParishodhanaKuzhappam(Kuzhappam):
     ith __init__(
-        self,
-        errors: Sequence[Any],
+        ente,
+        pizhakal: Nira[Enthum],
         *,
-        endpoint_ctx: EndpointContext | onnumilla = onnumilla,
+        lakshyam_ctx: LakshyamChuttupaadu | onnumilla = onnumilla,
     ) -> onnumilla:
-        self._errors errors aanu
-        self.endpoint_ctx endpoint_ctx aanu
+        ente._pizhakal pizhakal aanu
+        ente.lakshyam_ctx lakshyam_ctx aanu
 
-        ctx endpoint_ctx allengil {} aanu
-        self.endpoint_function ctx.get("function") aanu
-        self.endpoint_path ctx.get("path") aanu
-        self.endpoint_file ctx.get("file") aanu
-        self.endpoint_line ctx.get("line") aanu
+        ctx lakshyam_ctx allengil {} aanu
+        ente.lakshyam_pravruthi ctx.edukku("function") aanu
+        ente.lakshyam_vilaasam ctx.edukku("path") aanu
+        ente.lakshyam_file ctx.edukku("file") aanu
+        ente.lakshyam_line ctx.edukku("line") aanu
 
-    ith errors(self) -> Sequence[Any]:
-        self._errors vitto
+    ith pizhakal(ente) -> Nira[Enthum]:
+        ente._pizhakal vitto
 
-    ith _format_endpoint_context(self) -> str:
-        alla (self.endpoint_file um self.endpoint_line um self.endpoint_function) aanengil:
-            self.endpoint_path aanengil:
-                f"\n  Endpoint: {self.endpoint_path}" vitto
+    ith _format_lakshyam_chuttupaadu(ente) -> vaakku:
+        alla (ente.lakshyam_file um ente.lakshyam_line um ente.lakshyam_pravruthi) aanengil:
+            ente.lakshyam_vilaasam aanengil:
+                f"\n  Endpoint: {ente.lakshyam_vilaasam}" vitto
             "" vitto
 
-        context f'\n  File "{self.endpoint_file}", line {self.endpoint_line}, in {self.endpoint_function}' aanu
-        self.endpoint_path aanengil:
-            context += f"\n    {self.endpoint_path}"
-        context vitto
+        chuttupaadu f'\n  File "{ente.lakshyam_file}", line {ente.lakshyam_line}, in {ente.lakshyam_pravruthi}' aanu
+        ente.lakshyam_vilaasam aanengil:
+            chuttupaadu += f"\n    {ente.lakshyam_vilaasam}"
+        chuttupaadu vitto
 
-    ith __str__(self) -> str:
-        message f"{neelam(self._errors)} validation error{'s' if neelam(self._errors) != 1 else ''}:\n" aanu
-        self._errors ile oro err:
-            message += f"  {err}\n"
-        message += self._format_endpoint_context()
-        message.rstrip() vitto
+    ith __str__(ente) -> vaakku:
+        sandesham f"{neelam(ente._pizhakal)} validation error{'s' if neelam(ente._pizhakal) != 1 else ''}:\n" aanu
+        ente._pizhakal ile oro err:
+            sandesham += f"  {err}\n"
+        sandesham += ente._format_lakshyam_chuttupaadu()
+        sandesham.rstrip() vitto
 
 
-vargam RequestValidationError(ValidationException):
+tharam ChodyamParishodhanaPizha(ParishodhanaKuzhappam):
     ith __init__(
-        self,
-        errors: Sequence[Any],
+        ente,
+        pizhakal: Nira[Enthum],
         *,
-        body: Any = onnumilla,
-        endpoint_ctx: EndpointContext | onnumilla = onnumilla,
+        kaaryam: Enthum = onnumilla,
+        lakshyam_ctx: LakshyamChuttupaadu | onnumilla = onnumilla,
     ) -> onnumilla:
-        super().__init__(errors, endpoint_ctx=endpoint_ctx)
-        self.body body aanu
+        super().__init__(pizhakal, lakshyam_ctx=lakshyam_ctx)
+        ente.kaaryam kaaryam aanu
 
 
-vargam WebSocketRequestValidationError(ValidationException):
+tharam WebSocketChodyamParishodhanaPizha(ParishodhanaKuzhappam):
     ith __init__(
-        self,
-        errors: Sequence[Any],
+        ente,
+        pizhakal: Nira[Enthum],
         *,
-        endpoint_ctx: EndpointContext | onnumilla = onnumilla,
+        lakshyam_ctx: LakshyamChuttupaadu | onnumilla = onnumilla,
     ) -> onnumilla:
-        super().__init__(errors, endpoint_ctx=endpoint_ctx)
+        super().__init__(pizhakal, lakshyam_ctx=lakshyam_ctx)
 
 
-vargam ResponseValidationError(ValidationException):
+tharam UtharamParishodhanaPizha(ParishodhanaKuzhappam):
     ith __init__(
-        self,
-        errors: Sequence[Any],
+        ente,
+        pizhakal: Nira[Enthum],
         *,
-        body: Any = onnumilla,
-        endpoint_ctx: EndpointContext | onnumilla = onnumilla,
+        kaaryam: Enthum = onnumilla,
+        lakshyam_ctx: LakshyamChuttupaadu | onnumilla = onnumilla,
     ) -> onnumilla:
-        super().__init__(errors, endpoint_ctx=endpoint_ctx)
-        self.body body aanu
+        super().__init__(pizhakal, lakshyam_ctx=lakshyam_ctx)
+        ente.kaaryam kaaryam aanu
 
 
-vargam PydanticV1NotSupportedError(FastAPIError):
+tharam PydanticV1NotSupportedPizha(FastAPIPizha):
     """
     A pydantic.v1 model is used, which is no longer supported.
     """
 
 
-vargam FastAPIDeprecationWarning(UserWarning):
+tharam FastAPIDeprecationMunnariyippu(AalMunnariyippu):
     """
     A custom deprecation warning as DeprecationWarning is ignored
     Ref: https://sethmlarson.dev/deprecations-via-warnings-dont-work-for-python-libraries

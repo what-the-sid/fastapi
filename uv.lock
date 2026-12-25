@@ -946,7 +946,7 @@ requires-dist = [
     { name = "jinja2", marker = "extra == 'all'", specifier = ">=3.1.5" },
     { name = "jinja2", marker = "extra == 'standard'", specifier = ">=3.1.5" },
     { name = "jinja2", marker = "extra == 'standard-no-fastapi-cloud-cli'", specifier = ">=3.1.5" },
-    { name = "malpy", git = "https://github.com/what-the-sid/malpy" },
+    { name = "malpy", git = "https://github.com/what-the-sid/malpy?rev=v2.1.0" },
     { name = "opentelemetry-api", specifier = ">=1.44.0" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'all'", specifier = ">=1.44.0" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'opentelemetry'", specifier = ">=1.44.0" },
@@ -1974,8 +1974,8 @@ wheels = [
 
 [[package]]
 name = "malpy"
-version = "2.0.0"
-source = { git = "https://github.com/what-the-sid/malpy#5686e9cb8bf1048b9118b0ed4a0cf4c661406fab" }
+version = "2.1.0"
+source = { git = "https://github.com/what-the-sid/malpy?rev=v2.1.0#3b27250a09cc02d299c4505232a25685c61ad249" }
 
 [[package]]
 name = "markdown"

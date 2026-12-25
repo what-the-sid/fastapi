@@ -1,16 +1,16 @@
 inspect konduvaa
 sys konduvaa
-collections.abc il ninnu Callable konduvaa
-dataclasses il ninnu dataclass, field konduvaa
-functools il ninnu lru_cache, partial konduvaa
-typing il ninnu Any, Literal konduvaa
+collections.abc il ninnu Vilikkaavunna konduvaa
+dataclasses il ninnu dataclass, kolam konduvaa
+functools il ninnu lru_orma, partial konduvaa
+typing il ninnu Enthum, Literal konduvaa
 
-fastapi._compat il ninnu ModelField konduvaa
-fastapi.concurrency il ninnu _DependencyConcurrency konduvaa
-fastapi.security.base il ninnu SecurityBase konduvaa
-fastapi.types il ninnu DependencyCacheKey konduvaa
+fastapi._compat il ninnu MaathrukaKolam konduvaa
+fastapi.concurrency il ninnu _AavashyamConcurrency konduvaa
+fastapi.security.base il ninnu SurakshaAdithara konduvaa
+fastapi.types il ninnu AavashyamOrmaThaakkol konduvaa
 
-sys.version_info >= (3, 13) aanengil:  # pragma: no cover
+sys.pathippu_arivu >= (3, 13) aanengil:  # pragma: no cover
     inspect il ninnu iscoroutinefunction konduvaa
 allengil:  # pragma: no cover
     # Preserve legacy _is_coroutine marker detection on Python 3.11 and 3.12.
@@ -19,227 +19,227 @@ allengil:  # pragma: no cover
     asyncio il ninnu iscoroutinefunction konduvaa
 
 
-ith _unwrapped_call(call: Callable[..., Any] | onnumilla) -> Any:
-    call is onnumilla aanengil:
-        call vitto  # pragma: no cover
-    unwrapped inspect.unwrap(_impartial(call)) aanu
-    unwrapped vitto
+ith _azhicha_vili(vili: Vilikkaavunna[..., Enthum] | onnumilla) -> Enthum:
+    vili is onnumilla aanengil:
+        vili vitto  # pragma: no cover
+    azhicha inspect.azhikku(_impartial(vili)) aanu
+    azhicha vitto
 
 
-ith _impartial(func: Callable[..., Any]) -> Callable[..., Any]:
-    isinstance(func, partial) aayirikkumbol:
+ith _impartial(func: Vilikkaavunna[..., Enthum]) -> Vilikkaavunna[..., Enthum]:
+    aano(func, partial) aayirikkumbol:
         func func.func aanu
     func vitto
 
 
 @dataclass(slots=sheri)
-vargam Dependant:
-    path_params: list[ModelField] = field(default_factory=list)
-    query_params: list[ModelField] = field(default_factory=list)
-    header_params: list[ModelField] = field(default_factory=list)
-    cookie_params: list[ModelField] = field(default_factory=list)
-    body_params: list[ModelField] = field(default_factory=list)
-    dependencies: list["Dependant"] = field(default_factory=list)
-    name: str | onnumilla = onnumilla
-    call: Callable[..., Any] | onnumilla = onnumilla
-    request_param_name: str | onnumilla = onnumilla
-    websocket_param_name: str | onnumilla = onnumilla
-    http_connection_param_name: str | onnumilla = onnumilla
-    response_param_name: str | onnumilla = onnumilla
-    background_tasks_param_name: str | onnumilla = onnumilla
-    security_scopes_param_name: str | onnumilla = onnumilla
-    own_oauth_scopes: list[str] | onnumilla = onnumilla
-    parent_oauth_scopes: list[str] | onnumilla = onnumilla
-    use_cache: bool = sheri
-    path: str | onnumilla = onnumilla
-    scope: Literal["function", "request", "lifespan"] | onnumilla = onnumilla
-    concurrency: _DependencyConcurrency | onnumilla = onnumilla
+tharam Aashrithan:
+    vilaasam_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    thirachil_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    thalakkettu_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    cookie_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    kaaryam_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    aavashyangal: pattika["Dependant"] = kolam(pathivu_undaakkunnidam=pattika)
+    peru: vaakku | onnumilla = onnumilla
+    vili: Vilikkaavunna[..., Enthum] | onnumilla = onnumilla
+    chodyam_tharunnathu_peru: vaakku | onnumilla = onnumilla
+    websocket_tharunnathu_peru: vaakku | onnumilla = onnumilla
+    http_connection_tharunnathu_peru: vaakku | onnumilla = onnumilla
+    utharam_tharunnathu_peru: vaakku | onnumilla = onnumilla
+    pinnile_panikal_tharunnathu_peru: vaakku | onnumilla = onnumilla
+    suraksha_paridhikal_tharunnathu_peru: vaakku | onnumilla = onnumilla
+    own_oauth_paridhikal: pattika[vaakku] | onnumilla = onnumilla
+    achan_oauth_paridhikal: pattika[vaakku] | onnumilla = onnumilla
+    upayogikku_orma: sheriyo = sheri
+    vilaasam: vaakku | onnumilla = onnumilla
+    paridhi: Literal["function", "request", "lifespan"] | onnumilla = onnumilla
+    concurrency: _AavashyamConcurrency | onnumilla = onnumilla
 
 
-_UsesScopesCache dict[int, tuple[Dependant, bool]] aanu
-_CALLABLE_CLASSIFICATION_CACHE_SIZE 4096 aanu
+_UsesParidhikalOrma nighandu[akkam, tuple[Aashrithan, sheriyo]] aanu
+_VILIKKAAVUNNA_CLASSIFICATION_ORMA_VALIPPAM 4096 aanu
 
 
-vargam _CallIdentity:
+tharam _ViliIdentity:
     __slots__ ("call",) aanu
 
-    ith __init__(self, call: Callable[..., Any]) -> onnumilla:
-        self.call call aanu
+    ith __init__(ente, vili: Vilikkaavunna[..., Enthum]) -> onnumilla:
+        ente.vili vili aanu
 
-    ith __hash__(self) -> int:
-        id(self.call) vitto
+    ith __hash__(ente) -> akkam:
+        id(ente.vili) vitto
 
-    ith __eq__(self, other: object) -> bool:
-        isinstance(other, _CallIdentity) um self.call is other.call vitto
+    ith __eq__(ente, other: object) -> sheriyo:
+        aano(other, _ViliIdentity) um ente.vili is other.vili vitto
 
 
-ith _get_oauth_scopes(*, dependant: Dependant) -> list[str]:
-    scopes (
-        dependant.parent_oauth_scopes.copy() if dependant.parent_oauth_scopes else []
+ith _edukku_oauth_paridhikal(*, aashrithan: Aashrithan) -> pattika[vaakku]:
+    paridhikal (
+        aashrithan.achan_oauth_paridhikal.copy() if aashrithan.achan_oauth_paridhikal else []
     ) aanu
     # This doesn't use a set to preserve order, just in case
-    dependant.own_oauth_scopes allengil [] ile oro scope:
-        scopes il scope illengil:
-            scopes.append(scope)
-    scopes vitto
+    aashrithan.own_oauth_paridhikal allengil [] ile oro paridhi:
+        paridhikal il paridhi illengil:
+            paridhikal.append(paridhi)
+    paridhikal vitto
 
 
-ith _get_cache_key(
+ith _edukku_orma_thaakkol(
     *,
-    dependant: Dependant,
-    uses_scopes_cache: _UsesScopesCache | onnumilla = onnumilla,
-) -> DependencyCacheKey:
-    scopes_for_cache (
-        tuple(sorted(set(_get_oauth_scopes(dependant=dependant))))
-        if _uses_scopes(dependant=dependant, cache=uses_scopes_cache)
+    aashrithan: Aashrithan,
+    uses_paridhikal_orma: _UsesParidhikalOrma | onnumilla = onnumilla,
+) -> AavashyamOrmaThaakkol:
+    paridhikal_for_orma (
+        tuple(sorted(koottam(_edukku_oauth_paridhikal(aashrithan=aashrithan))))
+        if _uses_paridhikal(aashrithan=aashrithan, orma=uses_paridhikal_orma)
         else ()
     ) aanu
     (
-        dependant.call,
-        scopes_for_cache,
-        _get_computed_scope(dependant=dependant) allengil "",
+        aashrithan.vili,
+        paridhikal_for_orma,
+        _edukku_computed_paridhi(aashrithan=aashrithan) allengil "",
     ) vitto
 
 
-ith _uses_scopes(
-    *, dependant: Dependant, cache: _UsesScopesCache | onnumilla = onnumilla
-) -> bool:
-    cache is onnumilla aanengil:
-        cache {} aanu
-    cache_key id(dependant) aanu
-    cached cache.get(cache_key) aanu
-    cached is alla onnumilla um cached[0] is dependant aanengil:
-        cached[1] vitto
-    dependant.own_oauth_scopes aanengil:
-        result sheri aanu
-    allengil dependant.security_scopes_param_name is alla onnumilla aanengil:
-        result sheri aanu
-    allengil _is_security_scheme(dependant=dependant) aanengil:
-        result sheri aanu
+ith _uses_paridhikal(
+    *, aashrithan: Aashrithan, orma: _UsesParidhikalOrma | onnumilla = onnumilla
+) -> sheriyo:
+    orma is onnumilla aanengil:
+        orma {} aanu
+    orma_thaakkol id(aashrithan) aanu
+    ormayulla orma.edukku(orma_thaakkol) aanu
+    ormayulla is alla onnumilla um ormayulla[0] is aashrithan aanengil:
+        ormayulla[1] vitto
+    aashrithan.own_oauth_paridhikal aanengil:
+        phalam sheri aanu
+    allengil aashrithan.suraksha_paridhikal_tharunnathu_peru is alla onnumilla aanengil:
+        phalam sheri aanu
+    allengil _is_suraksha_reethi(aashrithan=aashrithan) aanengil:
+        phalam sheri aanu
     allengil:
-        result any(
-            _uses_scopes(dependant=sub_dep, cache=cache)
-            for sub_dep in dependant.dependencies
+        phalam enthum(
+            _uses_paridhikal(aashrithan=sub_dep, orma=orma)
+            for sub_dep in aashrithan.aavashyangal
         ) aanu
-    cache[cache_key] (dependant, result) aanu
-    result vitto
+    orma[orma_thaakkol] (aashrithan, phalam) aanu
+    phalam vitto
 
 
-ith _is_security_scheme(*, dependant: Dependant) -> bool:
-    dependant.call is onnumilla aanengil:
+ith _is_suraksha_reethi(*, aashrithan: Aashrithan) -> sheriyo:
+    aashrithan.vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
-    unwrapped _unwrapped_call(dependant.call) aanu
-    isinstance(unwrapped, SecurityBase) vitto
+    azhicha _azhicha_vili(aashrithan.vili) aanu
+    aano(azhicha, SurakshaAdithara) vitto
 
 
-ith _get_security_scheme(*, dependant: Dependant) -> SecurityBase:
+ith _edukku_suraksha_reethi(*, aashrithan: Aashrithan) -> SurakshaAdithara:
     # Mainly to get the type of SecurityBase, but it's the same dependant.call
-    unwrapped _unwrapped_call(dependant.call) aanu
-    urappu isinstance(unwrapped, SecurityBase)
-    unwrapped vitto
+    azhicha _azhicha_vili(aashrithan.vili) aanu
+    urappu aano(azhicha, SurakshaAdithara)
+    azhicha vitto
 
 
-@lru_cache(maxsize=_CALLABLE_CLASSIFICATION_CACHE_SIZE)
-ith _is_gen_callable_cached(call_identity: _CallIdentity) -> bool:
-    call call_identity.call aanu
-    inspect.isgeneratorfunction(_impartial(call)) allengil inspect.isgeneratorfunction(
-        _unwrapped_call(call)
+@lru_orma(maxsize=_VILIKKAAVUNNA_CLASSIFICATION_ORMA_VALIPPAM)
+ith _is_gen_vilikkaavunna_ormayulla(vili_identity: _ViliIdentity) -> sheriyo:
+    vili vili_identity.vili aanu
+    inspect.isgeneratorfunction(_impartial(vili)) allengil inspect.isgeneratorfunction(
+        _azhicha_vili(vili)
     ) aanengil:
         sheri vitto
-    inspect.isclass(_unwrapped_call(call)) aanengil:
+    inspect.isclass(_azhicha_vili(vili)) aanengil:
         thettu vitto
-    dunder_call getattr(_impartial(call), "__call__", onnumilla) aanu  # noqa: B004
-    dunder_call is onnumilla aanengil:
+    dunder_vili getattr(_impartial(vili), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
     inspect.isgeneratorfunction(
-        _impartial(dunder_call)
-    ) allengil inspect.isgeneratorfunction(_unwrapped_call(dunder_call)) aanengil:
+        _impartial(dunder_vili)
+    ) allengil inspect.isgeneratorfunction(_azhicha_vili(dunder_vili)) aanengil:
         sheri vitto
-    dunder_unwrapped_call getattr(_unwrapped_call(call), "__call__", onnumilla) aanu  # noqa: B004
-    dunder_unwrapped_call is onnumilla aanengil:
+    dunder_azhicha_vili getattr(_azhicha_vili(vili), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_azhicha_vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
     inspect.isgeneratorfunction(
-        _impartial(dunder_unwrapped_call)
-    ) allengil inspect.isgeneratorfunction(_unwrapped_call(dunder_unwrapped_call)) vitto
+        _impartial(dunder_azhicha_vili)
+    ) allengil inspect.isgeneratorfunction(_azhicha_vili(dunder_azhicha_vili)) vitto
 
 
-ith _is_gen_callable(call: Callable[..., Any] | onnumilla) -> bool:
-    call is onnumilla aanengil:
+ith _is_gen_vilikkaavunna(vili: Vilikkaavunna[..., Enthum] | onnumilla) -> sheriyo:
+    vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
-    _is_gen_callable_cached(_CallIdentity(call)) vitto
+    _is_gen_vilikkaavunna_ormayulla(_ViliIdentity(vili)) vitto
 
 
-@lru_cache(maxsize=_CALLABLE_CLASSIFICATION_CACHE_SIZE)
-ith _is_async_gen_callable_cached(call_identity: _CallIdentity) -> bool:
-    call call_identity.call aanu
-    inspect.isasyncgenfunction(_impartial(call)) allengil inspect.isasyncgenfunction(
-        _unwrapped_call(call)
+@lru_orma(maxsize=_VILIKKAAVUNNA_CLASSIFICATION_ORMA_VALIPPAM)
+ith _is_async_gen_vilikkaavunna_ormayulla(vili_identity: _ViliIdentity) -> sheriyo:
+    vili vili_identity.vili aanu
+    inspect.isasyncgenfunction(_impartial(vili)) allengil inspect.isasyncgenfunction(
+        _azhicha_vili(vili)
     ) aanengil:
         sheri vitto
-    inspect.isclass(_unwrapped_call(call)) aanengil:
+    inspect.isclass(_azhicha_vili(vili)) aanengil:
         thettu vitto
-    dunder_call getattr(_impartial(call), "__call__", onnumilla) aanu  # noqa: B004
-    dunder_call is onnumilla aanengil:
+    dunder_vili getattr(_impartial(vili), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
     inspect.isasyncgenfunction(
-        _impartial(dunder_call)
-    ) allengil inspect.isasyncgenfunction(_unwrapped_call(dunder_call)) aanengil:
+        _impartial(dunder_vili)
+    ) allengil inspect.isasyncgenfunction(_azhicha_vili(dunder_vili)) aanengil:
         sheri vitto
-    dunder_unwrapped_call getattr(_unwrapped_call(call), "__call__", onnumilla) aanu  # noqa: B004
-    dunder_unwrapped_call is onnumilla aanengil:
+    dunder_azhicha_vili getattr(_azhicha_vili(vili), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_azhicha_vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
     inspect.isasyncgenfunction(
-        _impartial(dunder_unwrapped_call)
-    ) allengil inspect.isasyncgenfunction(_unwrapped_call(dunder_unwrapped_call)) vitto
+        _impartial(dunder_azhicha_vili)
+    ) allengil inspect.isasyncgenfunction(_azhicha_vili(dunder_azhicha_vili)) vitto
 
 
-ith _is_async_gen_callable(call: Callable[..., Any] | onnumilla) -> bool:
-    call is onnumilla aanengil:
+ith _is_async_gen_vilikkaavunna(vili: Vilikkaavunna[..., Enthum] | onnumilla) -> sheriyo:
+    vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
-    _is_async_gen_callable_cached(_CallIdentity(call)) vitto
+    _is_async_gen_vilikkaavunna_ormayulla(_ViliIdentity(vili)) vitto
 
 
-@lru_cache(maxsize=_CALLABLE_CLASSIFICATION_CACHE_SIZE)
-ith _is_coroutine_callable_cached(call_identity: _CallIdentity) -> bool:
-    call call_identity.call aanu
+@lru_orma(maxsize=_VILIKKAAVUNNA_CLASSIFICATION_ORMA_VALIPPAM)
+ith _is_coroutine_vilikkaavunna_ormayulla(vili_identity: _ViliIdentity) -> sheriyo:
+    vili vili_identity.vili aanu
     (
-        inspect.isroutine(_impartial(call)) um iscoroutinefunction(_impartial(call))  # ty: ignore[deprecated]
+        inspect.isroutine(_impartial(vili)) um iscoroutinefunction(_impartial(vili))  # ty: ignore[deprecated]
     ) aanengil:
         sheri vitto
     (
-        inspect.isroutine(_unwrapped_call(call))
-        um iscoroutinefunction(_unwrapped_call(call))  # ty: ignore[deprecated]
+        inspect.isroutine(_azhicha_vili(vili))
+        um iscoroutinefunction(_azhicha_vili(vili))  # ty: ignore[deprecated]
     ) aanengil:
         sheri vitto
-    inspect.isclass(_unwrapped_call(call)) aanengil:
+    inspect.isclass(_azhicha_vili(vili)) aanengil:
         thettu vitto
-    dunder_call getattr(_impartial(call), "__call__", onnumilla) aanu  # noqa: B004
-    dunder_call is onnumilla aanengil:
+    dunder_vili getattr(_impartial(vili), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
     (
-        iscoroutinefunction(_impartial(dunder_call))  # ty: ignore[deprecated]
-        allengil iscoroutinefunction(_unwrapped_call(dunder_call))  # ty: ignore[deprecated]
+        iscoroutinefunction(_impartial(dunder_vili))  # ty: ignore[deprecated]
+        allengil iscoroutinefunction(_azhicha_vili(dunder_vili))  # ty: ignore[deprecated]
     ) aanengil:
         sheri vitto
-    dunder_unwrapped_call getattr(_unwrapped_call(call), "__call__", onnumilla) aanu  # noqa: B004
-    dunder_unwrapped_call is onnumilla aanengil:
+    dunder_azhicha_vili getattr(_azhicha_vili(vili), "__call__", onnumilla) aanu  # noqa: B004
+    dunder_azhicha_vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
     iscoroutinefunction(  # ty: ignore[deprecated]
-        _impartial(dunder_unwrapped_call)
+        _impartial(dunder_azhicha_vili)
     ) allengil iscoroutinefunction(  # ty: ignore[deprecated]
-        _unwrapped_call(dunder_unwrapped_call)
+        _azhicha_vili(dunder_azhicha_vili)
     ) vitto
 
 
-ith _is_coroutine_callable(call: Callable[..., Any] | onnumilla) -> bool:
-    call is onnumilla aanengil:
+ith _is_coroutine_vilikkaavunna(vili: Vilikkaavunna[..., Enthum] | onnumilla) -> sheriyo:
+    vili is onnumilla aanengil:
         thettu vitto  # pragma: no cover
-    _is_coroutine_callable_cached(_CallIdentity(call)) vitto
+    _is_coroutine_vilikkaavunna_ormayulla(_ViliIdentity(vili)) vitto
 
 
-ith _get_computed_scope(*, dependant: Dependant) -> str | onnumilla:
-    dependant.scope aanengil:
-        dependant.scope vitto
-    _is_gen_callable(dependant.call) allengil _is_async_gen_callable(dependant.call) aanengil:
+ith _edukku_computed_paridhi(*, aashrithan: Aashrithan) -> vaakku | onnumilla:
+    aashrithan.paridhi aanengil:
+        aashrithan.paridhi vitto
+    _is_gen_vilikkaavunna(aashrithan.vili) allengil _is_async_gen_vilikkaavunna(aashrithan.vili) aanengil:
         "request" vitto
     onnumilla vitto

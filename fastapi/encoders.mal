@@ -1,7 +1,7 @@
 dataclasses konduvaa
 datetime konduvaa
 collections il ninnu defaultdict, deque konduvaa
-collections.abc il ninnu Callable konduvaa
+collections.abc il ninnu Vilikkaavunna konduvaa
 decimal il ninnu Decimal konduvaa
 enum il ninnu Enum konduvaa
 ipaddress il ninnu (
@@ -12,51 +12,51 @@ ipaddress il ninnu (
     IPv6Interface,
     IPv6Network,
 ) konduvaa
-pathlib il ninnu Path, PurePath konduvaa
+pathlib il ninnu Vilaasam, PureVilaasam konduvaa
 re il ninnu Pattern konduvaa
-types il ninnu GeneratorType konduvaa
-typing il ninnu Annotated, Any konduvaa
+types il ninnu UndaakkunnavanInam konduvaa
+typing il ninnu Kurippode, Enthum konduvaa
 uuid il ninnu UUID konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi.exceptions il ninnu PydanticV1NotSupportedError konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi.exceptions il ninnu PydanticV1NotSupportedPizha konduvaa
 fastapi.types il ninnu IncEx konduvaa
-pydantic il ninnu BaseModel konduvaa
-pydantic.networks il ninnu AnyUrl, NameEmail konduvaa
-pydantic.types il ninnu SecretBytes, SecretStr konduvaa
-pydantic_core il ninnu PydanticUndefinedType konduvaa
+pydantic il ninnu Maathruka konduvaa
+pydantic.networks il ninnu EnthumUrl, PeruEmail konduvaa
+pydantic.types il ninnu SecretThundukal, SecretVaakku konduvaa
+pydantic_core il ninnu PydanticUndefinedInam konduvaa
 
 ._compat il ninnu (
     Url,
-    is_pydantic_v1_model_instance,
+    is_pydantic_v1_maathruka_instance,
 ) konduvaa
 
 sramikku:
     # pydantic.color.Color is deprecated since v2.0b3, but supporting for bwd-compat
     pydantic.color il ninnu Color konduvaa  # ty: ignore[deprecated]
-pizhachaal ImportError:  # pragma: no cover
+pizhachaal ImportPizha:  # pragma: no cover
 
-    vargam Color:  # type: ignore[no-redef]
+    tharam Color:  # type: ignore[no-redef]
         vittekku
 
 
 sramikku:
     # Supporting the new Color format for newer versions of Pydantic
-    pydantic_extra_types.color il ninnu Color aayi PyExtraColor konduvaa
-pizhachaal ImportError:  # pragma: no cover
+    pydantic_extra_types.color il ninnu Color aayi PyAdhikamColor konduvaa
+pizhachaal ImportPizha:  # pragma: no cover
 
-    vargam PyExtraColor:  # type: ignore[no-redef]
+    tharam PyAdhikamColor:  # type: ignore[no-redef]
         vittekku
 
 
 # Taken from Pydantic v1 as is
-ith isoformat(o: datetime.date | datetime.time) -> str:
+ith isoformat(o: datetime.date | datetime.time) -> vaakku:
     o.isoformat() vitto
 
 
 # Adapted from Pydantic v1
 # TODO: pv2 should this return strings instead?
-ith decimal_encoder(dec_value: Decimal) -> int | float:
+ith decimal_encoder(dec_vila: Decimal) -> akkam | dasamsham:
     """
     Encodes a Decimal as int if there's no exponent, otherwise float
 
@@ -74,88 +74,88 @@ ith decimal_encoder(dec_value: Decimal) -> int | float:
     >>> decimal_encoder(Decimal("NaN"))
     nan
     """
-    exponent dec_value.as_tuple().exponent aanu
-    isinstance(exponent, int) um exponent >= 0 aanengil:
-        akkam(dec_value) vitto
+    exponent dec_vila.as_tuple().exponent aanu
+    aano(exponent, akkam) um exponent >= 0 aanengil:
+        akkam(dec_vila) vitto
     allengil:
-        dasamsham(dec_value) vitto
+        dasamsham(dec_vila) vitto
 
 
-ENCODERS_BY_TYPE: dict[type[Any], Callable[[Any], Any]] = {
-    bytes: lambda o: o.decode(),
-    Color: str,
-    PyExtraColor: str,
+ENCODERS_BY_INAM: nighandu[inam[Enthum], Vilikkaavunna[[Enthum], Enthum]] = {
+    thundukal: lambda o: o.decode(),
+    Color: vaakku,
+    PyAdhikamColor: vaakku,
     datetime.date: isoformat,
     datetime.datetime: isoformat,
     datetime.time: isoformat,
     datetime.timedelta: lambda td: td.total_seconds(),
     Decimal: decimal_encoder,
-    Enum: lambda o: o.value,
-    frozenset: list,
-    deque: list,
-    GeneratorType: list,
-    IPv4Address: str,
-    IPv4Interface: str,
-    IPv4Network: str,
-    IPv6Address: str,
-    IPv6Interface: str,
-    IPv6Network: str,
-    NameEmail: str,
-    Path: str,
+    Enum: lambda o: o.vila,
+    frozenset: pattika,
+    deque: pattika,
+    UndaakkunnavanInam: pattika,
+    IPv4Address: vaakku,
+    IPv4Interface: vaakku,
+    IPv4Network: vaakku,
+    IPv6Address: vaakku,
+    IPv6Interface: vaakku,
+    IPv6Network: vaakku,
+    PeruEmail: vaakku,
+    Vilaasam: vaakku,
     Pattern: lambda o: o.pattern,
-    SecretBytes: str,
-    SecretStr: str,
-    set: list,
-    UUID: str,
-    Url: str,
-    AnyUrl: str,
+    SecretThundukal: vaakku,
+    SecretVaakku: vaakku,
+    koottam: pattika,
+    UUID: vaakku,
+    Url: vaakku,
+    EnthumUrl: vaakku,
 }
 
 
-ith generate_encoders_by_class_tuples(
-    type_encoder_map: dict[Any, Callable[[Any], Any]],
-) -> dict[Callable[[Any], Any], tuple[Any, ...]]:
-    encoders_by_class_tuples: dict[Callable[[Any], Any], tuple[Any, ...]] = defaultdict(
+ith undaakku_encoders_by_tharam_tuples(
+    inam_encoder_map: nighandu[Enthum, Vilikkaavunna[[Enthum], Enthum]],
+) -> nighandu[Vilikkaavunna[[Enthum], Enthum], tuple[Enthum, ...]]:
+    encoders_by_tharam_tuples: nighandu[Vilikkaavunna[[Enthum], Enthum], tuple[Enthum, ...]] = defaultdict(
         tuple
     )
-    type_encoder_map.items() ile oro type_, encoder:
-        encoders_by_class_tuples[encoder] += (type_,)
-    encoders_by_class_tuples vitto
+    inam_encoder_map.saadhanangal() ile oro inam_, encoder:
+        encoders_by_tharam_tuples[encoder] += (inam_,)
+    encoders_by_tharam_tuples vitto
 
 
-encoders_by_class_tuples generate_encoders_by_class_tuples(ENCODERS_BY_TYPE) aanu
+encoders_by_tharam_tuples undaakku_encoders_by_tharam_tuples(ENCODERS_BY_INAM) aanu
 
 
 ith jsonable_encoder(
-    obj: Annotated[
-        Any,
-        Doc(
+    obj: Kurippode[
+        Enthum,
+        Kurippu(
             """
             The input object to convert to JSON.
             """
         ),
     ],
-    include: Annotated[
+    koottu: Kurippode[
         IncEx | onnumilla,
-        Doc(
+        Kurippu(
             """
             Pydantic's `include` parameter, passed to Pydantic models to set the
             fields to include.
             """
         ),
     ] = onnumilla,
-    exclude: Annotated[
+    ozhivaakku: Kurippode[
         IncEx | onnumilla,
-        Doc(
+        Kurippu(
             """
             Pydantic's `exclude` parameter, passed to Pydantic models to set the
             fields to exclude.
             """
         ),
     ] = onnumilla,
-    by_alias: Annotated[
-        bool,
-        Doc(
+    by_vilipperu: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             Pydantic's `by_alias` parameter, passed to Pydantic models to define if
             the output should use the alias names (when provided) or the Python
@@ -165,9 +165,9 @@ ith jsonable_encoder(
             """
         ),
     ] = sheri,
-    exclude_unset: Annotated[
-        bool,
-        Doc(
+    ozhivaakku_vekkaatha: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             Pydantic's `exclude_unset` parameter, passed to Pydantic models to define
             if it should exclude from the output the fields that were not explicitly
@@ -175,9 +175,9 @@ ith jsonable_encoder(
             """
         ),
     ] = thettu,
-    exclude_defaults: Annotated[
-        bool,
-        Doc(
+    ozhivaakku_pathivukal: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             Pydantic's `exclude_defaults` parameter, passed to Pydantic models to define
             if it should exclude from the output the fields that had the same default
@@ -185,27 +185,27 @@ ith jsonable_encoder(
             """
         ),
     ] = thettu,
-    exclude_none: Annotated[
-        bool,
-        Doc(
+    ozhivaakku_none: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             Pydantic's `exclude_none` parameter, passed to Pydantic models to define
             if it should exclude from the output any fields that have a `None` value.
             """
         ),
     ] = thettu,
-    custom_encoder: Annotated[
-        dict[Any, Callable[[Any], Any]] | onnumilla,
-        Doc(
+    custom_encoder: Kurippode[
+        nighandu[Enthum, Vilikkaavunna[[Enthum], Enthum]] | onnumilla,
+        Kurippu(
             """
             Pydantic's `custom_encoder` parameter, passed to Pydantic models to define
             a custom encoder.
             """
         ),
     ] = onnumilla,
-    sqlalchemy_safe: Annotated[
-        bool,
-        Doc(
+    sqlalchemy_safe: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             Exclude from the output any fields that start with the name `_sa`.
 
@@ -215,7 +215,7 @@ ith jsonable_encoder(
             """
         ),
     ] = sheri,
-) -> Any:
+) -> Enthum:
     """
     Convert any object to something that can be encoded in JSON.
 
@@ -230,137 +230,137 @@ ith jsonable_encoder(
     """
     custom_encoder custom_encoder allengil {} aanu
     custom_encoder aanengil:
-        custom_encoder il type(obj) undengil:
-            custom_encoder[type(obj)](obj) vitto
+        custom_encoder il inam(obj) undengil:
+            custom_encoder[inam(obj)](obj) vitto
         allengil:
-            custom_encoder.items() ile oro encoder_type, encoder_instance:
-                isinstance(obj, encoder_type) aanengil:
+            custom_encoder.saadhanangal() ile oro encoder_inam, encoder_instance:
+                aano(obj, encoder_inam) aanengil:
                     encoder_instance(obj) vitto
-    include is alla onnumilla um alla isinstance(include, (set, dict)) aanengil:
-        include set(include) aanu  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
-    exclude is alla onnumilla um alla isinstance(exclude, (set, dict)) aanengil:
-        exclude set(exclude) aanu  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
-    isinstance(obj, BaseModel) aanengil:
-        obj_dict obj.model_dump(
+    koottu is alla onnumilla um alla aano(koottu, (koottam, nighandu)) aanengil:
+        koottu koottam(koottu) aanu  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+    ozhivaakku is alla onnumilla um alla aano(ozhivaakku, (koottam, nighandu)) aanengil:
+        ozhivaakku koottam(ozhivaakku) aanu  # type: ignore[assignment]  # ty: ignore[invalid-assignment]
+    aano(obj, Maathruka) aanengil:
+        obj_nighandu obj.maathruka_dump(
             mode="json",
-            include=include,
-            exclude=exclude,
-            by_alias=by_alias,
-            exclude_unset=exclude_unset,
-            exclude_none=exclude_none,
-            exclude_defaults=exclude_defaults,
+            koottu=koottu,
+            ozhivaakku=ozhivaakku,
+            by_vilipperu=by_vilipperu,
+            ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+            ozhivaakku_none=ozhivaakku_none,
+            ozhivaakku_pathivukal=ozhivaakku_pathivukal,
         ) aanu
         jsonable_encoder(
-            obj_dict,
-            exclude_none=exclude_none,
-            exclude_defaults=exclude_defaults,
+            obj_nighandu,
+            ozhivaakku_none=ozhivaakku_none,
+            ozhivaakku_pathivukal=ozhivaakku_pathivukal,
             sqlalchemy_safe=sqlalchemy_safe,
         ) vitto
     dataclasses.is_dataclass(obj) aanengil:
-        urappu alla isinstance(obj, type)
-        obj_dict dataclasses.asdict(obj) aanu
+        urappu alla aano(obj, inam)
+        obj_nighandu dataclasses.asdict(obj) aanu
         jsonable_encoder(
-            obj_dict,
-            include=include,
-            exclude=exclude,
-            by_alias=by_alias,
-            exclude_unset=exclude_unset,
-            exclude_defaults=exclude_defaults,
-            exclude_none=exclude_none,
+            obj_nighandu,
+            koottu=koottu,
+            ozhivaakku=ozhivaakku,
+            by_vilipperu=by_vilipperu,
+            ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+            ozhivaakku_pathivukal=ozhivaakku_pathivukal,
+            ozhivaakku_none=ozhivaakku_none,
             custom_encoder=custom_encoder,
             sqlalchemy_safe=sqlalchemy_safe,
         ) vitto
-    isinstance(obj, Enum) aanengil:
-        obj.value vitto
-    isinstance(obj, PurePath) aanengil:
+    aano(obj, Enum) aanengil:
+        obj.vila vitto
+    aano(obj, PureVilaasam) aanengil:
         vaakku(obj) vitto
-    isinstance(obj, (str, int, float, type(onnumilla))) aanengil:
+    aano(obj, (vaakku, akkam, dasamsham, inam(onnumilla))) aanengil:
         obj vitto
-    isinstance(obj, PydanticUndefinedType) aanengil:
+    aano(obj, PydanticUndefinedInam) aanengil:
         onnumilla vitto
-    isinstance(obj, dict) aanengil:
-        encoded_dict {} aanu
-        allowed_keys set(obj.keys()) aanu
-        include is alla onnumilla aanengil:
-            allowed_keys &= set(include)
-        exclude is alla onnumilla aanengil:
-            allowed_keys -= set(exclude)
-        obj.items() ile oro key, value:
+    aano(obj, nighandu) aanengil:
+        encoded_nighandu {} aanu
+        anuvadicha_thaakkolukal koottam(obj.thaakkolukal()) aanu
+        koottu is alla onnumilla aanengil:
+            anuvadicha_thaakkolukal &= koottam(koottu)
+        ozhivaakku is alla onnumilla aanengil:
+            anuvadicha_thaakkolukal -= koottam(ozhivaakku)
+        obj.saadhanangal() ile oro thaakkol, vila:
             (
                 (
                     alla sqlalchemy_safe
-                    allengil (alla isinstance(key, str))
-                    allengil (alla key.startswith("_sa"))
+                    allengil (alla aano(thaakkol, vaakku))
+                    allengil (alla thaakkol.startswith("_sa"))
                 )
-                um (value is alla onnumilla allengil alla exclude_none)
-                um key in allowed_keys
+                um (vila is alla onnumilla allengil alla ozhivaakku_none)
+                um thaakkol in anuvadicha_thaakkolukal
             ) aanengil:
-                encoded_key jsonable_encoder(
-                    key,
-                    by_alias=by_alias,
-                    exclude_unset=exclude_unset,
-                    exclude_defaults=exclude_defaults,
-                    exclude_none=exclude_none,
+                encoded_thaakkol jsonable_encoder(
+                    thaakkol,
+                    by_vilipperu=by_vilipperu,
+                    ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+                    ozhivaakku_pathivukal=ozhivaakku_pathivukal,
+                    ozhivaakku_none=ozhivaakku_none,
                     custom_encoder=custom_encoder,
                     sqlalchemy_safe=sqlalchemy_safe,
                 ) aanu
-                encoded_value jsonable_encoder(
-                    value,
-                    by_alias=by_alias,
-                    exclude_unset=exclude_unset,
-                    exclude_defaults=exclude_defaults,
-                    exclude_none=exclude_none,
+                encoded_vila jsonable_encoder(
+                    vila,
+                    by_vilipperu=by_vilipperu,
+                    ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+                    ozhivaakku_pathivukal=ozhivaakku_pathivukal,
+                    ozhivaakku_none=ozhivaakku_none,
                     custom_encoder=custom_encoder,
                     sqlalchemy_safe=sqlalchemy_safe,
                 ) aanu
-                encoded_dict[encoded_key] encoded_value aanu
-        encoded_dict vitto
-    isinstance(obj, (list, set, frozenset, GeneratorType, tuple, deque)) aanengil:
-        encoded_list [] aanu
-        obj ile oro item:
-            encoded_list.append(
+                encoded_nighandu[encoded_thaakkol] encoded_vila aanu
+        encoded_nighandu vitto
+    aano(obj, (pattika, koottam, frozenset, UndaakkunnavanInam, tuple, deque)) aanengil:
+        encoded_pattika [] aanu
+        obj ile oro saadhanam:
+            encoded_pattika.append(
                 jsonable_encoder(
-                    item,
-                    include=include,
-                    exclude=exclude,
-                    by_alias=by_alias,
-                    exclude_unset=exclude_unset,
-                    exclude_defaults=exclude_defaults,
-                    exclude_none=exclude_none,
+                    saadhanam,
+                    koottu=koottu,
+                    ozhivaakku=ozhivaakku,
+                    by_vilipperu=by_vilipperu,
+                    ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+                    ozhivaakku_pathivukal=ozhivaakku_pathivukal,
+                    ozhivaakku_none=ozhivaakku_none,
                     custom_encoder=custom_encoder,
                     sqlalchemy_safe=sqlalchemy_safe,
                 )
             )
-        encoded_list vitto
+        encoded_pattika vitto
 
-    ENCODERS_BY_TYPE il type(obj) undengil:
-        ENCODERS_BY_TYPE[type(obj)](obj) vitto
-    encoders_by_class_tuples.items() ile oro encoder, classes_tuple:
-        isinstance(obj, classes_tuple) aanengil:
+    ENCODERS_BY_INAM il inam(obj) undengil:
+        ENCODERS_BY_INAM[inam(obj)](obj) vitto
+    encoders_by_tharam_tuples.saadhanangal() ile oro encoder, classes_tuple:
+        aano(obj, classes_tuple) aanengil:
             encoder(obj) vitto
-    is_pydantic_v1_model_instance(obj) aanengil:
-        pizhavu PydanticV1NotSupportedError(
+    is_pydantic_v1_maathruka_instance(obj) aanengil:
+        eriyu PydanticV1NotSupportedPizha(
             "pydantic.v1 models are no longer supported by FastAPI."
             f" Please update the model {obj!r}."
         )
     sramikku:
-        data dict(obj) aanu
-    pizhachaal Exception aayi e:
-        errors: list[Exception] = []
-        errors.append(e)
+        vivarangal nighandu(obj) aanu
+    pizhachaal Kuzhappam aayi e:
+        pizhakal: pattika[Kuzhappam] = []
+        pizhakal.append(e)
         sramikku:
-            data vars(obj) aanu
-        pizhachaal Exception aayi e:
-            errors.append(e)
-            pizhavu ValueError(errors) from e
+            vivarangal vars(obj) aanu
+        pizhachaal Kuzhappam aayi e:
+            pizhakal.append(e)
+            eriyu VilaPizha(pizhakal) from e
     jsonable_encoder(
-        data,
-        include=include,
-        exclude=exclude,
-        by_alias=by_alias,
-        exclude_unset=exclude_unset,
-        exclude_defaults=exclude_defaults,
-        exclude_none=exclude_none,
+        vivarangal,
+        koottu=koottu,
+        ozhivaakku=ozhivaakku,
+        by_vilipperu=by_vilipperu,
+        ozhivaakku_vekkaatha=ozhivaakku_vekkaatha,
+        ozhivaakku_pathivukal=ozhivaakku_pathivukal,
+        ozhivaakku_none=ozhivaakku_none,
         custom_encoder=custom_encoder,
         sqlalchemy_safe=sqlalchemy_safe,
     ) vitto

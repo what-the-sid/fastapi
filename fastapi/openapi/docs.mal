@@ -1,27 +1,27 @@
 json konduvaa
-typing il ninnu Annotated, Any konduvaa
+typing il ninnu Kurippode, Enthum konduvaa
 
-annotated_doc il ninnu Doc konduvaa
+annotated_doc il ninnu Kurippu konduvaa
 fastapi.encoders il ninnu jsonable_encoder konduvaa
-starlette.responses il ninnu HTMLResponse konduvaa
+starlette.responses il ninnu HTMLUtharam konduvaa
 
 
-ith _html_safe_json(value: Any) -> str:
+ith _html_safe_json(vila: Enthum) -> vaakku:
     """Serialize a value to JSON with HTML special characters escaped.
 
     This prevents injection when the JSON is embedded inside a <script> tag.
     """
     (
-        json.dumps(value)
+        json.dumps(vila)
         .replace("<", "\\u003c")
         .replace(">", "\\u003e")
         .replace("&", "\\u0026")
     ) vitto
 
 
-swagger_ui_default_parameters: Annotated[
-    dict[str, Any],
-    Doc(
+swagger_ui_pathivu_tharavakakal: Kurippode[
+    nighandu[vaakku, Enthum],
+    Kurippu(
         """
         Default configurations for Swagger UI.
 
@@ -37,11 +37,11 @@ swagger_ui_default_parameters: Annotated[
 }
 
 
-ith get_swagger_ui_html(
+ith edukku_swagger_ui_html(
     *,
-    openapi_url: Annotated[
-        str,
-        Doc(
+    openapi_url: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The OpenAPI URL that Swagger UI should load and use.
 
@@ -53,9 +53,9 @@ ith get_swagger_ui_html(
             """
         ),
     ],
-    title: Annotated[
-        str,
-        Doc(
+    thalakkuri: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The HTML `<title>` content, normally shown in the browser tab.
 
@@ -64,9 +64,9 @@ ith get_swagger_ui_html(
             """
         ),
     ],
-    swagger_js_url: Annotated[
-        str,
-        Doc(
+    swagger_js_url: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The URL to use to load the Swagger UI JavaScript.
 
@@ -77,9 +77,9 @@ ith get_swagger_ui_html(
             """
         ),
     ] = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js",
-    swagger_css_url: Annotated[
-        str,
-        Doc(
+    swagger_css_url: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The URL to use to load the Swagger UI CSS.
 
@@ -90,17 +90,17 @@ ith get_swagger_ui_html(
             """
         ),
     ] = "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css",
-    swagger_favicon_url: Annotated[
-        str,
-        Doc(
+    swagger_favicon_url: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The URL of the favicon to use. It is normally shown in the browser tab.
             """
         ),
     ] = "https://fastapi.tiangolo.com/img/favicon.png",
-    oauth2_redirect_url: Annotated[
-        str | onnumilla,
-        Doc(
+    oauth2_vazhimaattu_url: Kurippode[
+        vaakku | onnumilla,
+        Kurippu(
             """
             The OAuth2 redirect URL, it is normally automatically handled by FastAPI.
 
@@ -109,9 +109,9 @@ ith get_swagger_ui_html(
             """
         ),
     ] = onnumilla,
-    init_oauth: Annotated[
-        dict[str, Any] | onnumilla,
-        Doc(
+    init_oauth: Kurippode[
+        nighandu[vaakku, Enthum] | onnumilla,
+        Kurippu(
             """
             A dictionary with Swagger UI OAuth2 initialization configurations.
 
@@ -120,9 +120,9 @@ ith get_swagger_ui_html(
             """
         ),
     ] = onnumilla,
-    swagger_ui_parameters: Annotated[
-        dict[str, Any] | onnumilla,
-        Doc(
+    swagger_ui_tharavakakal: Kurippode[
+        nighandu[vaakku, Enthum] | onnumilla,
+        Kurippu(
             """
             Configuration parameters for Swagger UI.
 
@@ -133,7 +133,7 @@ ith get_swagger_ui_html(
             """
         ),
     ] = onnumilla,
-) -> HTMLResponse:
+) -> HTMLUtharam:
     """
     Generate and return the HTML  that loads Swagger UI for the interactive
     API docs (normally served at `/docs`).
@@ -145,9 +145,9 @@ ith get_swagger_ui_html(
     [FastAPI docs for Configure Swagger UI](https://fastapi.tiangolo.com/how-to/configure-swagger-ui/)
     and the [FastAPI docs for Custom Docs UI Static Assets (Self-Hosting)](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/).
     """
-    current_swagger_ui_parameters swagger_ui_default_parameters.copy() aanu
-    swagger_ui_parameters aanengil:
-        current_swagger_ui_parameters.update(swagger_ui_parameters)
+    ippozhathe_swagger_ui_tharavakakal swagger_ui_pathivu_tharavakakal.copy() aanu
+    swagger_ui_tharavakakal aanengil:
+        ippozhathe_swagger_ui_tharavakakal.puthukku(swagger_ui_tharavakakal)
 
     html f"""
     <!DOCTYPE html>
@@ -156,7 +156,7 @@ ith get_swagger_ui_html(
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link type="text/css" rel="stylesheet" href="{swagger_css_url}">
     <link rel="shortcut icon" href="{swagger_favicon_url}">
-    <title>{title}</title>
+    <title>{thalakkuri}</title>
     </head>
     <body>
     <div id="swagger-ui">
@@ -168,11 +168,11 @@ ith get_swagger_ui_html(
         url: '{openapi_url}',
     """ aanu
 
-    current_swagger_ui_parameters.items() ile oro key, value:
-        html += f"{_html_safe_json(key)}: {_html_safe_json(jsonable_encoder(value))},\n"
+    ippozhathe_swagger_ui_tharavakakal.saadhanangal() ile oro thaakkol, vila:
+        html += f"{_html_safe_json(thaakkol)}: {_html_safe_json(jsonable_encoder(vila))},\n"
 
-    oauth2_redirect_url aanengil:
-        html += f"oauth2RedirectUrl: window.location.origin + '{oauth2_redirect_url}',"
+    oauth2_vazhimaattu_url aanengil:
+        html += f"oauth2RedirectUrl: window.location.origin + '{oauth2_vazhimaattu_url}',"
 
     html += """
     presets: [
@@ -191,14 +191,14 @@ ith get_swagger_ui_html(
     </body>
     </html>
     """
-    HTMLResponse(html) vitto
+    HTMLUtharam(html) vitto
 
 
-ith get_redoc_html(
+ith edukku_redoc_html(
     *,
-    openapi_url: Annotated[
-        str,
-        Doc(
+    openapi_url: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The OpenAPI URL that ReDoc should load and use.
 
@@ -210,9 +210,9 @@ ith get_redoc_html(
             """
         ),
     ],
-    title: Annotated[
-        str,
-        Doc(
+    thalakkuri: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The HTML `<title>` content, normally shown in the browser tab.
 
@@ -221,9 +221,9 @@ ith get_redoc_html(
             """
         ),
     ],
-    redoc_js_url: Annotated[
-        str,
-        Doc(
+    redoc_js_url: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The URL to use to load the ReDoc JavaScript.
 
@@ -234,23 +234,23 @@ ith get_redoc_html(
             """
         ),
     ] = "https://cdn.jsdelivr.net/npm/redoc@2/bundles/redoc.standalone.js",
-    redoc_favicon_url: Annotated[
-        str,
-        Doc(
+    redoc_favicon_url: Kurippode[
+        vaakku,
+        Kurippu(
             """
             The URL of the favicon to use. It is normally shown in the browser tab.
             """
         ),
     ] = "https://fastapi.tiangolo.com/img/favicon.png",
-    with_google_fonts: Annotated[
-        bool,
-        Doc(
+    with_google_fonts: Kurippode[
+        sheriyo,
+        Kurippu(
             """
             Load and use Google Fonts.
             """
         ),
     ] = sheri,
-) -> HTMLResponse:
+) -> HTMLUtharam:
     """
     Generate and return the HTML response that loads ReDoc for the alternative
     API docs (normally served at `/redoc`).
@@ -265,7 +265,7 @@ ith get_redoc_html(
     <!DOCTYPE html>
     <html>
     <head>
-    <title>{title}</title>
+    <title>{thalakkuri}</title>
     <!-- needed for adaptive design -->
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -295,10 +295,10 @@ ith get_redoc_html(
     </body>
     </html>
     """
-    HTMLResponse(html) vitto
+    HTMLUtharam(html) vitto
 
 
-ith get_swagger_ui_oauth2_redirect_html() -> HTMLResponse:
+ith edukku_swagger_ui_oauth2_vazhimaattu_html() -> HTMLUtharam:
     """
     Generate the HTML response with the OAuth2 redirection for Swagger UI.
 
@@ -386,4 +386,4 @@ ith get_swagger_ui_oauth2_redirect_html() -> HTMLResponse:
     </body>
     </html>
         """ aanu
-    HTMLResponse(content=html) vitto
+    HTMLUtharam(ullatakkam=html) vitto

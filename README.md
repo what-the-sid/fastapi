@@ -3,8 +3,8 @@
 [FastAPI](https://github.com/fastapi/fastapi), the Python web framework, with its library code
 written in **[Malpy](https://github.com/what-the-sid/malpy)**: Python in Malayalam.
 
-It is the same framework. Python programs use it exactly as before, and you can also write your
-own API in Malayalam. This is FastAPI's own code for running a background task:
+Both Python's words and FastAPI's own names are in simple Malayalam. It is the same framework:
+Python programs use it exactly as before, and you can also write your own API in Malayalam. This is FastAPI's own code for running a background task:
 
 <table>
 <tr><th>Malpy</th><th>Python</th></tr>
@@ -12,10 +12,10 @@ own API in Malayalam. This is FastAPI's own code for running a background task:
 <td>
 
 ```
-samaantharam ith __call__(self) -> onnumilla:
-    self.tasks ile oro task:
-        koode _operation(name="background_task", function=task.func):
-            kaathirikku task()
+orumichu ith __call__(ente) -> onnumilla:
+    ente.panikal ile oro pani:
+        koode _joli(peru="background_task", pravruthi=pani.func):
+            kaathirikku pani()
 ```
 
 </td>
@@ -52,28 +52,28 @@ Save this as `main.mal`. It is a small flower shop, and it is also in
 [`examples/main.mal`](examples/main.mal).
 
 ```
-fastapi il ninnu FastAPI, HTTPException konduvaa
-pydantic il ninnu BaseModel konduvaa
+fastapi il ninnu FastAPI, HTTPKuzhappam konduvaa
+pydantic il ninnu Maathruka konduvaa
 
-app FastAPI(title="Pookkada") aanu
+app FastAPI(thalakkuri="Pookkada") aanu
 
 pookkal {"thumba": 10, "chethi": 20, "jamanthi": 35} aanu
 
 
-vargam Order(BaseModel):
-    poovu: str
-    ennam: int
+tharam Order(Maathruka):
+    poovu: vaakku
+    ennam: akkam
 
 
-@app.get("/pookkal")
+@app.edukku("/pookkal")
 ith ellaa_pookkal():
     pookkal vitto
 
 
-@app.post("/order")
-samaantharam ith order_cheyyu(order: Order):
+@app.kodukku("/order")
+orumichu ith order_cheyyu(order: Order):
     pookkal il order.poovu illengil:
-        pizhavu HTTPException(status_code=404, detail="Aa poovu ivide illa")
+        eriyu HTTPKuzhappam(avastha_code=404, vivaram="Aa poovu ivide illa")
     {"poovu": order.poovu, "vila": pookkal[order.poovu] * order.ennam} vitto
 ```
 
@@ -98,12 +98,18 @@ editing a `.mal` file, stop it and start it again.
 | --- | --- |
 | `fastapi il ninnu FastAPI konduvaa` | `from fastapi import FastAPI` |
 | `app FastAPI() aanu` | `app = FastAPI()` |
-| `vargam Order(BaseModel):` | `class Order(BaseModel):` |
+| `@app.edukku("/")`, `@app.kodukku("/")` | `@app.get("/")`, `@app.post("/")` |
+| `maattu`, `thiruthu`, `kalayu` | `put`, `patch`, `delete` |
+| `tharam Order(Maathruka):` | `class Order(BaseModel):` |
+| `poovu: vaakku`, `ennam: akkam` | `poovu: str`, `ennam: int` |
+| `Chodyam`, `Utharam` | `Request`, `Response` |
+| `Vilaasam`, `Thirachil`, `Kaaryam`, `Thalakkettu` | `Path`, `Query`, `Body`, `Header` |
+| `Venam(f)` | `Depends(f)` |
 | `ith vila():` | `def vila():` |
-| `samaantharam ith vila():` | `async def vila():` |
+| `orumichu ith vila():` | `async def vila():` |
 | `x kaathirikku f() aanu` | `x = await f()` |
 | `x vitto` | `return x` |
-| `pizhavu HTTPException(404)` | `raise HTTPException(404)` |
+| `eriyu HTTPKuzhappam(avastha_code=404)` | `raise HTTPException(status_code=404)` |
 | `x aanengil:`, `allengil:` | `if x:`, `else:` |
 | `items ile oro item:` | `for item in items:` |
 | `koode f() aayi x:` | `with f() as x:` |
@@ -111,14 +117,19 @@ editing a `.mal` file, stop it and start it again.
 The [Malpy README](https://github.com/what-the-sid/malpy#language-reference) has the full list, and
 you can try the language [in your browser](https://what-the-sid.github.io/malpy/).
 
+These words always mean FastAPI's names, so don't use them for your own data: a field called
+`vivaram` would reach your users as `detail`. The English names still work too.
+
 Everything else is as in FastAPI, so its [documentation](https://fastapi.tiangolo.com) applies here too.
 
 ## How it works
 
 - The library is the `.mal` files in [`fastapi/`](fastapi). They were made from FastAPI
   0.168.4 with Malpy's own translator, not by hand.
-- Python's words are in Malayalam. Names, comments and documentation are still in English, because
-  other programs rely on the names.
+- Python's words and most names are in Malayalam. The words used for names are listed in
+  [`fastapi/malpy_words.txt`](fastapi/malpy_words.txt). Python still sees the English names, so other
+  programs keep working.
+- Rare technical words, file names, comments and documentation are still in English.
 - Two short Python files remain: `__init__.py`, which lets Python load the `.mal` files, and
   `__main__.py`, which lets `python -m fastapi` start.
 - Malpy turns each file into Python when it is first imported. Python saves the result, so later

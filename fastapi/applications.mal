@@ -1,57 +1,57 @@
 os konduvaa
 warnings konduvaa
-collections.abc il ninnu Awaitable, Callable, Coroutine, Sequence konduvaa
+collections.abc il ninnu Awaitable, Vilikkaavunna, Coroutine, Nira konduvaa
 enum il ninnu Enum konduvaa
-typing il ninnu Annotated, Any, Literal, TypeVar konduvaa
+typing il ninnu Kurippode, Enthum, Literal, InamVar konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi il ninnu routing konduvaa
-fastapi._body_limit il ninnu AppBodyLimitMiddleware konduvaa
-fastapi._form_limits il ninnu _FormLimits konduvaa
-fastapi.datastructures il ninnu Default, DefaultPlaceholder konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi il ninnu vazhinadathal konduvaa
+fastapi._body_limit il ninnu AppKaaryamParimithiIdanila konduvaa
+fastapi._form_limits il ninnu _FormParimithikal konduvaa
+fastapi.datastructures il ninnu Pathivu, PathivuPlaceholder konduvaa
 fastapi.exception_handlers il ninnu (
-    http_exception_handler,
-    request_validation_exception_handler,
-    websocket_request_validation_exception_handler,
+    http_kuzhappam_nokki,
+    chodyam_parishodhana_kuzhappam_nokki,
+    websocket_chodyam_parishodhana_kuzhappam_nokki,
 ) konduvaa
 fastapi.exceptions il ninnu (
-    FastAPIDeprecationWarning,
-    RequestValidationError,
-    WebSocketRequestValidationError,
+    FastAPIDeprecationMunnariyippu,
+    ChodyamParishodhanaPizha,
+    WebSocketChodyamParishodhanaPizha,
 ) konduvaa
-fastapi.middleware.asyncexitstack il ninnu AsyncExitStackMiddleware konduvaa
+fastapi.middleware.asyncexitstack il ninnu AsyncPurathuvaaAdukkuIdanila konduvaa
 fastapi.openapi.docs il ninnu (
-    get_redoc_html,
-    get_swagger_ui_html,
-    get_swagger_ui_oauth2_redirect_html,
+    edukku_redoc_html,
+    edukku_swagger_ui_html,
+    edukku_swagger_ui_oauth2_vazhimaattu_html,
 ) konduvaa
-fastapi.openapi.utils il ninnu get_openapi konduvaa
-fastapi.params il ninnu Dependency konduvaa
+fastapi.openapi.utils il ninnu edukku_openapi konduvaa
+fastapi.params il ninnu Aavashyam konduvaa
 fastapi.telemetry il ninnu TelemetryConfig konduvaa
 fastapi.telemetry._asgi il ninnu (
-    ExceptionTelemetryMiddleware,
+    KuzhappamTelemetryIdanila,
     NativeTelemetry,
     _legacy_otel,
 ) konduvaa
-fastapi.types il ninnu DecoratedCallable, IncEx konduvaa
-fastapi.utils il ninnu generate_unique_id konduvaa
+fastapi.types il ninnu DecoratedVilikkaavunna, IncEx konduvaa
+fastapi.utils il ninnu undaakku_ottaykku_id konduvaa
 starlette.applications il ninnu Starlette konduvaa
 starlette.datastructures il ninnu State konduvaa
-starlette.exceptions il ninnu HTTPException konduvaa
-starlette.middleware il ninnu Middleware konduvaa
-starlette.middleware.base il ninnu BaseHTTPMiddleware konduvaa
-starlette.middleware.errors il ninnu ServerErrorMiddleware konduvaa
-starlette.middleware.exceptions il ninnu ExceptionMiddleware konduvaa
-starlette.requests il ninnu Request konduvaa
-starlette.responses il ninnu HTMLResponse, JSONResponse, Response konduvaa
-starlette.routing il ninnu BaseRoute konduvaa
-starlette.types il ninnu ASGIApp, ExceptionHandler, Lifespan, Receive, Scope, Send konduvaa
-typing_extensions il ninnu deprecated konduvaa
+starlette.exceptions il ninnu HTTPKuzhappam konduvaa
+starlette.middleware il ninnu Idanila konduvaa
+starlette.middleware.base il ninnu AditharaHTTPIdanila konduvaa
+starlette.middleware.errors il ninnu ServerPizhaIdanila konduvaa
+starlette.middleware.exceptions il ninnu KuzhappamIdanila konduvaa
+starlette.requests il ninnu Chodyam konduvaa
+starlette.responses il ninnu HTMLUtharam, JSONUtharam, Utharam konduvaa
+starlette.routing il ninnu AditharaVazhi konduvaa
+starlette.types il ninnu ASGIApp, KuzhappamNokki, Aayussu, Vaangu, Paridhi, Ayakku konduvaa
+typing_extensions il ninnu pazhayathu konduvaa
 
-AppType TypeVar("AppType", bound="FastAPI") aanu
+AppInam InamVar("AppType", bound="FastAPI") aanu
 
 
-vargam FastAPI(Starlette):
+tharam FastAPI(Starlette):
     """
     `FastAPI` app class, the main entrypoint to use FastAPI.
 
@@ -68,11 +68,11 @@ vargam FastAPI(Starlette):
     """
 
     ith __init__(
-        self: AppType,
+        ente: AppInam,
         *,
-        telemetry: Annotated[
+        telemetry: Kurippode[
             TelemetryConfig | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Native OpenTelemetry configuration as a dictionary. Uses global
                 providers by default. Omitted options keep their defaults.
@@ -83,9 +83,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        debug: Annotated[
-            bool,
-            Doc(
+        debug: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Boolean indicating if debug tracebacks should be returned on server
                 errors.
@@ -95,9 +95,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        routes: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        vazhikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 **Note**: you probably shouldn't use this parameter, it is inherited
                 from Starlette and supported for compatibility.
@@ -107,7 +107,7 @@ vargam FastAPI(Starlette):
                 A list of routes to serve incoming HTTP and WebSocket requests.
                 """
             ),
-            deprecated(
+            pazhayathu(
                 """
                 You normally wouldn't use this parameter with FastAPI, it is inherited
                 from Starlette and supported for compatibility.
@@ -117,9 +117,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        title: Annotated[
-            str,
-            Doc(
+        thalakkuri: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The title of the API.
 
@@ -138,9 +138,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "FastAPI",
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A short summary of the API.
 
@@ -159,9 +159,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 '''
                 A description of the API. Supports Markdown (using
                 [CommonMark syntax](https://commonmark.org/)).
@@ -197,9 +197,9 @@ vargam FastAPI(Starlette):
                 '''
             ),
         ] = "",
-        version: Annotated[
-            str,
-            Doc(
+        pathippu: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The version of the API.
 
@@ -221,9 +221,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "0.1.0",
-        openapi_url: Annotated[
-            str | onnumilla,
-            Doc(
+        openapi_url: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 The URL where the OpenAPI schema will be served from.
 
@@ -244,9 +244,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "/openapi.json",
-        openapi_tags: Annotated[
-            list[dict[str, Any]] | onnumilla,
-            Doc(
+        openapi_koottangal: Kurippode[
+            pattika[nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 A list of tags used by OpenAPI, these are the same `tags` you can set
                 in the *path operations*, like:
@@ -304,9 +304,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        servers: Annotated[
-            list[dict[str, str | Any]] | onnumilla,
-            Doc(
+        servers: Kurippode[
+            pattika[nighandu[vaakku, vaakku | Enthum]] | onnumilla,
+            Kurippu(
                 """
                 A `list` of `dict`s with connectivity information to a target server.
 
@@ -353,9 +353,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of global dependencies declared with `Depends()` or
                 `Annotated[T, Depends(dependency_function)]`.
@@ -376,9 +376,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        default_response_class: Annotated[
-            type[Response],
-            Doc(
+        pathivu_utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 The default response class to be used.
 
@@ -395,10 +395,10 @@ vargam FastAPI(Starlette):
                 ```
                 """
             ),
-        ] = Default(JSONResponse),
-        redirect_slashes: Annotated[
-            bool,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        vazhimaattu_slashes: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Whether to detect and redirect slashes in URLs when the client doesn't
                 use the same format.
@@ -421,9 +421,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        docs_url: Annotated[
-            str | onnumilla,
-            Doc(
+        kurippukal_url: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 The path to the automatic interactive API documentation.
                 It is handled in the browser by Swagger UI.
@@ -445,9 +445,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "/docs",
-        redoc_url: Annotated[
-            str | onnumilla,
-            Doc(
+        redoc_url: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 The path to the alternative automatic interactive API documentation
                 provided by ReDoc.
@@ -469,9 +469,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "/redoc",
-        swagger_ui_oauth2_redirect_url: Annotated[
-            str | onnumilla,
-            Doc(
+        swagger_ui_oauth2_vazhimaattu_url: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 The OAuth2 redirect endpoint for the Swagger UI.
 
@@ -482,9 +482,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "/docs/oauth2-redirect",
-        swagger_ui_init_oauth: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        swagger_ui_init_oauth: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 OAuth2 configuration for the Swagger UI, by default shown at `/docs`.
 
@@ -493,9 +493,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        middleware: Annotated[
-            Sequence[Middleware] | onnumilla,
-            Doc(
+        idanila: Kurippode[
+            Nira[Idanila] | onnumilla,
+            Kurippu(
                 """
                 List of middleware to be added when creating the application.
 
@@ -507,13 +507,13 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        exception_handlers: Annotated[
-            dict[
-                int | type[Exception],
-                Callable[[Request, Any], Coroutine[Any, Any, Response]],
+        kuzhappam_nokkikal: Kurippode[
+            nighandu[
+                akkam | inam[Kuzhappam],
+                Vilikkaavunna[[Chodyam, Enthum], Coroutine[Enthum, Enthum, Utharam]],
             ]
             | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 A dictionary with handlers for exceptions.
 
@@ -525,9 +525,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        on_startup: Annotated[
-            Sequence[Callable[[], Any]] | onnumilla,
-            Doc(
+        on_startup: Kurippode[
+            Nira[Vilikkaavunna[[], Enthum]] | onnumilla,
+            Kurippu(
                 """
                 A list of startup event handler functions.
 
@@ -535,9 +535,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        on_shutdown: Annotated[
-            Sequence[Callable[[], Any]] | onnumilla,
-            Doc(
+        on_shutdown: Kurippode[
+            Nira[Vilikkaavunna[[], Enthum]] | onnumilla,
+            Kurippu(
                 """
                 A list of shutdown event handler functions.
 
@@ -545,9 +545,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        lifespan: Annotated[
-            Lifespan[AppType] | onnumilla,
-            Doc(
+        aayussu: Kurippode[
+            Aayussu[AppInam] | onnumilla,
+            Kurippu(
                 """
                 A [lifespan context manager](https://fastapi.tiangolo.com/advanced/lifespan/#use-a-lifespan-context-manager)
                 for application startup and shutdown.
@@ -556,9 +556,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        terms_of_service: Annotated[
-            str | onnumilla,
-            Doc(
+        terms_of_service: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A URL to the Terms of Service for your API.
 
@@ -575,9 +575,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        contact: Annotated[
-            dict[str, str | Any] | onnumilla,
-            Doc(
+        contact: Kurippode[
+            nighandu[vaakku, vaakku | Enthum] | onnumilla,
+            Kurippu(
                 """
                 A dictionary with the contact information for the exposed API.
 
@@ -608,9 +608,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        license_info: Annotated[
-            dict[str, str | Any] | onnumilla,
-            Doc(
+        license_arivu: Kurippode[
+            nighandu[vaakku, vaakku | Enthum] | onnumilla,
+            Kurippu(
                 """
                 A dictionary with the license information for the exposed API.
 
@@ -642,9 +642,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        root_path: Annotated[
-            str,
-            Doc(
+        veru_vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 Deprecated. Configure the server with
                 `fastapi run --root-path /api/v1` instead.
@@ -653,7 +653,7 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Behind a Proxy](https://fastapi.tiangolo.com/advanced/behind-a-proxy/).
                 """
             ),
-            deprecated(
+            pazhayathu(
                 """
                 The `root_path` parameter is deprecated. Configure the server's
                 root path instead, for example with
@@ -661,9 +661,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "",
-        root_path_in_servers: Annotated[
-            bool,
-            Doc(
+        veru_vilaasam_in_servers: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 To disable automatically generating the URLs in the `servers` field
                 in the autogenerated OpenAPI using the `root_path`.
@@ -681,9 +681,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses to be shown in OpenAPI.
 
@@ -697,9 +697,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 OpenAPI callbacks that should apply to all *path operations*.
 
@@ -710,9 +710,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        webhooks: Annotated[
-            routing.APIRouter | onnumilla,
-            Doc(
+        webhooks: Kurippode[
+            vazhinadathal.APIVazhikaatti | onnumilla,
+            Kurippu(
                 """
                 Add OpenAPI webhooks. This is similar to `callbacks` but it doesn't
                 depend on specific *path operations*.
@@ -726,9 +726,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark all *path operations* as deprecated. You probably don't need it,
                 but it's available.
@@ -740,9 +740,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 To include (or not) all the *path operations* in the generated OpenAPI.
                 You probably don't need it, but it's available.
@@ -754,9 +754,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        swagger_ui_parameters: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        swagger_ui_tharavakakal: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Parameters to configure Swagger UI, the autogenerated interactive API
                 documentation (by default at `/docs`).
@@ -766,9 +766,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -780,10 +780,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        separate_input_output_schemas: Annotated[
-            bool,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        verevere_input_output_roopangal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Whether to generate separate OpenAPI schemas for request body and
                 response body when the results would be more precise.
@@ -815,9 +815,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        openapi_external_docs: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_external_kurippukal: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 This field allows you to provide additional external documentation links.
                 If provided, it must be a dictionary containing:
@@ -841,9 +841,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        strict_content_type: Annotated[
-            bool,
-            Doc(
+        kadutha_ullatakkam_inam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Enable strict checking for request Content-Type headers.
 
@@ -864,9 +864,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -880,38 +880,38 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
     ) -> onnumilla:
-        self.max_body_size max_body_size aanu
-        self.debug debug aanu
-        self.title title aanu
-        self.summary summary aanu
-        self.description description aanu
-        self.version version aanu
-        self.terms_of_service terms_of_service aanu
-        self.contact contact aanu
-        self.license_info license_info aanu
-        self.openapi_url openapi_url aanu
-        self.openapi_tags openapi_tags aanu
-        self.root_path_in_servers root_path_in_servers aanu
-        self.docs_url docs_url aanu
-        self.redoc_url redoc_url aanu
-        self.swagger_ui_oauth2_redirect_url swagger_ui_oauth2_redirect_url aanu
-        self.swagger_ui_init_oauth swagger_ui_init_oauth aanu
-        self.swagger_ui_parameters swagger_ui_parameters aanu
-        self.servers servers allengil [] aanu
-        self.separate_input_output_schemas separate_input_output_schemas aanu
-        self.openapi_external_docs openapi_external_docs aanu
-        self.openapi_version: Annotated[
-            str,
-            Doc(
+        ente.koodiya_kaaryam_valippam koodiya_kaaryam_valippam aanu
+        ente.debug debug aanu
+        ente.thalakkuri thalakkuri aanu
+        ente.churukkam churukkam aanu
+        ente.vivaranam vivaranam aanu
+        ente.pathippu pathippu aanu
+        ente.terms_of_service terms_of_service aanu
+        ente.contact contact aanu
+        ente.license_arivu license_arivu aanu
+        ente.openapi_url openapi_url aanu
+        ente.openapi_koottangal openapi_koottangal aanu
+        ente.veru_vilaasam_in_servers veru_vilaasam_in_servers aanu
+        ente.kurippukal_url kurippukal_url aanu
+        ente.redoc_url redoc_url aanu
+        ente.swagger_ui_oauth2_vazhimaattu_url swagger_ui_oauth2_vazhimaattu_url aanu
+        ente.swagger_ui_init_oauth swagger_ui_init_oauth aanu
+        ente.swagger_ui_tharavakakal swagger_ui_tharavakakal aanu
+        ente.servers servers allengil [] aanu
+        ente.verevere_input_output_roopangal verevere_input_output_roopangal aanu
+        ente.openapi_external_kurippukal openapi_external_kurippukal aanu
+        ente.openapi_pathippu: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The version string of OpenAPI.
 
@@ -940,14 +940,14 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "3.1.0"
-        self.openapi_schema: dict[str, Any] | onnumilla = onnumilla
-        self._openapi_routes_version: int | onnumilla = onnumilla
-        self.openapi_url aanengil:
-            urappu self.title, "A title must be provided for OpenAPI, e.g.: 'My API'"
-            urappu self.version, "A version must be provided for OpenAPI, e.g.: '2.1.0'"
-        self.webhooks: Annotated[
-            routing.APIRouter,
-            Doc(
+        ente.openapi_roopam: nighandu[vaakku, Enthum] | onnumilla = onnumilla
+        ente._openapi_vazhikal_pathippu: akkam | onnumilla = onnumilla
+        ente.openapi_url aanengil:
+            urappu ente.thalakkuri, "A title must be provided for OpenAPI, e.g.: 'My API'"
+            urappu ente.pathippu, "A version must be provided for OpenAPI, e.g.: '2.1.0'"
+        ente.webhooks: Kurippode[
+            vazhinadathal.APIVazhikaatti,
+            Kurippu(
                 """
                 The `app.webhooks` attribute is an `APIRouter` with the *path
                 operations* that will be used just for documentation of webhooks.
@@ -956,19 +956,19 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for OpenAPI Webhooks](https://fastapi.tiangolo.com/advanced/openapi-webhooks/).
                 """
             ),
-        ] = webhooks allengil routing.APIRouter()
-        root_path aanengil:
-            warnings.warn(
+        ] = webhooks allengil vazhinadathal.APIVazhikaatti()
+        veru_vilaasam aanengil:
+            munnariyippukal.warn(
                 "The `root_path` parameter is deprecated. Configure the "
                 "server's root path instead, for example with "
                 "`fastapi run --root-path /api/v1`.",
-                category=FastAPIDeprecationWarning,
+                category=FastAPIDeprecationMunnariyippu,
                 stacklevel=2,
             )
-        self.root_path root_path aanu
-        self.state: Annotated[
+        ente.veru_vilaasam veru_vilaasam aanu
+        ente.state: Kurippode[
             State,
-            Doc(
+            Kurippu(
                 """
                 A state object for the application. This is the same object for the
                 entire application, it doesn't change from request to request.
@@ -983,9 +983,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = State()
-        self.dependency_overrides: Annotated[
-            dict[Callable[..., Any], Callable[..., Any]],
-            Doc(
+        ente.aavashyam_maattiyava: Kurippode[
+            nighandu[Vilikkaavunna[..., Enthum], Vilikkaavunna[..., Enthum]],
+            Kurippu(
                 """
                 A dictionary with overrides for the dependencies.
 
@@ -1000,42 +1000,42 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = {}
-        self.router: routing.APIRouter = routing.APIRouter(
-            routes=routes,
-            redirect_slashes=redirect_slashes,
-            dependency_overrides_provider=self,
+        ente.vazhikaatti: vazhinadathal.APIVazhikaatti = vazhinadathal.APIVazhikaatti(
+            vazhikal=vazhikal,
+            vazhimaattu_slashes=vazhimaattu_slashes,
+            aavashyam_maattiyava_tharunnavan=ente,
             on_startup=on_startup,
             on_shutdown=on_shutdown,
-            lifespan=lifespan,
-            default_response_class=default_response_class,
-            dependencies=dependencies,
-            callbacks=callbacks,
-            deprecated=deprecated,
-            include_in_schema=include_in_schema,
-            responses=responses,
-            generate_unique_id_function=generate_unique_id_function,
-            strict_content_type=strict_content_type,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+            aayussu=aayussu,
+            pathivu_utharam_tharam=pathivu_utharam_tharam,
+            aavashyangal=aavashyangal,
+            thirichuvilikal=thirichuvilikal,
+            pazhayathu=pazhayathu,
+            koottu_in_roopam=koottu_in_roopam,
+            utharangal=utharangal,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            kadutha_ullatakkam_inam=kadutha_ullatakkam_inam,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         )
-        self.router.lifespan_context routing._merge_lifespan_context(
-            self.router._lifespan_dependencies, self.router.lifespan_context
+        ente.vazhikaatti.aayussu_chuttupaadu vazhinadathal._merge_aayussu_chuttupaadu(
+            ente.vazhikaatti._aayussu_aavashyangal, ente.vazhikaatti.aayussu_chuttupaadu
         ) aanu
-        self.exception_handlers: dict[
-            Any, Callable[[Request, Any], Response | Awaitable[Response]]
-        ] = {} if exception_handlers is onnumilla else dict(exception_handlers)
-        self.exception_handlers.setdefault(HTTPException, http_exception_handler)
-        self.exception_handlers.setdefault(
-            RequestValidationError, request_validation_exception_handler
+        ente.kuzhappam_nokkikal: nighandu[
+            Enthum, Vilikkaavunna[[Chodyam, Enthum], Utharam | Awaitable[Utharam]]
+        ] = {} if kuzhappam_nokkikal is onnumilla else nighandu(kuzhappam_nokkikal)
+        ente.kuzhappam_nokkikal.setdefault(HTTPKuzhappam, http_kuzhappam_nokki)
+        ente.kuzhappam_nokkikal.setdefault(
+            ChodyamParishodhanaPizha, chodyam_parishodhana_kuzhappam_nokki
         )
 
         # Starlette still has incorrect type specification for the handlers
-        self.exception_handlers.setdefault(
-            WebSocketRequestValidationError,
-            websocket_request_validation_exception_handler,  # type: ignore[arg-type]
+        ente.kuzhappam_nokkikal.setdefault(
+            WebSocketChodyamParishodhanaPizha,
+            websocket_chodyam_parishodhana_kuzhappam_nokki,  # type: ignore[arg-type]
         )  # ty: ignore[no-matching-overload]
 
-        self._telemetry: TelemetryConfig = {
+        ente._telemetry: TelemetryConfig = {
             "tracer_provider": onnumilla,
             "meter_provider": onnumilla,
             "logger_provider": onnumilla,
@@ -1048,38 +1048,38 @@ vargam FastAPI(Starlette):
             "exclude": onnumilla,
             **(telemetry if telemetry is alla onnumilla else {}),
         }
-        self._native_telemetry NativeTelemetry(self._telemetry) aanu
+        ente._native_telemetry NativeTelemetry(ente._telemetry) aanu
 
-        self.user_middleware: list[Middleware] = (
-            [] if middleware is onnumilla else list(middleware)
+        ente.aal_idanila: pattika[Idanila] = (
+            [] if idanila is onnumilla else pattika(idanila)
         )
-        self.middleware_stack: ASGIApp | onnumilla = onnumilla
-        self.setup()
+        ente.idanila_adukku: ASGIApp | onnumilla = onnumilla
+        ente.setup()
 
-    ith build_middleware_stack(self) -> ASGIApp:
+    ith paniyu_idanila_adukku(ente) -> ASGIApp:
         # Duplicate/override from Starlette to add AsyncExitStackMiddleware
         # inside of ExceptionMiddleware, inside of custom user middlewares
-        debug self.debug aanu
-        error_handler onnumilla aanu
-        exception_handlers: dict[Any, ExceptionHandler] = {}
+        debug ente.debug aanu
+        pizha_nokki onnumilla aanu
+        kuzhappam_nokkikal: nighandu[Enthum, KuzhappamNokki] = {}
 
-        self.exception_handlers.items() ile oro key, value:
-            key in (500, Exception) aanengil:
-                error_handler value aanu
+        ente.kuzhappam_nokkikal.saadhanangal() ile oro thaakkol, vila:
+            thaakkol in (500, Kuzhappam) aanengil:
+                pizha_nokki vila aanu
             allengil:
-                exception_handlers[key] value aanu
+                kuzhappam_nokkikal[thaakkol] vila aanu
 
-        middleware (
+        idanila (
             [
-                Middleware(ServerErrorMiddleware, handler=error_handler, debug=debug),
-                Middleware(ExceptionTelemetryMiddleware),
-                Middleware(AppBodyLimitMiddleware, max_body_size=self.max_body_size),
+                Idanila(ServerPizhaIdanila, nokki=pizha_nokki, debug=debug),
+                Idanila(KuzhappamTelemetryIdanila),
+                Idanila(AppKaaryamParimithiIdanila, koodiya_kaaryam_valippam=ente.koodiya_kaaryam_valippam),
             ]
-            + self.user_middleware
+            + ente.aal_idanila
             + [
-                Middleware(
-                    ExceptionMiddleware,
-                    handlers=exception_handlers,
+                Idanila(
+                    KuzhappamIdanila,
+                    nokkikal=kuzhappam_nokkikal,
                     debug=debug,
                 ),
                 # Add FastAPI-specific AsyncExitStackMiddleware for closing files.
@@ -1101,16 +1101,16 @@ vargam FastAPI(Starlette):
                 # user middlewares, the same context is used.
                 # This is currently not needed, only for closing files, but used to be
                 # important when dependencies with yield were closed here.
-                Middleware(AsyncExitStackMiddleware),
+                Idanila(AsyncPurathuvaaAdukkuIdanila),
             ]
         ) aanu
 
-        app self.router aanu
-        reversed(middleware) ile oro cls, args, kwargs:
+        app ente.vazhikaatti aanu
+        reversed(idanila) ile oro cls, args, kwargs:
             app cls(app, *args, **kwargs) aanu
         app vitto
 
-    ith openapi(self) -> dict[str, Any]:
+    ith openapi(ente) -> nighandu[vaakku, Enthum]:
         """
         Generate the OpenAPI schema of the application. This is called by FastAPI
         internally.
@@ -1124,146 +1124,146 @@ vargam FastAPI(Starlette):
         Read more in the
         [FastAPI docs for OpenAPI](https://fastapi.tiangolo.com/how-to/extending-openapi/).
         """
-        routes_version self.router._get_routes_version() aanu
-        alla self.openapi_schema allengil self._openapi_routes_version != routes_version aanengil:
-            self.openapi_schema get_openapi(
-                title=self.title,
-                version=self.version,
-                openapi_version=self.openapi_version,
-                summary=self.summary,
-                description=self.description,
-                terms_of_service=self.terms_of_service,
-                contact=self.contact,
-                license_info=self.license_info,
-                routes=self.routes,
-                webhooks=self.webhooks.routes,
-                tags=self.openapi_tags,
-                servers=self.servers,
-                separate_input_output_schemas=self.separate_input_output_schemas,
-                external_docs=self.openapi_external_docs,
+        vazhikal_pathippu ente.vazhikaatti._edukku_vazhikal_pathippu() aanu
+        alla ente.openapi_roopam allengil ente._openapi_vazhikal_pathippu != vazhikal_pathippu aanengil:
+            ente.openapi_roopam edukku_openapi(
+                thalakkuri=ente.thalakkuri,
+                pathippu=ente.pathippu,
+                openapi_pathippu=ente.openapi_pathippu,
+                churukkam=ente.churukkam,
+                vivaranam=ente.vivaranam,
+                terms_of_service=ente.terms_of_service,
+                contact=ente.contact,
+                license_arivu=ente.license_arivu,
+                vazhikal=ente.vazhikal,
+                webhooks=ente.webhooks.vazhikal,
+                koottangal=ente.openapi_koottangal,
+                servers=ente.servers,
+                verevere_input_output_roopangal=ente.verevere_input_output_roopangal,
+                external_kurippukal=ente.openapi_external_kurippukal,
             ) aanu
-            self._openapi_routes_version routes_version aanu
-        self.openapi_schema vitto
+            ente._openapi_vazhikal_pathippu vazhikal_pathippu aanu
+        ente.openapi_roopam vitto
 
-    ith setup(self) -> onnumilla:
-        self.openapi_url aanengil:
+    ith setup(ente) -> onnumilla:
+        ente.openapi_url aanengil:
 
-            samaantharam ith openapi(req: Request) -> JSONResponse:
-                root_path req.scope.get("root_path", "").rstrip("/") aanu
-                schema self.openapi() aanu
-                root_path um self.root_path_in_servers aanengil:
-                    server_urls {s.get("url") for s in schema.get("servers", [])} aanu
-                    server_urls il root_path illengil:
-                        schema dict(schema) aanu
-                        schema["servers"] [{"url": root_path}] + schema.get(
+            orumichu ith openapi(req: Chodyam) -> JSONUtharam:
+                veru_vilaasam req.paridhi.edukku("root_path", "").rstrip("/") aanu
+                roopam ente.openapi() aanu
+                veru_vilaasam um ente.veru_vilaasam_in_servers aanengil:
+                    server_urls {s.edukku("url") for s in roopam.edukku("servers", [])} aanu
+                    server_urls il veru_vilaasam illengil:
+                        roopam nighandu(roopam) aanu
+                        roopam["servers"] [{"url": veru_vilaasam}] + roopam.edukku(
                             "servers", []
                         ) aanu
-                JSONResponse(schema) vitto
+                JSONUtharam(roopam) vitto
 
-            self.add_route(self.openapi_url, openapi, include_in_schema=thettu)
-        self.openapi_url um self.docs_url aanengil:
+            ente.cherkku_vazhi(ente.openapi_url, openapi, koottu_in_roopam=thettu)
+        ente.openapi_url um ente.kurippukal_url aanengil:
 
-            samaantharam ith swagger_ui_html(req: Request) -> HTMLResponse:
-                root_path req.scope.get("root_path", "").rstrip("/") aanu
-                openapi_url root_path + self.openapi_url aanu
-                oauth2_redirect_url self.swagger_ui_oauth2_redirect_url aanu
-                oauth2_redirect_url aanengil:
-                    oauth2_redirect_url root_path + oauth2_redirect_url aanu
-                get_swagger_ui_html(
+            orumichu ith swagger_ui_html(req: Chodyam) -> HTMLUtharam:
+                veru_vilaasam req.paridhi.edukku("root_path", "").rstrip("/") aanu
+                openapi_url veru_vilaasam + ente.openapi_url aanu
+                oauth2_vazhimaattu_url ente.swagger_ui_oauth2_vazhimaattu_url aanu
+                oauth2_vazhimaattu_url aanengil:
+                    oauth2_vazhimaattu_url veru_vilaasam + oauth2_vazhimaattu_url aanu
+                edukku_swagger_ui_html(
                     openapi_url=openapi_url,
-                    title=f"{self.title} - Swagger UI",
-                    oauth2_redirect_url=oauth2_redirect_url,
-                    init_oauth=self.swagger_ui_init_oauth,
-                    swagger_ui_parameters=self.swagger_ui_parameters,
+                    thalakkuri=f"{ente.thalakkuri} - Swagger UI",
+                    oauth2_vazhimaattu_url=oauth2_vazhimaattu_url,
+                    init_oauth=ente.swagger_ui_init_oauth,
+                    swagger_ui_tharavakakal=ente.swagger_ui_tharavakakal,
                 ) vitto
 
-            self.add_route(self.docs_url, swagger_ui_html, include_in_schema=thettu)
+            ente.cherkku_vazhi(ente.kurippukal_url, swagger_ui_html, koottu_in_roopam=thettu)
 
-            self.swagger_ui_oauth2_redirect_url aanengil:
+            ente.swagger_ui_oauth2_vazhimaattu_url aanengil:
 
-                samaantharam ith swagger_ui_redirect(req: Request) -> HTMLResponse:
-                    get_swagger_ui_oauth2_redirect_html() vitto
+                orumichu ith swagger_ui_vazhimaattu(req: Chodyam) -> HTMLUtharam:
+                    edukku_swagger_ui_oauth2_vazhimaattu_html() vitto
 
-                self.add_route(
-                    self.swagger_ui_oauth2_redirect_url,
-                    swagger_ui_redirect,
-                    include_in_schema=thettu,
+                ente.cherkku_vazhi(
+                    ente.swagger_ui_oauth2_vazhimaattu_url,
+                    swagger_ui_vazhimaattu,
+                    koottu_in_roopam=thettu,
                 )
-        self.openapi_url um self.redoc_url aanengil:
+        ente.openapi_url um ente.redoc_url aanengil:
 
-            samaantharam ith redoc_html(req: Request) -> HTMLResponse:
-                root_path req.scope.get("root_path", "").rstrip("/") aanu
-                openapi_url root_path + self.openapi_url aanu
-                get_redoc_html(
-                    openapi_url=openapi_url, title=f"{self.title} - ReDoc"
+            orumichu ith redoc_html(req: Chodyam) -> HTMLUtharam:
+                veru_vilaasam req.paridhi.edukku("root_path", "").rstrip("/") aanu
+                openapi_url veru_vilaasam + ente.openapi_url aanu
+                edukku_redoc_html(
+                    openapi_url=openapi_url, thalakkuri=f"{ente.thalakkuri} - ReDoc"
                 ) vitto
 
-            self.add_route(self.redoc_url, redoc_html, include_in_schema=thettu)
+            ente.cherkku_vazhi(ente.redoc_url, redoc_html, koottu_in_roopam=thettu)
 
-    samaantharam ith __call__(self, scope: Scope, receive: Receive, send: Send) -> onnumilla:
-        self.root_path aanengil:
-            scope["root_path"] self.root_path aanu
-        scope["type"] "lifespan" aanengil:
-            fastapi.telemetry._runtime il ninnu lifespan konduvaa
+    orumichu ith __call__(ente, paridhi: Paridhi, vaangu: Vaangu, ayakku: Ayakku) -> onnumilla:
+        ente.veru_vilaasam aanengil:
+            paridhi["root_path"] ente.veru_vilaasam aanu
+        paridhi["type"] "lifespan" aanengil:
+            fastapi.telemetry._runtime il ninnu aayussu konduvaa
 
-            kaathirikku lifespan(
-                config=self._telemetry,
+            kaathirikku aayussu(
+                config=ente._telemetry,
                 app=super().__call__,
-                scope=scope,
-                receive=receive,
-                send=send,
+                paridhi=paridhi,
+                vaangu=vaangu,
+                ayakku=ayakku,
             )
             vitto
         (
-            scope["type"] alla in ("http", "websocket")
-            allengil "fastapi.telemetry" in scope
-            allengil alla self._native_telemetry.enabled()
+            paridhi["type"] alla in ("http", "websocket")
+            allengil "fastapi.telemetry" in paridhi
+            allengil alla ente._native_telemetry.enabled()
         ) aanengil:
-            kaathirikku super().__call__(scope, receive, send)
+            kaathirikku super().__call__(paridhi, vaangu, ayakku)
             vitto
-        self.middleware_stack is onnumilla aanengil:
-            self.middleware_stack self.build_middleware_stack() aanu
-        scope["app"] self aanu
-        kaathirikku self._native_telemetry(
+        ente.idanila_adukku is onnumilla aanengil:
+            ente.idanila_adukku ente.paniyu_idanila_adukku() aanu
+        paridhi["app"] ente aanu
+        kaathirikku ente._native_telemetry(
             app=super().__call__,
-            scope=scope,
-            receive=receive,
-            send=send,
-            legacy_otel=_legacy_otel(self.middleware_stack),
+            paridhi=paridhi,
+            vaangu=vaangu,
+            ayakku=ayakku,
+            legacy_otel=_legacy_otel(ente.idanila_adukku),
         )
 
-    ith add_api_route(
-        self,
-        path: str,
-        endpoint: Callable[..., Any],
+    ith cherkku_api_vazhi(
+        ente,
+        vilaasam: vaakku,
+        lakshyam: Vilikkaavunna[..., Enthum],
         *,
-        response_model: Any = Default(onnumilla),
-        status_code: int | onnumilla = onnumilla,
-        tags: list[str | Enum] | onnumilla = onnumilla,
-        dependencies: Sequence[Dependency] | onnumilla = onnumilla,
-        summary: str | onnumilla = onnumilla,
-        description: str | onnumilla = onnumilla,
-        response_description: str = "Successful Response",
-        responses: dict[int | str, dict[str, Any]] | onnumilla = onnumilla,
-        deprecated: bool | onnumilla = onnumilla,
-        methods: list[str] | onnumilla = onnumilla,
-        operation_id: str | onnumilla = onnumilla,
-        response_model_include: IncEx | onnumilla = onnumilla,
-        response_model_exclude: IncEx | onnumilla = onnumilla,
-        response_model_by_alias: bool = sheri,
-        response_model_exclude_unset: bool = thettu,
-        response_model_exclude_defaults: bool = thettu,
-        response_model_exclude_none: bool = thettu,
-        include_in_schema: bool = sheri,
-        response_class: type[Response] | DefaultPlaceholder = Default(JSONResponse),
-        name: str | onnumilla = onnumilla,
-        openapi_extra: dict[str, Any] | onnumilla = onnumilla,
-        generate_unique_id_function: Callable[[routing.APIRoute], str] = Default(
-            generate_unique_id
+        utharam_maathruka: Enthum = Pathivu(onnumilla),
+        avastha_code: akkam | onnumilla = onnumilla,
+        koottangal: pattika[vaakku | Enum] | onnumilla = onnumilla,
+        aavashyangal: Nira[Aavashyam] | onnumilla = onnumilla,
+        churukkam: vaakku | onnumilla = onnumilla,
+        vivaranam: vaakku | onnumilla = onnumilla,
+        utharam_vivaranam: vaakku = "Successful Response",
+        utharangal: nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla = onnumilla,
+        pazhayathu: sheriyo | onnumilla = onnumilla,
+        methods: pattika[vaakku] | onnumilla = onnumilla,
+        joli_id: vaakku | onnumilla = onnumilla,
+        utharam_maathruka_koottu: IncEx | onnumilla = onnumilla,
+        utharam_maathruka_ozhivaakku: IncEx | onnumilla = onnumilla,
+        utharam_maathruka_by_vilipperu: sheriyo = sheri,
+        utharam_maathruka_ozhivaakku_vekkaatha: sheriyo = thettu,
+        utharam_maathruka_ozhivaakku_pathivukal: sheriyo = thettu,
+        utharam_maathruka_ozhivaakku_none: sheriyo = thettu,
+        koottu_in_roopam: sheriyo = sheri,
+        utharam_tharam: inam[Utharam] | PathivuPlaceholder = Pathivu(JSONUtharam),
+        peru: vaakku | onnumilla = onnumilla,
+        openapi_adhikam: nighandu[vaakku, Enthum] | onnumilla = onnumilla,
+        undaakku_ottaykku_id_pravruthi: Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku] = Pathivu(
+            undaakku_ottaykku_id
         ),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -1277,74 +1277,74 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
     ) -> onnumilla:
-        self.router.add_api_route(
-            path,
-            endpoint=endpoint,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
+        ente.vazhikaatti.cherkku_api_vazhi(
+            vilaasam,
+            lakshyam=lakshyam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
             methods=methods,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         )
 
     ith frontend(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path prefix where the frontend build should be served.
                 """
             ),
         ],
         *,
-        directory: Annotated[
-            str | os.PathLike[str],
-            Doc(
+        directory: Kurippode[
+            vaakku | os.VilaasamLike[vaakku],
+            Kurippu(
                 """
                 The directory containing the static frontend build output.
                 """
             ),
         ],
-        fallback: Annotated[
+        pakaram: Kurippode[
             Literal["auto", "index.html", "404.html"] | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 The fallback file behavior for missing frontend paths.
                 """
             ),
         ] = "auto",
-        check_dir: Annotated[
-            bool | Literal["auto"],
-            Doc(
+        nokku_dir: Kurippode[
+            sheriyo | Literal["auto"],
+            Kurippu(
                 """
                 Check that the frontend directory exists when the app is created. When
                 set to `"auto"`, skip the check with a warning when `FASTAPI_ENV` is
@@ -1384,47 +1384,47 @@ vargam FastAPI(Starlette):
         app.frontend("/", directory="dist")
         ```
         """
-        check_dir routing._resolve_frontend_check_dir(
-            directory=directory, check_dir=check_dir
+        nokku_dir vazhinadathal._resolve_frontend_nokku_dir(
+            directory=directory, nokku_dir=nokku_dir
         ) aanu
-        self.router.frontend(
-            path,
+        ente.vazhikaatti.frontend(
+            vilaasam,
             directory=directory,
-            fallback=fallback,
-            check_dir=check_dir,
+            pakaram=pakaram,
+            nokku_dir=nokku_dir,
         )
 
-    ith api_route(
-        self,
-        path: str,
+    ith api_vazhi(
+        ente,
+        vilaasam: vaakku,
         *,
-        response_model: Any = Default(onnumilla),
-        status_code: int | onnumilla = onnumilla,
-        tags: list[str | Enum] | onnumilla = onnumilla,
-        dependencies: Sequence[Dependency] | onnumilla = onnumilla,
-        summary: str | onnumilla = onnumilla,
-        description: str | onnumilla = onnumilla,
-        response_description: str = "Successful Response",
-        responses: dict[int | str, dict[str, Any]] | onnumilla = onnumilla,
-        deprecated: bool | onnumilla = onnumilla,
-        methods: list[str] | onnumilla = onnumilla,
-        operation_id: str | onnumilla = onnumilla,
-        response_model_include: IncEx | onnumilla = onnumilla,
-        response_model_exclude: IncEx | onnumilla = onnumilla,
-        response_model_by_alias: bool = sheri,
-        response_model_exclude_unset: bool = thettu,
-        response_model_exclude_defaults: bool = thettu,
-        response_model_exclude_none: bool = thettu,
-        include_in_schema: bool = sheri,
-        response_class: type[Response] = Default(JSONResponse),
-        name: str | onnumilla = onnumilla,
-        openapi_extra: dict[str, Any] | onnumilla = onnumilla,
-        generate_unique_id_function: Callable[[routing.APIRoute], str] = Default(
-            generate_unique_id
+        utharam_maathruka: Enthum = Pathivu(onnumilla),
+        avastha_code: akkam | onnumilla = onnumilla,
+        koottangal: pattika[vaakku | Enum] | onnumilla = onnumilla,
+        aavashyangal: Nira[Aavashyam] | onnumilla = onnumilla,
+        churukkam: vaakku | onnumilla = onnumilla,
+        vivaranam: vaakku | onnumilla = onnumilla,
+        utharam_vivaranam: vaakku = "Successful Response",
+        utharangal: nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla = onnumilla,
+        pazhayathu: sheriyo | onnumilla = onnumilla,
+        methods: pattika[vaakku] | onnumilla = onnumilla,
+        joli_id: vaakku | onnumilla = onnumilla,
+        utharam_maathruka_koottu: IncEx | onnumilla = onnumilla,
+        utharam_maathruka_ozhivaakku: IncEx | onnumilla = onnumilla,
+        utharam_maathruka_by_vilipperu: sheriyo = sheri,
+        utharam_maathruka_ozhivaakku_vekkaatha: sheriyo = thettu,
+        utharam_maathruka_ozhivaakku_pathivukal: sheriyo = thettu,
+        utharam_maathruka_ozhivaakku_none: sheriyo = thettu,
+        koottu_in_roopam: sheriyo = sheri,
+        utharam_tharam: inam[Utharam] = Pathivu(JSONUtharam),
+        peru: vaakku | onnumilla = onnumilla,
+        openapi_adhikam: nighandu[vaakku, Enthum] | onnumilla = onnumilla,
+        undaakku_ottaykku_id_pravruthi: Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku] = Pathivu(
+            undaakku_ottaykku_id
         ),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -1438,85 +1438,85 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
-        ith decorator(func: DecoratedCallable) -> DecoratedCallable:
-            self.router.add_api_route(
-                path,
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
+        ith decorator(func: DecoratedVilikkaavunna) -> DecoratedVilikkaavunna:
+            ente.vazhikaatti.cherkku_api_vazhi(
+                vilaasam,
                 func,
-                response_model=response_model,
-                status_code=status_code,
-                tags=tags,
-                dependencies=dependencies,
-                summary=summary,
-                description=description,
-                response_description=response_description,
-                responses=responses,
-                deprecated=deprecated,
+                utharam_maathruka=utharam_maathruka,
+                avastha_code=avastha_code,
+                koottangal=koottangal,
+                aavashyangal=aavashyangal,
+                churukkam=churukkam,
+                vivaranam=vivaranam,
+                utharam_vivaranam=utharam_vivaranam,
+                utharangal=utharangal,
+                pazhayathu=pazhayathu,
                 methods=methods,
-                operation_id=operation_id,
-                response_model_include=response_model_include,
-                response_model_exclude=response_model_exclude,
-                response_model_by_alias=response_model_by_alias,
-                response_model_exclude_unset=response_model_exclude_unset,
-                response_model_exclude_defaults=response_model_exclude_defaults,
-                response_model_exclude_none=response_model_exclude_none,
-                include_in_schema=include_in_schema,
-                response_class=response_class,
-                name=name,
-                openapi_extra=openapi_extra,
-                generate_unique_id_function=generate_unique_id_function,
-                max_body_size=max_body_size,
-                form_limits=form_limits,
+                joli_id=joli_id,
+                utharam_maathruka_koottu=utharam_maathruka_koottu,
+                utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+                utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+                utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+                utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+                utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+                koottu_in_roopam=koottu_in_roopam,
+                utharam_tharam=utharam_tharam,
+                peru=peru,
+                openapi_adhikam=openapi_adhikam,
+                undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+                koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+                form_parimithikal=form_parimithikal,
             )
             func vitto
 
         decorator vitto
 
-    ith add_api_websocket_route(
-        self,
-        path: str,
-        endpoint: Callable[..., Any],
-        name: str | onnumilla = onnumilla,
+    ith cherkku_api_websocket_vazhi(
+        ente,
+        vilaasam: vaakku,
+        lakshyam: Vilikkaavunna[..., Enthum],
+        peru: vaakku | onnumilla = onnumilla,
         *,
-        dependencies: Sequence[Dependency] | onnumilla = onnumilla,
+        aavashyangal: Nira[Aavashyam] | onnumilla = onnumilla,
     ) -> onnumilla:
-        self.router.add_api_websocket_route(
-            path,
-            endpoint,
-            name=name,
-            dependencies=dependencies,
+        ente.vazhikaatti.cherkku_api_websocket_vazhi(
+            vilaasam,
+            lakshyam,
+            peru=peru,
+            aavashyangal=aavashyangal,
         )
 
     ith websocket(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 WebSocket path.
                 """
             ),
         ],
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A name for the WebSocket. Only used internally.
                 """
             ),
         ] = onnumilla,
         *,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this WebSocket, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -1526,7 +1526,7 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Decorate a WebSocket function.
 
@@ -1549,25 +1549,25 @@ vargam FastAPI(Starlette):
         ```
         """
 
-        ith decorator(func: DecoratedCallable) -> DecoratedCallable:
-            self.add_api_websocket_route(
-                path,
+        ith decorator(func: DecoratedVilikkaavunna) -> DecoratedVilikkaavunna:
+            ente.cherkku_api_websocket_vazhi(
+                vilaasam,
                 func,
-                name=name,
-                dependencies=dependencies,
+                peru=peru,
+                aavashyangal=aavashyangal,
             )
             func vitto
 
         decorator vitto
 
-    ith include_router(
-        self,
-        router: Annotated[routing.APIRouter, Doc("The `APIRouter` to include.")],
+    ith koottu_vazhikaatti(
+        ente,
+        vazhikaatti: Kurippode[vazhinadathal.APIVazhikaatti, Kurippu("The `APIRouter` to include.")],
         *,
-        prefix: Annotated[str, Doc("An optional path prefix for the router.")] = "",
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        munnil: Kurippode[vaakku, Kurippu("An optional path prefix for the router.")] = "",
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to all the *path operations* in this
                 router.
@@ -1579,9 +1579,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for all *path operations* in this router,
                 declared with `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -1607,9 +1607,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses to be shown in OpenAPI.
 
@@ -1623,9 +1623,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark all the *path operations* in this router as deprecated.
 
@@ -1648,9 +1648,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include (or not) all the *path operations* in this router in the
                 generated OpenAPI schema.
@@ -1674,9 +1674,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        default_response_class: Annotated[
-            type[Response],
-            Doc(
+        pathivu_utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Default response class to be used for the *path operations* in this
                 router.
@@ -1701,10 +1701,10 @@ vargam FastAPI(Starlette):
                 ```
                 """
             ),
-        ] = Default(JSONResponse),
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -1718,9 +1718,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -1732,10 +1732,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -1749,9 +1749,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
@@ -1776,26 +1776,26 @@ vargam FastAPI(Starlette):
         app.include_router(users_router)
         ```
         """
-        self.router.include_router(
-            router,
-            prefix=prefix,
-            tags=tags,
-            dependencies=dependencies,
-            responses=responses,
-            deprecated=deprecated,
-            include_in_schema=include_in_schema,
-            default_response_class=default_response_class,
-            callbacks=callbacks,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.koottu_vazhikaatti(
+            vazhikaatti,
+            munnil=munnil,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            koottu_in_roopam=koottu_in_roopam,
+            pathivu_utharam_tharam=pathivu_utharam_tharam,
+            thirichuvilikal=thirichuvilikal,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         )
 
-    ith get(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+    ith edukku(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -1804,9 +1804,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -1837,10 +1837,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -1851,9 +1851,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -1864,9 +1864,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -1876,9 +1876,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -1889,9 +1889,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -1907,9 +1907,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -1917,9 +1917,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -1927,9 +1927,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -1937,9 +1937,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -1957,9 +1957,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -1969,9 +1969,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -1981,9 +1981,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -1993,9 +1993,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -2011,9 +2011,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -2028,9 +2028,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -2045,9 +2045,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -2058,9 +2058,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -2070,18 +2070,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -2095,9 +2095,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -2107,9 +2107,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -2121,10 +2121,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -2138,15 +2138,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP GET operation.
 
@@ -2162,39 +2162,39 @@ vargam FastAPI(Starlette):
             return [{"name": "Empanada"}, {"name": "Arepa"}]
         ```
         """
-        self.router.get(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.edukku(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
-    ith put(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+    ith maattu(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -2203,9 +2203,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -2236,10 +2236,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -2250,9 +2250,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -2263,9 +2263,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -2275,9 +2275,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -2288,9 +2288,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -2306,9 +2306,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -2316,9 +2316,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -2326,9 +2326,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -2336,9 +2336,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -2356,9 +2356,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -2368,9 +2368,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -2380,9 +2380,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -2392,9 +2392,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -2410,9 +2410,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -2427,9 +2427,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -2444,9 +2444,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -2457,9 +2457,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -2469,18 +2469,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -2494,9 +2494,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -2506,9 +2506,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -2520,10 +2520,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -2537,15 +2537,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP PUT operation.
 
@@ -2566,39 +2566,39 @@ vargam FastAPI(Starlette):
             return {"message": "Item replaced", "id": item_id}
         ```
         """
-        self.router.put(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.maattu(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
-    ith post(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+    ith kodukku(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -2607,9 +2607,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -2640,10 +2640,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -2654,9 +2654,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -2667,9 +2667,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -2679,9 +2679,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -2692,9 +2692,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -2710,9 +2710,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -2720,9 +2720,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -2730,9 +2730,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -2740,9 +2740,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -2760,9 +2760,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -2772,9 +2772,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -2784,9 +2784,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -2796,9 +2796,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -2814,9 +2814,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -2831,9 +2831,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -2848,9 +2848,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -2861,9 +2861,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -2873,18 +2873,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -2898,9 +2898,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -2910,9 +2910,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -2924,10 +2924,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -2941,15 +2941,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP POST operation.
 
@@ -2970,39 +2970,39 @@ vargam FastAPI(Starlette):
             return {"message": "Item created"}
         ```
         """
-        self.router.post(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.kodukku(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
-    ith delete(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+    ith kalayu(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -3011,9 +3011,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -3044,10 +3044,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -3058,9 +3058,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -3071,9 +3071,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -3083,9 +3083,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -3096,9 +3096,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -3114,9 +3114,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -3124,9 +3124,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -3134,9 +3134,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -3144,9 +3144,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -3164,9 +3164,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -3176,9 +3176,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -3188,9 +3188,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -3200,9 +3200,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -3218,9 +3218,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -3235,9 +3235,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -3252,9 +3252,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -3265,9 +3265,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -3277,18 +3277,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -3302,9 +3302,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -3314,9 +3314,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -3328,10 +3328,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -3345,15 +3345,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP DELETE operation.
 
@@ -3369,39 +3369,39 @@ vargam FastAPI(Starlette):
             return {"message": "Item deleted"}
         ```
         """
-        self.router.delete(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.kalayu(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
     ith options(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -3410,9 +3410,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -3443,10 +3443,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -3457,9 +3457,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -3470,9 +3470,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -3482,9 +3482,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -3495,9 +3495,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -3513,9 +3513,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -3523,9 +3523,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -3533,9 +3533,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -3543,9 +3543,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -3563,9 +3563,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -3575,9 +3575,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -3587,9 +3587,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -3599,9 +3599,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -3617,9 +3617,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -3634,9 +3634,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -3651,9 +3651,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -3664,9 +3664,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -3676,18 +3676,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -3701,9 +3701,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -3713,9 +3713,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -3727,10 +3727,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -3744,15 +3744,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP OPTIONS operation.
 
@@ -3768,39 +3768,39 @@ vargam FastAPI(Starlette):
             return {"additions": ["Aji", "Guacamole"]}
         ```
         """
-        self.router.options(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.options(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
     ith head(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -3809,9 +3809,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -3842,10 +3842,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -3856,9 +3856,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -3869,9 +3869,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -3881,9 +3881,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -3894,9 +3894,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -3912,9 +3912,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -3922,9 +3922,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -3932,9 +3932,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -3942,9 +3942,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -3962,9 +3962,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -3974,9 +3974,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -3986,9 +3986,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -3998,9 +3998,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -4016,9 +4016,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -4033,9 +4033,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -4050,9 +4050,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -4063,9 +4063,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -4075,18 +4075,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -4100,9 +4100,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -4112,9 +4112,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -4126,10 +4126,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -4143,15 +4143,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP HEAD operation.
 
@@ -4167,39 +4167,39 @@ vargam FastAPI(Starlette):
             response.headers["X-Cat-Dog"] = "Alone in the world"
         ```
         """
-        self.router.head(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.head(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
-    ith patch(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+    ith thiruthu(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -4208,9 +4208,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -4241,10 +4241,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -4255,9 +4255,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -4268,9 +4268,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -4280,9 +4280,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -4293,9 +4293,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -4311,9 +4311,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -4321,9 +4321,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -4331,9 +4331,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -4341,9 +4341,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -4361,9 +4361,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -4373,9 +4373,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -4385,9 +4385,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -4397,9 +4397,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -4415,9 +4415,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -4432,9 +4432,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -4449,9 +4449,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -4462,9 +4462,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -4474,18 +4474,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -4499,9 +4499,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -4511,9 +4511,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -4525,10 +4525,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -4542,15 +4542,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP PATCH operation.
 
@@ -4571,39 +4571,39 @@ vargam FastAPI(Starlette):
             return {"message": "Item updated in place"}
         ```
         """
-        self.router.patch(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.thiruthu(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
     ith trace(
-        self,
-        path: Annotated[
-            str,
-            Doc(
+        ente,
+        vilaasam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL path to be used for this *path operation*.
 
@@ -4612,9 +4612,9 @@ vargam FastAPI(Starlette):
             ),
         ],
         *,
-        response_model: Annotated[
-            Any,
-            Doc(
+        utharam_maathruka: Kurippode[
+            Enthum,
+            Kurippu(
                 """
                 The type to use for the response.
 
@@ -4645,10 +4645,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Response Model](https://fastapi.tiangolo.com/tutorial/response-model/).
                 """
             ),
-        ] = Default(onnumilla),
-        status_code: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(onnumilla),
+        avastha_code: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 The default status code to be used for the response.
 
@@ -4659,9 +4659,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        tags: Annotated[
-            list[str | Enum] | onnumilla,
-            Doc(
+        koottangal: Kurippode[
+            pattika[vaakku | Enum] | onnumilla,
+            Kurippu(
                 """
                 A list of tags to be applied to the *path operation*.
 
@@ -4672,9 +4672,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        dependencies: Annotated[
-            Sequence[Dependency] | onnumilla,
-            Doc(
+        aavashyangal: Kurippode[
+            Nira[Aavashyam] | onnumilla,
+            Kurippu(
                 """
                 A list of dependencies for this *path operation*, declared with
                 `Depends()` or `Annotated[T, Depends(dependency_function)]`.
@@ -4684,9 +4684,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        summary: Annotated[
-            str | onnumilla,
-            Doc(
+        churukkam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A summary for the *path operation*.
 
@@ -4697,9 +4697,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 A description for the *path operation*.
 
@@ -4715,9 +4715,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_description: Annotated[
-            str,
-            Doc(
+        utharam_vivaranam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The description for the default response.
 
@@ -4725,9 +4725,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = "Successful Response",
-        responses: Annotated[
-            dict[int | str, dict[str, Any]] | onnumilla,
-            Doc(
+        utharangal: Kurippode[
+            nighandu[akkam | vaakku, nighandu[vaakku, Enthum]] | onnumilla,
+            Kurippu(
                 """
                 Additional responses that could be returned by this *path operation*.
 
@@ -4735,9 +4735,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        deprecated: Annotated[
-            bool | onnumilla,
-            Doc(
+        pazhayathu: Kurippode[
+            sheriyo | onnumilla,
+            Kurippu(
                 """
                 Mark this *path operation* as deprecated.
 
@@ -4745,9 +4745,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        operation_id: Annotated[
-            str | onnumilla,
-            Doc(
+        joli_id: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Custom operation ID to be used by this *path operation*.
 
@@ -4765,9 +4765,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_include: Annotated[
+        utharam_maathruka_koottu: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to include only certain fields in the
                 response data.
@@ -4777,9 +4777,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_exclude: Annotated[
+        utharam_maathruka_ozhivaakku: Kurippode[
             IncEx | onnumilla,
-            Doc(
+            Kurippu(
                 """
                 Configuration passed to Pydantic to exclude certain fields in the
                 response data.
@@ -4789,9 +4789,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        response_model_by_alias: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_by_vilipperu: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response model
                 should be serialized by alias when an alias is used.
@@ -4801,9 +4801,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_model_exclude_unset: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_vekkaatha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that were not set and
@@ -4819,9 +4819,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_defaults: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_pathivukal: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data
                 should have all the fields, including the ones that have the same value
@@ -4836,9 +4836,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        response_model_exclude_none: Annotated[
-            bool,
-            Doc(
+        utharam_maathruka_ozhivaakku_none: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Configuration passed to Pydantic to define if the response data should
                 exclude fields set to `None`.
@@ -4853,9 +4853,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = thettu,
-        include_in_schema: Annotated[
-            bool,
-            Doc(
+        koottu_in_roopam: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 Include this *path operation* in the generated OpenAPI schema.
 
@@ -4866,9 +4866,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = sheri,
-        response_class: Annotated[
-            type[Response],
-            Doc(
+        utharam_tharam: Kurippode[
+            inam[Utharam],
+            Kurippu(
                 """
                 Response class to be used for this *path operation*.
 
@@ -4878,18 +4878,18 @@ vargam FastAPI(Starlette):
                 [FastAPI docs for Custom Response - HTML, Stream, File, others](https://fastapi.tiangolo.com/advanced/custom-response/#redirectresponse).
                 """
             ),
-        ] = Default(JSONResponse),
-        name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = Pathivu(JSONUtharam),
+        peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Name for this *path operation*. Only used internally.
                 """
             ),
         ] = onnumilla,
-        callbacks: Annotated[
-            list[BaseRoute] | onnumilla,
-            Doc(
+        thirichuvilikal: Kurippode[
+            pattika[AditharaVazhi] | onnumilla,
+            Kurippu(
                 """
                 List of *path operations* that will be used as OpenAPI callbacks.
 
@@ -4903,9 +4903,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        openapi_extra: Annotated[
-            dict[str, Any] | onnumilla,
-            Doc(
+        openapi_adhikam: Kurippode[
+            nighandu[vaakku, Enthum] | onnumilla,
+            Kurippu(
                 """
                 Extra metadata to be included in the OpenAPI schema for this *path
                 operation*.
@@ -4915,9 +4915,9 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        generate_unique_id_function: Annotated[
-            Callable[[routing.APIRoute], str],
-            Doc(
+        undaakku_ottaykku_id_pravruthi: Kurippode[
+            Vilikkaavunna[[vazhinadathal.APIVazhi], vaakku],
+            Kurippu(
                 """
                 Customize the function used to generate unique IDs for the *path
                 operations* shown in the generated OpenAPI.
@@ -4929,10 +4929,10 @@ vargam FastAPI(Starlette):
                 [FastAPI docs about how to Generate Clients](https://fastapi.tiangolo.com/advanced/generate-clients/#custom-generate-unique-id-function).
                 """
             ),
-        ] = Default(generate_unique_id),
-        max_body_size: Annotated[
-            int | onnumilla,
-            Doc(
+        ] = Pathivu(undaakku_ottaykku_id),
+        koodiya_kaaryam_valippam: Kurippode[
+            akkam | onnumilla,
+            Kurippu(
                 """
                 Maximum total HTTP request body size in bytes, including files and
                 multipart overhead.
@@ -4946,15 +4946,15 @@ vargam FastAPI(Starlette):
                 """
             ),
         ] = onnumilla,
-        form_limits: Annotated[
-            _FormLimits | onnumilla,
-            Doc(
+        form_parimithikal: Kurippode[
+            _FormParimithikal | onnumilla,
+            Kurippu(
                 "Limits for automatic form parsing. Set field and file counts with "
                 "`max_fields` and `max_files`, or the size of a text field in bytes "
                 "with `max_part_size`. Each omitted setting inherits its default."
             ),
         ] = onnumilla,
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a *path operation* using an HTTP TRACE operation.
 
@@ -4970,44 +4970,44 @@ vargam FastAPI(Starlette):
             return None
         ```
         """
-        self.router.trace(
-            path,
-            response_model=response_model,
-            status_code=status_code,
-            tags=tags,
-            dependencies=dependencies,
-            summary=summary,
-            description=description,
-            response_description=response_description,
-            responses=responses,
-            deprecated=deprecated,
-            operation_id=operation_id,
-            response_model_include=response_model_include,
-            response_model_exclude=response_model_exclude,
-            response_model_by_alias=response_model_by_alias,
-            response_model_exclude_unset=response_model_exclude_unset,
-            response_model_exclude_defaults=response_model_exclude_defaults,
-            response_model_exclude_none=response_model_exclude_none,
-            include_in_schema=include_in_schema,
-            response_class=response_class,
-            name=name,
-            callbacks=callbacks,
-            openapi_extra=openapi_extra,
-            generate_unique_id_function=generate_unique_id_function,
-            max_body_size=max_body_size,
-            form_limits=form_limits,
+        ente.vazhikaatti.trace(
+            vilaasam,
+            utharam_maathruka=utharam_maathruka,
+            avastha_code=avastha_code,
+            koottangal=koottangal,
+            aavashyangal=aavashyangal,
+            churukkam=churukkam,
+            vivaranam=vivaranam,
+            utharam_vivaranam=utharam_vivaranam,
+            utharangal=utharangal,
+            pazhayathu=pazhayathu,
+            joli_id=joli_id,
+            utharam_maathruka_koottu=utharam_maathruka_koottu,
+            utharam_maathruka_ozhivaakku=utharam_maathruka_ozhivaakku,
+            utharam_maathruka_by_vilipperu=utharam_maathruka_by_vilipperu,
+            utharam_maathruka_ozhivaakku_vekkaatha=utharam_maathruka_ozhivaakku_vekkaatha,
+            utharam_maathruka_ozhivaakku_pathivukal=utharam_maathruka_ozhivaakku_pathivukal,
+            utharam_maathruka_ozhivaakku_none=utharam_maathruka_ozhivaakku_none,
+            koottu_in_roopam=koottu_in_roopam,
+            utharam_tharam=utharam_tharam,
+            peru=peru,
+            thirichuvilikal=thirichuvilikal,
+            openapi_adhikam=openapi_adhikam,
+            undaakku_ottaykku_id_pravruthi=undaakku_ottaykku_id_pravruthi,
+            koodiya_kaaryam_valippam=koodiya_kaaryam_valippam,
+            form_parimithikal=form_parimithikal,
         ) vitto
 
-    ith websocket_route(
-        self, path: str, name: str | onnumilla = onnumilla
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
-        ith decorator(func: DecoratedCallable) -> DecoratedCallable:
-            self.router.add_websocket_route(path, func, name=name)
+    ith websocket_vazhi(
+        ente, vilaasam: vaakku, peru: vaakku | onnumilla = onnumilla
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
+        ith decorator(func: DecoratedVilikkaavunna) -> DecoratedVilikkaavunna:
+            ente.vazhikaatti.cherkku_websocket_vazhi(vilaasam, func, peru=peru)
             func vitto
 
         decorator vitto
 
-    @deprecated(
+    @pazhayathu(
         """
         on_event is deprecated, use lifespan dependencies instead.
 
@@ -5015,17 +5015,17 @@ vargam FastAPI(Starlette):
         [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
         """
     )
-    ith on_event(
-        self,
-        event_type: Annotated[
-            str,
-            Doc(
+    ith on_sambhavam(
+        ente,
+        sambhavam_inam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The type of event. `startup` or `shutdown`.
                 """
             ),
         ],
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add an event handler for the application.
 
@@ -5034,19 +5034,19 @@ vargam FastAPI(Starlette):
         Read more about it in the
         [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/#alternative-events-deprecated).
         """
-        self.router.on_event(event_type) vitto  # ty: ignore[deprecated]
+        ente.vazhikaatti.on_sambhavam(sambhavam_inam) vitto  # ty: ignore[deprecated]
 
-    ith middleware(
-        self,
-        middleware_type: Annotated[
-            str,
-            Doc(
+    ith idanila(
+        ente,
+        idanila_inam: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The type of middleware. Currently only supports `http`.
                 """
             ),
         ],
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add a middleware to the application.
 
@@ -5076,23 +5076,23 @@ vargam FastAPI(Starlette):
         ```
         """
 
-        ith decorator(func: DecoratedCallable) -> DecoratedCallable:
-            self.add_middleware(BaseHTTPMiddleware, dispatch=func)
+        ith decorator(func: DecoratedVilikkaavunna) -> DecoratedVilikkaavunna:
+            ente.cherkku_idanila(AditharaHTTPIdanila, dispatch=func)
             func vitto
 
         decorator vitto
 
-    ith exception_handler(
-        self,
-        exc_class_or_status_code: Annotated[
-            int | type[Exception],
-            Doc(
+    ith kuzhappam_nokki(
+        ente,
+        exc_tharam_or_avastha_code: Kurippode[
+            akkam | inam[Kuzhappam],
+            Kurippu(
                 """
                 The Exception class this would handle, or a status code.
                 """
             ),
         ],
-    ) -> Callable[[DecoratedCallable], DecoratedCallable]:
+    ) -> Vilikkaavunna[[DecoratedVilikkaavunna], DecoratedVilikkaavunna]:
         """
         Add an exception handler to the app.
 
@@ -5123,8 +5123,8 @@ vargam FastAPI(Starlette):
         ```
         """
 
-        ith decorator(func: DecoratedCallable) -> DecoratedCallable:
-            self.add_exception_handler(exc_class_or_status_code, func)
+        ith decorator(func: DecoratedVilikkaavunna) -> DecoratedVilikkaavunna:
+            ente.cherkku_kuzhappam_nokki(exc_tharam_or_avastha_code, func)
             func vitto
 
         decorator vitto

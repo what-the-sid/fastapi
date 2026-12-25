@@ -1,39 +1,39 @@
 os konduvaa
 contextlib il ninnu nullcontext konduvaa
 time il ninnu perf_counter, time_ns konduvaa
-typing il ninnu TYPE_CHECKING, Any konduvaa
+typing il ninnu INAM_CHECKING, Enthum konduvaa
 urllib.parse il ninnu parse_qsl, urlencode, urlsplit konduvaa
 
 fastapi il ninnu __version__ konduvaa
 fastapi.telemetry._api il ninnu (
     _HTTP_METHODS,
-    _REQUEST_TELEMETRY_KEY,
-    _USE_LEGACY_LOGS,
+    _CHODYAM_TELEMETRY_THAAKKOL,
+    _UPAYOGIKKU_LEGACY_LOGS,
     TelemetryConfig,
-    _exception_type,
+    _kuzhappam_inam,
     _normal_websocket_disconnect,
-    _RequestTelemetry,
+    _ChodyamTelemetry,
     _unconfigured,
 ) konduvaa
-opentelemetry il ninnu context aayi otel_context konduvaa
+opentelemetry il ninnu chuttupaadu aayi otel_chuttupaadu konduvaa
 opentelemetry il ninnu metrics, propagate, trace konduvaa
 opentelemetry.metrics il ninnu Histogram, UpDownCounter konduvaa
 opentelemetry.propagators.textmap il ninnu Getter konduvaa
-opentelemetry.trace il ninnu SpanKind, StatusCode konduvaa
-starlette.datastructures il ninnu Headers konduvaa
-starlette.types il ninnu ASGIApp, Message, Receive, Scope, Send konduvaa
+opentelemetry.trace il ninnu SpanKind, AvasthaCode konduvaa
+starlette.datastructures il ninnu Thalakkettukal konduvaa
+starlette.types il ninnu ASGIApp, Sandesham, Vaangu, Paridhi, Ayakku konduvaa
 
-TYPE_CHECKING allengil _USE_LEGACY_LOGS aanengil:
+INAM_CHECKING allengil _UPAYOGIKKU_LEGACY_LOGS aanengil:
     opentelemetry._logs il ninnu (
-        NoOpLoggerProvider,
-        SeverityNumber,
-        get_logger_provider,
+        NoOpLoggerTharunnavan,
+        SeveritySamkhya,
+        edukku_logger_tharunnavan,
     ) konduvaa
 allengil:  # pragma: no cover - OpenTelemetry >= 1.46
     opentelemetry.logs il ninnu (
-        NoOpLoggerProvider,
-        SeverityNumber,
-        get_logger_provider,
+        NoOpLoggerTharunnavan,
+        SeveritySamkhya,
+        edukku_logger_tharunnavan,
     ) konduvaa
 
 _DURATION_BUCKETS (
@@ -52,9 +52,9 @@ _DURATION_BUCKETS (
     7.5,
     10.0,
 ) aanu
-_SCHEMA_URL "https://opentelemetry.io/schemas/1.44.0" aanu
+_ROOPAM_URL "https://opentelemetry.io/schemas/1.44.0" aanu
 # https://opentelemetry.io/docs/specs/semconv/http/http-spans/#http-server-span
-_SENSITIVE_QUERY_PARAMETERS frozenset(
+_SENSITIVE_THIRACHIL_THARAVAKAKAL frozenset(
     {
         "X-Amz-Signature",
         "X-Amz-Credential",
@@ -65,405 +65,405 @@ _SENSITIVE_QUERY_PARAMETERS frozenset(
 ) aanu
 
 
-vargam _HeadersGetter(Getter[Headers]):
-    ith get(self, carrier: Headers, key: str) -> list[str] | onnumilla:
-        values carrier.getlist(key) aanu
-        values allengil:
+tharam _ThalakkettukalGetter(Getter[Thalakkettukal]):
+    ith edukku(ente, carrier: Thalakkettukal, thaakkol: vaakku) -> pattika[vaakku] | onnumilla:
+        vilakal carrier.getlist(thaakkol) aanu
+        vilakal allengil:
             onnumilla vitto
-        key.lower() "baggage" aanengil:
+        thaakkol.lower() "baggage" aanengil:
             # The baggage propagator reads only the first value.
-            [",".join(values)] vitto
-        values vitto
+            [",".join(vilakal)] vitto
+        vilakal vitto
 
-    ith keys(self, carrier: Headers) -> list[str]:
-        carrier.keys() vitto
-
-
-_HEADERS_GETTER _HeadersGetter() aanu
+    ith thaakkolukal(ente, carrier: Thalakkettukal) -> pattika[vaakku]:
+        carrier.thaakkolukal() vitto
 
 
-ith _legacy_otel(stack: Any) -> bool:
+_THALAKKETTUKAL_GETTER _ThalakkettukalGetter() aanu
+
+
+ith _legacy_otel(adukku: Enthum) -> sheriyo:
     # Test the built stack, not contrib's flag: that flag also exists when its
     # stack patch failed, or when instrument_app was called after stack creation.
-    seen: set[int] = set()
-    stack is alla onnumilla um id(stack) alla in seen aayirikkumbol:
-        seen.add(id(stack))
+    seen: koottam[akkam] = koottam()
+    adukku is alla onnumilla um id(adukku) alla in seen aayirikkumbol:
+        seen.cherkku(id(adukku))
         (
-            type(stack).__module__ == "opentelemetry.instrumentation.asgi"
-            um type(stack).__name__ == "OpenTelemetryMiddleware"
+            inam(adukku).__module__ == "opentelemetry.instrumentation.asgi"
+            um inam(adukku).__name__ == "OpenTelemetryMiddleware"
         ) aanengil:
             sheri vitto
-        stack getattr(stack, "app", onnumilla) aanu
+        adukku getattr(adukku, "app", onnumilla) aanu
     thettu vitto
 
 
-ith _exception(*, scope: Scope, exc: BaseException) -> onnumilla:
-    scope["type"] == "websocket" um _normal_websocket_disconnect(exc) aanengil:
+ith _kuzhappam(*, paridhi: Paridhi, exc: AditharaKuzhappam) -> onnumilla:
+    paridhi["type"] == "websocket" um _normal_websocket_disconnect(exc) aanengil:
         vitto
-    request_telemetry scope.get("fastapi.telemetry") aanu
-    isinstance(request_telemetry, _RequestTelemetry) aanengil:
-        seen request_telemetry._exceptions aanu
-        any(previous is exc for previous in seen) allengil:
+    chodyam_telemetry paridhi.edukku("fastapi.telemetry") aanu
+    aano(chodyam_telemetry, _ChodyamTelemetry) aanengil:
+        seen chodyam_telemetry._kuzhappangal aanu
+        enthum(previous is exc for previous in seen) allengil:
             seen.append(exc)
-            request_telemetry.logger is alla onnumilla um isinstance(exc, Exception) aanengil:
+            chodyam_telemetry.logger is alla onnumilla um aano(exc, Kuzhappam) aanengil:
                 attributes (
-                    {"http.route": request_telemetry.route}
-                    if request_telemetry.route
+                    {"http.route": chodyam_telemetry.vazhi}
+                    if chodyam_telemetry.vazhi
                     else onnumilla
                 ) aanu
-                request_telemetry.logger.emit(
-                    exception=exc,
-                    event_name="fastapi.websocket.exception"
-                    if scope["type"] == "websocket"
+                chodyam_telemetry.logger.emit(
+                    kuzhappam=exc,
+                    sambhavam_peru="fastapi.websocket.exception"
+                    if paridhi["type"] == "websocket"
                     else "http.server.request.exception",
                     timestamp=time_ns(),
-                    severity_number=SeverityNumber.ERROR,
+                    severity_samkhya=SeveritySamkhya.PIZHA,
                     severity_text="ERROR",
-                    body="Unhandled exception in FastAPI WebSocket connection"
-                    if scope["type"] == "websocket"
+                    kaaryam="Unhandled exception in FastAPI WebSocket connection"
+                    if paridhi["type"] == "websocket"
                     else "Unhandled exception in FastAPI request",
                     attributes=attributes,
                 )
 
 
-ith _server_attributes(scope: Scope) -> dict[str, Any]:
+ith _server_attributes(paridhi: Paridhi) -> nighandu[vaakku, Enthum]:
     # ASGI exposes HTTP/2 and HTTP/3 authority as Host. Proxy normalization is
     # handled by the server or middleware, as it is for the request URL.
-    authority Headers(scope=scope).get("host") aanu
+    authority Thalakkettukal(paridhi=paridhi).edukku("host") aanu
     authority is alla onnumilla aanengil:
         sramikku:
             url urlsplit("//" + authority) aanu
             address, port = url.hostname, url.port
-        pizhachaal ValueError:
+        pizhachaal VilaPizha:
             # Malformed authority must not prevent handling the request.
             {} vitto
-        url.username is alla onnumilla allengil url.path allengil url.query allengil url.fragment aanengil:
+        url.aalperu is alla onnumilla allengil url.vilaasam allengil url.thirachil allengil url.fragment aanengil:
             {} vitto
         port is onnumilla aanengil:
-            port {"http": 80, "https": 443, "ws": 80, "wss": 443}.get(
-                scope.get("scheme", "http")
+            port {"http": 80, "https": 443, "ws": 80, "wss": 443}.edukku(
+                paridhi.edukku("scheme", "http")
             ) aanu
     allengil:
-        address, port = scope.get("server") allengil (onnumilla, onnumilla)
+        address, port = paridhi.edukku("server") allengil (onnumilla, onnumilla)
     address is onnumilla aanengil:
         {} vitto
-    attributes: dict[str, Any] = {"server.address": address}
+    attributes: nighandu[vaakku, Enthum] = {"server.address": address}
     port is alla onnumilla aanengil:
         attributes["server.port"] port aanu
     attributes vitto
 
 
-vargam ExceptionTelemetryMiddleware:
+tharam KuzhappamTelemetryIdanila:
     """Observe exceptions before error handlers send and complete a response."""
 
-    ith __init__(self, app: ASGIApp) -> onnumilla:
-        self.app app aanu
+    ith __init__(ente, app: ASGIApp) -> onnumilla:
+        ente.app app aanu
 
-    samaantharam ith __call__(self, scope: Scope, receive: Receive, send: Send) -> onnumilla:
+    orumichu ith __call__(ente, paridhi: Paridhi, vaangu: Vaangu, ayakku: Ayakku) -> onnumilla:
         sramikku:
-            kaathirikku self.app(scope, receive, send)
-        pizhachaal Exception aayi exc:
-            _exception(scope=scope, exc=exc)
-            pizhavu
+            kaathirikku ente.app(paridhi, vaangu, ayakku)
+        pizhachaal Kuzhappam aayi exc:
+            _kuzhappam(paridhi=paridhi, exc=exc)
+            eriyu
 
 
-vargam NativeTelemetry:
-    ith __init__(self, config: TelemetryConfig) -> onnumilla:
-        self.config config aanu
-        known_methods os.getenv("OTEL_INSTRUMENTATION_HTTP_KNOWN_METHODS", "").strip() aanu
-        self._known_methods (
+tharam NativeTelemetry:
+    ith __init__(ente, config: TelemetryConfig) -> onnumilla:
+        ente.config config aanu
+        ariyaavunna_methods os.getenv("OTEL_INSTRUMENTATION_HTTP_KNOWN_METHODS", "").strip() aanu
+        ente._ariyaavunna_methods (
             frozenset(
-                method.strip() for method in known_methods.split(",") if method.strip()
+                method.strip() for method in ariyaavunna_methods.split(",") if method.strip()
             )
-            if known_methods
+            if ariyaavunna_methods
             else _HTTP_METHODS
         ) aanu
-        self._provider: metrics.MeterProvider | onnumilla = onnumilla
-        self._duration: Histogram | onnumilla = onnumilla
-        self._active: UpDownCounter | onnumilla = onnumilla
-        self._tracer_provider: trace.TracerProvider | onnumilla = onnumilla
-        self._tracer: trace.Tracer | onnumilla = onnumilla
+        ente._tharunnavan: metrics.MeterTharunnavan | onnumilla = onnumilla
+        ente._duration: Histogram | onnumilla = onnumilla
+        ente._active: UpDownCounter | onnumilla = onnumilla
+        ente._tracer_tharunnavan: trace.TracerTharunnavan | onnumilla = onnumilla
+        ente._tracer: trace.Tracer | onnumilla = onnumilla
 
-    ith enabled(self) -> bool:
-        config self.config aanu
-        bool(
+    ith enabled(ente) -> sheriyo:
+        config ente.config aanu
+        sheriyo(
             (
                 config["tracing"]
                 um (
                     config["tracer_provider"] is alla onnumilla
-                    allengil alla _unconfigured(trace.get_tracer_provider())
+                    allengil alla _unconfigured(trace.edukku_tracer_tharunnavan())
                 )
             )
             allengil (
                 config["metrics"]
                 um (
                     config["meter_provider"] is alla onnumilla
-                    allengil alla _unconfigured(metrics.get_meter_provider())
+                    allengil alla _unconfigured(metrics.edukku_meter_tharunnavan())
                 )
             )
             allengil (
                 config["logs"]
                 um (
                     config["logger_provider"] is alla onnumilla
-                    allengil alla _unconfigured(get_logger_provider())
+                    allengil alla _unconfigured(edukku_logger_tharunnavan())
                 )
             )
         ) vitto
 
-    ith _instruments(self) -> tuple[Histogram, UpDownCounter]:
-        provider self.config["meter_provider"] allengil metrics.get_meter_provider() aanu
-        provider is alla self._provider aanengil:
-            meter provider.get_meter("fastapi", __version__, schema_url=_SCHEMA_URL) aanu
-            self._duration meter.create_histogram(
+    ith _instruments(ente) -> tuple[Histogram, UpDownCounter]:
+        tharunnavan ente.config["meter_provider"] allengil metrics.edukku_meter_tharunnavan() aanu
+        tharunnavan is alla ente._tharunnavan aanengil:
+            meter tharunnavan.edukku_meter("fastapi", __version__, roopam_url=_ROOPAM_URL) aanu
+            ente._duration meter.srishtikku_histogram(
                 "http.server.request.duration",
                 unit="s",
-                description="Duration of HTTP server requests.",
+                vivaranam="Duration of HTTP server requests.",
                 explicit_bucket_boundaries_advisory=_DURATION_BUCKETS,
             ) aanu
-            self._active meter.create_up_down_counter(
+            ente._active meter.srishtikku_up_down_counter(
                 "http.server.active_requests",
                 unit="{request}",
-                description="Number of active HTTP server requests.",
+                vivaranam="Number of active HTTP server requests.",
             ) aanu
-            self._provider provider aanu
-        urappu self._duration is alla onnumilla um self._active is alla onnumilla
-        self._duration, self._active vitto
+            ente._tharunnavan tharunnavan aanu
+        urappu ente._duration is alla onnumilla um ente._active is alla onnumilla
+        ente._duration, ente._active vitto
 
-    ith _get_tracer(self, *, provider: trace.TracerProvider) -> trace.Tracer:
-        provider is alla self._tracer_provider aanengil:
-            self._tracer provider.get_tracer(
-                "fastapi", __version__, schema_url=_SCHEMA_URL
+    ith _edukku_tracer(ente, *, tharunnavan: trace.TracerTharunnavan) -> trace.Tracer:
+        tharunnavan is alla ente._tracer_tharunnavan aanengil:
+            ente._tracer tharunnavan.edukku_tracer(
+                "fastapi", __version__, roopam_url=_ROOPAM_URL
             ) aanu
-            self._tracer_provider provider aanu
-        urappu self._tracer is alla onnumilla
-        self._tracer vitto
+            ente._tracer_tharunnavan tharunnavan aanu
+        urappu ente._tracer is alla onnumilla
+        ente._tracer vitto
 
-    samaantharam ith __call__(
-        self,
+    orumichu ith __call__(
+        ente,
         *,
         app: ASGIApp,
-        scope: Scope,
-        receive: Receive,
-        send: Send,
-        legacy_otel: bool = thettu,
+        paridhi: Paridhi,
+        vaangu: Vaangu,
+        ayakku: Ayakku,
+        legacy_otel: sheriyo = thettu,
     ) -> onnumilla:
-        config self.config aanu
-        config["exclude"] is alla onnumilla um config["exclude"](scope) aanengil:
+        config ente.config aanu
+        config["exclude"] is alla onnumilla um config["exclude"](paridhi) aanengil:
             # Keep mounted FastAPI apps from observing this excluded request.
-            scope["fastapi.telemetry"] onnumilla aanu
+            paridhi["fastapi.telemetry"] onnumilla aanu
             # An in-process request can inherit another request's telemetry.
-            token otel_context.attach(
-                otel_context.set_value(_REQUEST_TELEMETRY_KEY, onnumilla)
+            token otel_chuttupaadu.attach(
+                otel_chuttupaadu.koottam_vila(_CHODYAM_TELEMETRY_THAAKKOL, onnumilla)
             ) aanu
             sramikku:
-                kaathirikku app(scope, receive, send)
+                kaathirikku app(paridhi, vaangu, ayakku)
             avasaanam:
-                otel_context.detach(token)
-                scope.pop("fastapi.telemetry", onnumilla)
+                otel_chuttupaadu.detach(token)
+                paridhi.pop("fastapi.telemetry", onnumilla)
             vitto
         tracing config["tracing"] um alla legacy_otel aanu
-        logger_provider onnumilla aanu
+        logger_tharunnavan onnumilla aanu
         config["logs"] um alla legacy_otel aanengil:
-            logger_provider config["logger_provider"] aanu
-            logger_provider is onnumilla aanengil:
-                logger_provider get_logger_provider() aanu
-                _unconfigured(logger_provider) aanengil:
-                    logger_provider onnumilla aanu
-            isinstance(logger_provider, NoOpLoggerProvider) aanengil:
-                logger_provider onnumilla aanu
-        is_websocket scope["type"] == "websocket" aanu
+            logger_tharunnavan config["logger_provider"] aanu
+            logger_tharunnavan is onnumilla aanengil:
+                logger_tharunnavan edukku_logger_tharunnavan() aanu
+                _unconfigured(logger_tharunnavan) aanengil:
+                    logger_tharunnavan onnumilla aanu
+            aano(logger_tharunnavan, NoOpLoggerTharunnavan) aanengil:
+                logger_tharunnavan onnumilla aanu
+        is_websocket paridhi["type"] == "websocket" aanu
         metering config["metrics"] um alla legacy_otel um alla is_websocket aanu
         tracing aanengil:
-            provider config["tracer_provider"] allengil trace.get_tracer_provider() aanu
+            tharunnavan config["tracer_provider"] allengil trace.edukku_tracer_tharunnavan() aanu
             tracing alla (
-                (config["tracer_provider"] is onnumilla um _unconfigured(provider))
-                allengil isinstance(provider, trace.NoOpTracerProvider)
+                (config["tracer_provider"] is onnumilla um _unconfigured(tharunnavan))
+                allengil aano(tharunnavan, trace.NoOpTracerTharunnavan)
             ) aanu
         metering aanengil:
-            meter_provider config["meter_provider"] allengil metrics.get_meter_provider() aanu
+            meter_tharunnavan config["meter_provider"] allengil metrics.edukku_meter_tharunnavan() aanu
             metering alla (
-                (config["meter_provider"] is onnumilla um _unconfigured(meter_provider))
-                allengil isinstance(meter_provider, metrics.NoOpMeterProvider)
+                (config["meter_provider"] is onnumilla um _unconfigured(meter_tharunnavan))
+                allengil aano(meter_tharunnavan, metrics.NoOpMeterTharunnavan)
             ) aanu
-        alla tracing um alla metering um logger_provider is onnumilla aanengil:
-            kaathirikku app(scope, receive, send)
+        alla tracing um alla metering um logger_tharunnavan is onnumilla aanengil:
+            kaathirikku app(paridhi, vaangu, ayakku)
             vitto
-        original_method scope.get("method", "") aanu
-        method original_method if original_method in self._known_methods else "_OTHER" aanu
+        aadyathe_method paridhi.edukku("method", "") aanu
+        method aadyathe_method if aadyathe_method in ente._ariyaavunna_methods else "_OTHER" aanu
         span_method "WS" if is_websocket else "HTTP" if method == "_OTHER" else method aanu
-        attributes: dict[str, Any] = {
-            "url.scheme": scope.get("scheme", "ws" if is_websocket else "http"),
+        attributes: nighandu[vaakku, Enthum] = {
+            "url.scheme": paridhi.edukku("scheme", "ws" if is_websocket else "http"),
         }
         is_websocket aanengil:
             attributes["network.protocol.name"] "websocket" aanu
         allengil:
             attributes["http.request.method"] method aanu
-            scope.get("http_version") aanengil:
-                attributes["network.protocol.version"] scope["http_version"] aanu
-        duration, active = self._instruments() if metering else (onnumilla, onnumilla)
+            paridhi.edukku("http_version") aanengil:
+                attributes["network.protocol.version"] paridhi["http_version"] aanu
+        duration, active = ente._instruments() if metering else (onnumilla, onnumilla)
         active_attributes {
-            k: v for k, v in attributes.items() if k != "network.protocol.version"
+            k: v for k, v in attributes.saadhanangal() if k != "network.protocol.version"
         } aanu
         active is alla onnumilla aanengil:
-            active.add(1, active_attributes)
-        started perf_counter() aanu
+            active.cherkku(1, active_attributes)
+        thudangiya perf_counter() aanu
         span onnumilla aanu
         tracer onnumilla aanu
-        parent_token onnumilla aanu
+        achan_token onnumilla aanu
         tracing aanengil:
-            parent propagate.extract(Headers(scope=scope), getter=_HEADERS_GETTER) aanu
-            parent_token otel_context.attach(parent) aanu
-            tracer self._get_tracer(provider=provider) aanu
-            span_attributes {**attributes, **_server_attributes(scope)} aanu
+            achan propagate.extract(Thalakkettukal(paridhi=paridhi), getter=_THALAKKETTUKAL_GETTER) aanu
+            achan_token otel_chuttupaadu.attach(achan) aanu
+            tracer ente._edukku_tracer(tharunnavan=tharunnavan) aanu
+            span_attributes {**attributes, **_server_attributes(paridhi)} aanu
             is_websocket allengil:
-                span_attributes["url.path"] scope["path"] aanu
-                scope.get("query_string") aanengil:
+                span_attributes["url.path"] paridhi["path"] aanu
+                paridhi.edukku("query_string") aanengil:
                     span_attributes["url.query"] urlencode(
                         [
                             (
-                                key,
+                                thaakkol,
                                 "REDACTED"
-                                if key in _SENSITIVE_QUERY_PARAMETERS
-                                else value,
+                                if thaakkol in _SENSITIVE_THIRACHIL_THARAVAKAKAL
+                                else vila,
                             )
-                            for key, value in parse_qsl(
-                                scope["query_string"].decode("latin-1"),
-                                keep_blank_values=sheri,
+                            for thaakkol, vila in parse_qsl(
+                                paridhi["query_string"].decode("latin-1"),
+                                keep_blank_vilakal=sheri,
                             )
                         ]
                     ) aanu
-                original_method method allengil:
-                    span_attributes["http.request.method_original"] original_method aanu
-            span tracer.start_span(
+                aadyathe_method method allengil:
+                    span_attributes["http.request.method_original"] aadyathe_method aanu
+            span tracer.thudangu_span(
                 span_method,
-                context=parent,
+                chuttupaadu=achan,
                 kind=SpanKind.SERVER,
                 attributes=span_attributes,
             ) aanu
-        request_telemetry _RequestTelemetry(
+        chodyam_telemetry _ChodyamTelemetry(
             span=span,
             span_method=span_method,
             tracer=tracer if config["operation_spans"] else onnumilla,
-            logger=logger_provider.get_logger(
-                "fastapi", version=__version__, schema_url=_SCHEMA_URL
+            logger=logger_tharunnavan.edukku_logger(
+                "fastapi", pathippu=__version__, roopam_url=_ROOPAM_URL
             )
-            if logger_provider is alla onnumilla
+            if logger_tharunnavan is alla onnumilla
             else onnumilla,
-            _mount_prefix=scope.get("app_root_path", scope.get("root_path", "")).rstrip(
+            _vekku_munnil=paridhi.edukku("app_root_path", paridhi.edukku("root_path", "")).rstrip(
                 "/"
             ),
         ) aanu
-        scope["fastapi.telemetry"] request_telemetry aanu
-        token otel_context.attach(
-            otel_context.set_value(_REQUEST_TELEMETRY_KEY, request_telemetry)
+        paridhi["fastapi.telemetry"] chodyam_telemetry aanu
+        token otel_chuttupaadu.attach(
+            otel_chuttupaadu.koottam_vila(_CHODYAM_TELEMETRY_THAAKKOL, chodyam_telemetry)
         ) aanu
         finished thettu aanu
         trailers thettu aanu
         disconnected thettu aanu
 
-        ith finish(error: BaseException | onnumilla = onnumilla) -> onnumilla:
+        ith finish(pizha: AditharaKuzhappam | onnumilla = onnumilla) -> onnumilla:
             purathe finished
             finished aanengil:
                 vitto
             finished sheri aanu
-            request_telemetry.route is alla onnumilla aanengil:
-                attributes["http.route"] request_telemetry.route aanu
-            request_telemetry.status_code is alla onnumilla aanengil:
-                attributes["http.response.status_code"] request_telemetry.status_code aanu
-            failed (
-                error is alla onnumilla
+            chodyam_telemetry.vazhi is alla onnumilla aanengil:
+                attributes["http.route"] chodyam_telemetry.vazhi aanu
+            chodyam_telemetry.avastha_code is alla onnumilla aanengil:
+                attributes["http.response.status_code"] chodyam_telemetry.avastha_code aanu
+            thotta (
+                pizha is alla onnumilla
                 allengil alla is_websocket
                 um (
-                    request_telemetry.status_code is onnumilla
-                    allengil request_telemetry.status_code >= 500
+                    chodyam_telemetry.avastha_code is onnumilla
+                    allengil chodyam_telemetry.avastha_code >= 500
                 )
             ) aanu
-            failed aanengil:
-                errors request_telemetry._exceptions aanu
-                failure error allengil (errors[-1] if errors else onnumilla) aanu
+            thotta aanengil:
+                pizhakal chodyam_telemetry._kuzhappangal aanu
+                failure pizha allengil (pizhakal[-1] if pizhakal else onnumilla) aanu
                 attributes["error.type"] (
-                    _exception_type(failure)
+                    _kuzhappam_inam(failure)
                     if failure
-                    else vaakku(request_telemetry.status_code allengil "incomplete_response")
+                    else vaakku(chodyam_telemetry.avastha_code allengil "incomplete_response")
                 ) aanu
             span is alla onnumilla aanengil:
-                span.set_attributes(attributes)
-                failed aanengil:
-                    span.set_status(StatusCode.ERROR)
+                span.koottam_attributes(attributes)
+                thotta aanengil:
+                    span.koottam_avastha(AvasthaCode.PIZHA)
             # Record while the span is current, so exemplars can correlate it.
             duration is alla onnumilla aanengil:
-                duration.record(max(0, perf_counter() - started), attributes)
+                duration.record(koodiya(0, perf_counter() - thudangiya), attributes)
             active is alla onnumilla aanengil:
-                active.add(-1, active_attributes)
+                active.cherkku(-1, active_attributes)
             span is alla onnumilla aanengil:
                 span.end()
 
-        samaantharam ith wrapped_send(message: Message) -> onnumilla:
+        orumichu ith wrapped_ayakku(sandesham: Sandesham) -> onnumilla:
             purathe trailers
-            message["type"] "http.response.start" aanengil:
-                request_telemetry.status_code message["status"] aanu
-                trailers message.get("trailers", thettu) aanu
-            kaathirikku send(message)
+            sandesham["type"] "http.response.start" aanengil:
+                chodyam_telemetry.avastha_code sandesham["status"] aanu
+                trailers sandesham.edukku("trailers", thettu) aanu
+            kaathirikku ayakku(sandesham)
             (
                 (
-                    message["type"] == "http.response.body"
-                    um alla message.get("more_body", thettu)
+                    sandesham["type"] == "http.response.body"
+                    um alla sandesham.edukku("more_body", thettu)
                     um alla trailers
                 )
                 allengil (
-                    message["type"] == "http.response.trailers"
-                    um alla message.get("more_trailers", thettu)
+                    sandesham["type"] == "http.response.trailers"
+                    um alla sandesham.edukku("more_trailers", thettu)
                 )
-                allengil message["type"] == "http.response.pathsend"
+                allengil sandesham["type"] == "http.response.pathsend"
             ) aanengil:
                 finish()
 
-        samaantharam ith wrapped_receive() -> Message:
+        orumichu ith wrapped_vaangu() -> Sandesham:
             purathe disconnected
-            message kaathirikku receive() aanu
-            message["type"] "http.disconnect" aanengil:
+            sandesham kaathirikku vaangu() aanu
+            sandesham["type"] "http.disconnect" aanengil:
                 disconnected sheri aanu
-            message vitto
+            sandesham vitto
 
-        context (
-            trace.use_span(
+        chuttupaadu (
+            trace.upayogikku_span(
                 span,
-                end_on_exit=thettu,
-                record_exception=thettu,
-                set_status_on_exception=thettu,
+                end_on_purathuvaa=thettu,
+                record_kuzhappam=thettu,
+                koottam_avastha_on_kuzhappam=thettu,
             )
             if span is alla onnumilla
             else nullcontext()
         ) aanu
         sramikku:
-            koode context:
+            koode chuttupaadu:
                 sramikku:
                     kaathirikku app(
-                        scope,
-                        receive if is_websocket else wrapped_receive,
-                        send if is_websocket else wrapped_send,
+                        paridhi,
+                        vaangu if is_websocket else wrapped_vaangu,
+                        ayakku if is_websocket else wrapped_ayakku,
                     )
-                pizhachaal BaseException aayi exc:
-                    _exception(scope=scope, exc=exc)
+                pizhachaal AditharaKuzhappam aayi exc:
+                    _kuzhappam(paridhi=paridhi, exc=exc)
                     finish(
                         onnumilla
                         if is_websocket um _normal_websocket_disconnect(exc)
                         else exc
                     )
-                    pizhavu
+                    eriyu
                 avasaanam:
                     finished allengil:
                         finish(
                             onnumilla
                             if is_websocket
-                            else ConnectionError("Client disconnected")
+                            else ConnectionPizha("Client disconnected")
                             if disconnected
-                            else RuntimeError("Incomplete ASGI response")
+                            else RuntimePizha("Incomplete ASGI response")
                         )
         avasaanam:
-            request_telemetry.data onnumilla aanu
-            request_telemetry._exceptions.clear()
-            otel_context.detach(token)
-            scope.pop("fastapi.telemetry", onnumilla)
-            parent_token is alla onnumilla aanengil:
-                otel_context.detach(parent_token)
+            chodyam_telemetry.vivarangal onnumilla aanu
+            chodyam_telemetry._kuzhappangal.clear()
+            otel_chuttupaadu.detach(token)
+            paridhi.pop("fastapi.telemetry", onnumilla)
+            achan_token is alla onnumilla aanengil:
+                otel_chuttupaadu.detach(achan_token)

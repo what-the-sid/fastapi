@@ -1,7 +1,7 @@
-ith get_authorization_scheme_param(
-    authorization_header_value: str | onnumilla,
-) -> tuple[str, str]:
-    authorization_header_value allengil:
+ith edukku_anuvaadam_reethi_tharunnathu(
+    anuvaadam_thalakkettu_vila: vaakku | onnumilla,
+) -> tuple[vaakku, vaakku]:
+    anuvaadam_thalakkettu_vila allengil:
         "", "" vitto
-    scheme, _, param = authorization_header_value.partition(" ")
-    scheme, param.strip() vitto
+    reethi, _, tharunnathu = anuvaadam_thalakkettu_vila.partition(" ")
+    reethi, tharunnathu.strip() vitto

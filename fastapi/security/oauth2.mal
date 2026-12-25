@@ -1,17 +1,17 @@
-typing il ninnu Annotated, Any, cast konduvaa
+typing il ninnu Kurippode, Enthum, cast konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi.exceptions il ninnu HTTPException konduvaa
-fastapi.openapi.models il ninnu OAuth2 aayi OAuth2Model konduvaa
-fastapi.openapi.models il ninnu OAuthFlows aayi OAuthFlowsModel konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi.exceptions il ninnu HTTPKuzhappam konduvaa
+fastapi.openapi.models il ninnu OAuth2 aayi OAuth2Maathruka konduvaa
+fastapi.openapi.models il ninnu OAuthFlows aayi OAuthFlowsMaathruka konduvaa
 fastapi.param_functions il ninnu Form konduvaa
-fastapi.security.base il ninnu SecurityBase konduvaa
-fastapi.security.utils il ninnu get_authorization_scheme_param konduvaa
+fastapi.security.base il ninnu SurakshaAdithara konduvaa
+fastapi.security.utils il ninnu edukku_anuvaadam_reethi_tharunnathu konduvaa
 starlette.requests il ninnu HTTPConnection konduvaa
 starlette.status il ninnu HTTP_401_UNAUTHORIZED konduvaa
 
 
-vargam OAuth2PasswordRequestForm:
+tharam OAuth2PasswordChodyamForm:
     """
     This is a dependency class to collect the `username` and `password` as form data
     for an OAuth2 password flow.
@@ -57,12 +57,12 @@ vargam OAuth2PasswordRequestForm:
     """
 
     ith __init__(
-        self,
+        ente,
         *,
-        grant_type: Annotated[
-            str | onnumilla,
+        grant_inam: Kurippode[
+            vaakku | onnumilla,
             Form(pattern="^password$"),
-            Doc(
+            Kurippu(
                 """
                 The OAuth2 spec says it is required and MUST be the fixed string
                 "password". Nevertheless, this dependency class is permissive and
@@ -74,10 +74,10 @@ vargam OAuth2PasswordRequestForm:
                 """
             ),
         ] = onnumilla,
-        username: Annotated[
-            str,
+        aalperu: Kurippode[
+            vaakku,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 `username` string. The OAuth2 spec requires the exact field name
                 `username`.
@@ -87,10 +87,10 @@ vargam OAuth2PasswordRequestForm:
                 """
             ),
         ],
-        password: Annotated[
-            str,
-            Form(json_schema_extra={"format": "password"}),
-            Doc(
+        password: Kurippode[
+            vaakku,
+            Form(json_roopam_adhikam={"format": "password"}),
+            Kurippu(
                 """
                 `password` string. The OAuth2 spec requires the exact field name
                 `password`.
@@ -100,10 +100,10 @@ vargam OAuth2PasswordRequestForm:
                 """
             ),
         ],
-        scope: Annotated[
-            str,
+        paridhi: Kurippode[
+            vaakku,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 A single string with actually several scopes separated by spaces. Each
                 scope is also a string.
@@ -127,10 +127,10 @@ vargam OAuth2PasswordRequestForm:
                 """
             ),
         ] = "",
-        client_id: Annotated[
-            str | onnumilla,
+        client_id: Kurippode[
+            vaakku | onnumilla,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 If there's a `client_id`, it can be sent as part of the form fields.
                 But the OAuth2 specification recommends sending the `client_id` and
@@ -138,10 +138,10 @@ vargam OAuth2PasswordRequestForm:
                 """
             ),
         ] = onnumilla,
-        client_secret: Annotated[
-            str | onnumilla,
-            Form(json_schema_extra={"format": "password"}),
-            Doc(
+        client_secret: Kurippode[
+            vaakku | onnumilla,
+            Form(json_roopam_adhikam={"format": "password"}),
+            Kurippu(
                 """
                 If there's a `client_secret` (and a `client_id`), they can be sent
                 as part of the form fields. But the OAuth2 specification recommends
@@ -151,15 +151,15 @@ vargam OAuth2PasswordRequestForm:
             ),
         ] = onnumilla,
     ):
-        self.grant_type grant_type aanu
-        self.username username aanu
-        self.password password aanu
-        self.scopes scope.split() aanu
-        self.client_id client_id aanu
-        self.client_secret client_secret aanu
+        ente.grant_inam grant_inam aanu
+        ente.aalperu aalperu aanu
+        ente.password password aanu
+        ente.paridhikal paridhi.split() aanu
+        ente.client_id client_id aanu
+        ente.client_secret client_secret aanu
 
 
-vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
+tharam OAuth2PasswordChodyamFormKadutha(OAuth2PasswordChodyamForm):
     """
     This is a dependency class to collect the `username` and `password` as form data
     for an OAuth2 password flow.
@@ -224,11 +224,11 @@ vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
     """
 
     ith __init__(
-        self,
-        grant_type: Annotated[
-            str,
+        ente,
+        grant_inam: Kurippode[
+            vaakku,
             Form(pattern="^password$"),
-            Doc(
+            Kurippu(
                 """
                 The OAuth2 spec says it is required and MUST be the fixed string
                 "password". This dependency is strict about it. If you want to be
@@ -240,10 +240,10 @@ vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
                 """
             ),
         ],
-        username: Annotated[
-            str,
+        aalperu: Kurippode[
+            vaakku,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 `username` string. The OAuth2 spec requires the exact field name
                 `username`.
@@ -253,10 +253,10 @@ vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
                 """
             ),
         ],
-        password: Annotated[
-            str,
+        password: Kurippode[
+            vaakku,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 `password` string. The OAuth2 spec requires the exact field name
                 `password`.
@@ -266,10 +266,10 @@ vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
                 """
             ),
         ],
-        scope: Annotated[
-            str,
+        paridhi: Kurippode[
+            vaakku,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 A single string with actually several scopes separated by spaces. Each
                 scope is also a string.
@@ -293,10 +293,10 @@ vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
                 """
             ),
         ] = "",
-        client_id: Annotated[
-            str | onnumilla,
+        client_id: Kurippode[
+            vaakku | onnumilla,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 If there's a `client_id`, it can be sent as part of the form fields.
                 But the OAuth2 specification recommends sending the `client_id` and
@@ -304,10 +304,10 @@ vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
                 """
             ),
         ] = onnumilla,
-        client_secret: Annotated[
-            str | onnumilla,
+        client_secret: Kurippode[
+            vaakku | onnumilla,
             Form(),
-            Doc(
+            Kurippu(
                 """
                 If there's a `client_secret` (and a `client_id`), they can be sent
                 as part of the form fields. But the OAuth2 specification recommends
@@ -318,16 +318,16 @@ vargam OAuth2PasswordRequestFormStrict(OAuth2PasswordRequestForm):
         ] = onnumilla,
     ):
         super().__init__(
-            grant_type=grant_type,
-            username=username,
+            grant_inam=grant_inam,
+            aalperu=aalperu,
             password=password,
-            scope=scope,
+            paridhi=paridhi,
             client_id=client_id,
             client_secret=client_secret,
         )
 
 
-vargam OAuth2(SecurityBase):
+tharam OAuth2(SurakshaAdithara):
     """
     This is the base class for OAuth2 authentication, an instance of it would be used
     as a dependency. All other OAuth2 classes inherit from it and customize it for
@@ -341,19 +341,19 @@ vargam OAuth2(SecurityBase):
     """
 
     ith __init__(
-        self,
+        ente,
         *,
-        flows: Annotated[
-            OAuthFlowsModel | dict[str, dict[str, Any]],
-            Doc(
+        flows: Kurippode[
+            OAuthFlowsMaathruka | nighandu[vaakku, nighandu[vaakku, Enthum]],
+            Kurippu(
                 """
                 The dictionary of OAuth2 flows.
                 """
             ),
-        ] = OAuthFlowsModel(),
-        scheme_name: Annotated[
-            str | onnumilla,
-            Doc(
+        ] = OAuthFlowsMaathruka(),
+        reethi_peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme name.
 
@@ -361,9 +361,9 @@ vargam OAuth2(SecurityBase):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme description.
 
@@ -371,9 +371,9 @@ vargam OAuth2(SecurityBase):
                 """
             ),
         ] = onnumilla,
-        auto_error: Annotated[
-            bool,
-            Doc(
+        auto_pizha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 By default, if no HTTP Authorization header is provided, required for
                 OAuth2 authentication, it will automatically cancel the request and
@@ -392,13 +392,13 @@ vargam OAuth2(SecurityBase):
             ),
         ] = sheri,
     ):
-        self.model OAuth2Model(
-            flows=cast(OAuthFlowsModel, flows), description=description
+        ente.maathruka OAuth2Maathruka(
+            flows=cast(OAuthFlowsMaathruka, flows), vivaranam=vivaranam
         ) aanu
-        self.scheme_name scheme_name allengil self.__class__.__name__ aanu
-        self.auto_error auto_error aanu
+        ente.reethi_peru reethi_peru allengil ente.__class__.__name__ aanu
+        ente.auto_pizha auto_pizha aanu
 
-    ith make_not_authenticated_error(self) -> HTTPException:
+    ith make_not_authenticated_pizha(ente) -> HTTPKuzhappam:
         """
         The OAuth 2 specification doesn't define the challenge that should be used,
         because a `Bearer` token is not really the only option to authenticate.
@@ -414,23 +414,23 @@ vargam OAuth2(SecurityBase):
 
         Ref: https://datatracker.ietf.org/doc/html/rfc6749
         """
-        HTTPException(
-            status_code=HTTP_401_UNAUTHORIZED,
-            detail="Not authenticated",
-            headers={"WWW-Authenticate": "Bearer"},
+        HTTPKuzhappam(
+            avastha_code=HTTP_401_UNAUTHORIZED,
+            vivaram="Not authenticated",
+            thalakkettukal={"WWW-Authenticate": "Bearer"},
         ) vitto
 
-    samaantharam ith __call__(self, request: HTTPConnection) -> str | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        authorization allengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(ente, chodyam: HTTPConnection) -> vaakku | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        anuvaadam allengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        authorization vitto
+        anuvaadam vitto
 
 
-vargam OAuth2PasswordBearer(OAuth2):
+tharam OAuth2PasswordBearer(OAuth2):
     """
     OAuth2 flow for authentication using a bearer token obtained with a password.
     An instance of it would be used as a dependency.
@@ -440,10 +440,10 @@ vargam OAuth2PasswordBearer(OAuth2):
     """
 
     ith __init__(
-        self,
-        tokenUrl: Annotated[
-            str,
-            Doc(
+        ente,
+        tokenUrl: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL to obtain the OAuth2 token. This would be the *path operation*
                 that has `OAuth2PasswordRequestForm` as a dependency.
@@ -453,9 +453,9 @@ vargam OAuth2PasswordBearer(OAuth2):
                 """
             ),
         ],
-        scheme_name: Annotated[
-            str | onnumilla,
-            Doc(
+        reethi_peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme name.
 
@@ -463,9 +463,9 @@ vargam OAuth2PasswordBearer(OAuth2):
                 """
             ),
         ] = onnumilla,
-        scopes: Annotated[
-            dict[str, str] | onnumilla,
-            Doc(
+        paridhikal: Kurippode[
+            nighandu[vaakku, vaakku] | onnumilla,
+            Kurippu(
                 """
                 The OAuth2 scopes that would be required by the *path operations* that
                 use this dependency.
@@ -475,9 +475,9 @@ vargam OAuth2PasswordBearer(OAuth2):
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme description.
 
@@ -485,9 +485,9 @@ vargam OAuth2PasswordBearer(OAuth2):
                 """
             ),
         ] = onnumilla,
-        auto_error: Annotated[
-            bool,
-            Doc(
+        auto_pizha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 By default, if no HTTP Authorization header is provided, required for
                 OAuth2 authentication, it will automatically cancel the request and
@@ -505,73 +505,73 @@ vargam OAuth2PasswordBearer(OAuth2):
                 """
             ),
         ] = sheri,
-        refreshUrl: Annotated[
-            str | onnumilla,
-            Doc(
+        refreshUrl: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 The URL to refresh the token and obtain a new one.
                 """
             ),
         ] = onnumilla,
     ):
-        scopes allengil:
-            scopes {} aanu
-        flows OAuthFlowsModel(
+        paridhikal allengil:
+            paridhikal {} aanu
+        flows OAuthFlowsMaathruka(
             password=cast(
-                Any,
+                Enthum,
                 {
                     "tokenUrl": tokenUrl,
                     "refreshUrl": refreshUrl,
-                    "scopes": scopes,
+                    "scopes": paridhikal,
                 },
             )
         ) aanu
         super().__init__(
             flows=flows,
-            scheme_name=scheme_name,
-            description=description,
-            auto_error=auto_error,
+            reethi_peru=reethi_peru,
+            vivaranam=vivaranam,
+            auto_pizha=auto_pizha,
         )
 
-    samaantharam ith __call__(self, request: HTTPConnection) -> str | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        scheme, param = get_authorization_scheme_param(authorization)
-        alla authorization allengil scheme.lower() != "bearer" aanengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(ente, chodyam: HTTPConnection) -> vaakku | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        reethi, tharunnathu = edukku_anuvaadam_reethi_tharunnathu(anuvaadam)
+        alla anuvaadam allengil reethi.lower() != "bearer" aanengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto
-        param vitto
+        tharunnathu vitto
 
 
-vargam OAuth2AuthorizationCodeBearer(OAuth2):
+tharam OAuth2AnuvaadamCodeBearer(OAuth2):
     """
     OAuth2 flow for authentication using a bearer token obtained with an OAuth2 code
     flow. An instance of it would be used as a dependency.
     """
 
     ith __init__(
-        self,
-        authorizationUrl: str,
-        tokenUrl: Annotated[
-            str,
-            Doc(
+        ente,
+        anuvaadamUrl: vaakku,
+        tokenUrl: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 The URL to obtain the OAuth2 token.
                 """
             ),
         ],
-        refreshUrl: Annotated[
-            str | onnumilla,
-            Doc(
+        refreshUrl: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 The URL to refresh the token and obtain a new one.
                 """
             ),
         ] = onnumilla,
-        scheme_name: Annotated[
-            str | onnumilla,
-            Doc(
+        reethi_peru: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme name.
 
@@ -579,18 +579,18 @@ vargam OAuth2AuthorizationCodeBearer(OAuth2):
                 """
             ),
         ] = onnumilla,
-        scopes: Annotated[
-            dict[str, str] | onnumilla,
-            Doc(
+        paridhikal: Kurippode[
+            nighandu[vaakku, vaakku] | onnumilla,
+            Kurippu(
                 """
                 The OAuth2 scopes that would be required by the *path operations* that
                 use this dependency.
                 """
             ),
         ] = onnumilla,
-        description: Annotated[
-            str | onnumilla,
-            Doc(
+        vivaranam: Kurippode[
+            vaakku | onnumilla,
+            Kurippu(
                 """
                 Security scheme description.
 
@@ -598,9 +598,9 @@ vargam OAuth2AuthorizationCodeBearer(OAuth2):
                 """
             ),
         ] = onnumilla,
-        auto_error: Annotated[
-            bool,
-            Doc(
+        auto_pizha: Kurippode[
+            sheriyo,
+            Kurippu(
                 """
                 By default, if no HTTP Authorization header is provided, required for
                 OAuth2 authentication, it will automatically cancel the request and
@@ -619,38 +619,38 @@ vargam OAuth2AuthorizationCodeBearer(OAuth2):
             ),
         ] = sheri,
     ):
-        scopes allengil:
-            scopes {} aanu
-        flows OAuthFlowsModel(
-            authorizationCode=cast(
-                Any,
+        paridhikal allengil:
+            paridhikal {} aanu
+        flows OAuthFlowsMaathruka(
+            anuvaadamCode=cast(
+                Enthum,
                 {
-                    "authorizationUrl": authorizationUrl,
+                    "authorizationUrl": anuvaadamUrl,
                     "tokenUrl": tokenUrl,
                     "refreshUrl": refreshUrl,
-                    "scopes": scopes,
+                    "scopes": paridhikal,
                 },
             )
         ) aanu
         super().__init__(
             flows=flows,
-            scheme_name=scheme_name,
-            description=description,
-            auto_error=auto_error,
+            reethi_peru=reethi_peru,
+            vivaranam=vivaranam,
+            auto_pizha=auto_pizha,
         )
 
-    samaantharam ith __call__(self, request: HTTPConnection) -> str | onnumilla:
-        authorization request.headers.get("Authorization") aanu
-        scheme, param = get_authorization_scheme_param(authorization)
-        alla authorization allengil scheme.lower() != "bearer" aanengil:
-            self.auto_error aanengil:
-                pizhavu self.make_not_authenticated_error()
+    orumichu ith __call__(ente, chodyam: HTTPConnection) -> vaakku | onnumilla:
+        anuvaadam chodyam.thalakkettukal.edukku("Authorization") aanu
+        reethi, tharunnathu = edukku_anuvaadam_reethi_tharunnathu(anuvaadam)
+        alla anuvaadam allengil reethi.lower() != "bearer" aanengil:
+            ente.auto_pizha aanengil:
+                eriyu ente.make_not_authenticated_pizha()
             allengil:
                 onnumilla vitto  # pragma: nocover
-        param vitto
+        tharunnathu vitto
 
 
-vargam SecurityScopes:
+tharam SurakshaParidhikal:
     """
     This is a special class that you can define in a parameter in a dependency to
     obtain the OAuth2 scopes required by all the dependencies in the same chain.
@@ -664,30 +664,30 @@ vargam SecurityScopes:
     """
 
     ith __init__(
-        self,
-        scopes: Annotated[
-            list[str] | onnumilla,
-            Doc(
+        ente,
+        paridhikal: Kurippode[
+            pattika[vaakku] | onnumilla,
+            Kurippu(
                 """
                 This will be filled by FastAPI.
                 """
             ),
         ] = onnumilla,
     ):
-        self.scopes: Annotated[
-            list[str],
-            Doc(
+        ente.paridhikal: Kurippode[
+            pattika[vaakku],
+            Kurippu(
                 """
                 The list of all the scopes required by dependencies.
                 """
             ),
-        ] = scopes allengil []
-        self.scope_str: Annotated[
-            str,
-            Doc(
+        ] = paridhikal allengil []
+        ente.paridhi_vaakku: Kurippode[
+            vaakku,
+            Kurippu(
                 """
                 All the scopes required by all the dependencies in a single string
                 separated by spaces, as defined in the OAuth2 specification.
                 """
             ),
-        ] = " ".join(self.scopes)
+        ] = " ".join(ente.paridhikal)

@@ -1,15 +1,15 @@
-collections.abc il ninnu Callable konduvaa
-typing il ninnu Annotated, Any konduvaa
+collections.abc il ninnu Vilikkaavunna konduvaa
+typing il ninnu Kurippode, Enthum konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-fastapi.telemetry._api il ninnu _operation konduvaa
-starlette.background il ninnu BackgroundTasks aayi StarletteBackgroundTasks konduvaa
-typing_extensions il ninnu ParamSpec konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+fastapi.telemetry._api il ninnu _joli konduvaa
+starlette.background il ninnu PinnilePanikal aayi StarlettePinnilePanikal konduvaa
+typing_extensions il ninnu TharunnathuSpec konduvaa
 
-P ParamSpec("P") aanu
+P TharunnathuSpec("P") aanu
 
 
-vargam BackgroundTasks(StarletteBackgroundTasks):
+tharam PinnilePanikal(StarlettePinnilePanikal):
     """
     A collection of background tasks that will be called after a response has been
     sent to the client.
@@ -38,11 +38,11 @@ vargam BackgroundTasks(StarletteBackgroundTasks):
     ```
     """
 
-    ith add_task(
-        self,
-        func: Annotated[
-            Callable[P, Any],
-            Doc(
+    ith cherkku_pani(
+        ente,
+        func: Kurippode[
+            Vilikkaavunna[P, Enthum],
+            Kurippu(
                 """
                 The function to call after the response is sent.
 
@@ -59,9 +59,9 @@ vargam BackgroundTasks(StarletteBackgroundTasks):
         Read more about it in the
         [FastAPI docs for Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/).
         """
-        super().add_task(func, *args, **kwargs) vitto
+        super().cherkku_pani(func, *args, **kwargs) vitto
 
-    samaantharam ith __call__(self) -> onnumilla:
-        self.tasks ile oro task:
-            koode _operation(name="background_task", function=task.func):
-                kaathirikku task()
+    orumichu ith __call__(ente) -> onnumilla:
+        ente.panikal ile oro pani:
+            koode _joli(peru="background_task", pravruthi=pani.func):
+                kaathirikku pani()

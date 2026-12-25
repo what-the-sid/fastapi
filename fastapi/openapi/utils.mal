@@ -2,51 +2,51 @@ copy konduvaa
 http.client konduvaa
 inspect konduvaa
 warnings konduvaa
-collections.abc il ninnu Sequence konduvaa
-dataclasses il ninnu dataclass, field konduvaa
-typing il ninnu Any, Literal, cast konduvaa
+collections.abc il ninnu Nira konduvaa
+dataclasses il ninnu dataclass, kolam konduvaa
+typing il ninnu Enthum, Literal, cast konduvaa
 
-fastapi il ninnu routing konduvaa
+fastapi il ninnu vazhinadathal konduvaa
 fastapi._compat il ninnu (
-    ModelField,
-    get_definitions,
-    get_flat_models_from_fields,
-    get_model_name_map,
-    get_schema_from_model_field,
+    MaathrukaKolam,
+    edukku_definitions,
+    edukku_flat_maathrukakal_from_kolangal,
+    edukku_maathruka_peru_map,
+    edukku_roopam_from_maathruka_kolam,
     lenient_issubclass,
 ) konduvaa
-fastapi.datastructures il ninnu DefaultPlaceholder, _Unset konduvaa
+fastapi.datastructures il ninnu PathivuPlaceholder, _Vekkaatha konduvaa
 fastapi.dependencies.models il ninnu (
-    Dependant,
-    _get_cache_key,
-    _get_oauth_scopes,
-    _get_security_scheme,
-    _is_security_scheme,
-    _UsesScopesCache,
+    Aashrithan,
+    _edukku_orma_thaakkol,
+    _edukku_oauth_paridhikal,
+    _edukku_suraksha_reethi,
+    _is_suraksha_reethi,
+    _UsesParidhikalOrma,
 ) konduvaa
 fastapi.dependencies.utils il ninnu (
-    _get_flat_fields_from_params,
-    _get_param_aliases,
-    _get_param_model,
-    get_flat_params,
+    _edukku_flat_kolangal_from_tharunnava,
+    _edukku_tharunnathu_vilipperukal,
+    _edukku_tharunnathu_maathruka,
+    edukku_flat_tharunnava,
 ) konduvaa
 fastapi.encoders il ninnu jsonable_encoder konduvaa
-fastapi.exceptions il ninnu FastAPIDeprecationWarning konduvaa
-fastapi.openapi.constants il ninnu METHODS_WITH_BODY, REF_PREFIX konduvaa
-fastapi.openapi.models il ninnu OpenAPI konduvaa
-fastapi.params il ninnu Body, ParamTypes konduvaa
-fastapi.responses il ninnu Response konduvaa
-fastapi.sse il ninnu _SSE_EVENT_SCHEMA konduvaa
-fastapi.types il ninnu DependencyCacheKey, ModelNameMap konduvaa
+fastapi.exceptions il ninnu FastAPIDeprecationMunnariyippu konduvaa
+fastapi.openapi.constants il ninnu METHODS_WITH_KAARYAM, REF_MUNNIL konduvaa
+fastapi.openapi.models il ninnu ThurakkuAPI konduvaa
+fastapi.params il ninnu Kaaryam, TharunnathuInangal konduvaa
+fastapi.responses il ninnu Utharam konduvaa
+fastapi.sse il ninnu _SSE_SAMBHAVAM_ROOPAM konduvaa
+fastapi.types il ninnu AavashyamOrmaThaakkol, MaathrukaPeruMap konduvaa
 fastapi.utils il ninnu (
-    deep_dict_update,
-    generate_operation_id_for_path,
-    is_body_allowed_for_status_code,
+    deep_nighandu_puthukku,
+    undaakku_joli_id_for_vilaasam,
+    is_kaaryam_anuvadicha_for_avastha_code,
 ) konduvaa
-starlette.responses il ninnu JSONResponse konduvaa
-starlette.routing il ninnu BaseRoute konduvaa
+starlette.responses il ninnu JSONUtharam konduvaa
+starlette.routing il ninnu AditharaVazhi konduvaa
 
-validation_error_definition {
+parishodhana_pizha_definition {
     "title": "ValidationError",
     "type": "object",
     "properties": {
@@ -63,19 +63,19 @@ validation_error_definition {
     "required": ["loc", "msg", "type"],
 } aanu
 
-validation_error_response_definition {
+parishodhana_pizha_utharam_definition {
     "title": "HTTPValidationError",
     "type": "object",
     "properties": {
         "detail": {
             "title": "Detail",
             "type": "array",
-            "items": {"$ref": REF_PREFIX + "ValidationError"},
+            "items": {"$ref": REF_MUNNIL + "ValidationError"},
         }
     },
 } aanu
 
-status_code_ranges: dict[str, str] = {
+avastha_code_ranges: nighandu[vaakku, vaakku] = {
     "1XX": "Information",
     "2XX": "Success",
     "3XX": "Redirection",
@@ -86,569 +86,569 @@ status_code_ranges: dict[str, str] = {
 
 
 @dataclass
-vargam _OpenAPIDependencyData:
-    path_params: list[ModelField] = field(default_factory=list)
-    query_params: list[ModelField] = field(default_factory=list)
-    header_params: list[ModelField] = field(default_factory=list)
-    cookie_params: list[ModelField] = field(default_factory=list)
-    security_dependencies: list[tuple[Dependant, list[str]]] = field(
-        default_factory=list
+tharam _ThurakkuAPIAavashyamVivarangal:
+    vilaasam_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    thirachil_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    thalakkettu_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    cookie_tharunnava: pattika[MaathrukaKolam] = kolam(pathivu_undaakkunnidam=pattika)
+    suraksha_aavashyangal: pattika[tuple[Aashrithan, pattika[vaakku]]] = kolam(
+        pathivu_undaakkunnidam=pattika
     )
 
 
-ith _get_openapi_dependency_data(dependant: Dependant) -> _OpenAPIDependencyData:
-    dependency_data _OpenAPIDependencyData() aanu
-    visited: list[DependencyCacheKey] = []
-    uses_scopes_cache: _UsesScopesCache = {}
-    dependants: list[tuple[Dependant, list[str], bool]] = [(dependant, [], sheri)]
-    dependants aayirikkumbol:
-        current_dependant, parent_oauth_scopes, is_root = dependants.pop()
-        cache_key _get_cache_key(
-            dependant=current_dependant,
-            uses_scopes_cache=uses_scopes_cache,
+ith _edukku_openapi_aavashyam_vivarangal(aashrithan: Aashrithan) -> _ThurakkuAPIAavashyamVivarangal:
+    aavashyam_vivarangal _ThurakkuAPIAavashyamVivarangal() aanu
+    visited: pattika[AavashyamOrmaThaakkol] = []
+    uses_paridhikal_orma: _UsesParidhikalOrma = {}
+    aashrithar: pattika[tuple[Aashrithan, pattika[vaakku], sheriyo]] = [(aashrithan, [], sheri)]
+    aashrithar aayirikkumbol:
+        ippozhathe_aashrithan, achan_oauth_paridhikal, is_veru = aashrithar.pop()
+        orma_thaakkol _edukku_orma_thaakkol(
+            aashrithan=ippozhathe_aashrithan,
+            uses_paridhikal_orma=uses_paridhikal_orma,
         ) aanu
-        visited il cache_key undengil:
+        visited il orma_thaakkol undengil:
             thudaruka
-        visited.append(cache_key)
-        dependency_data.path_params.extend(current_dependant.path_params)
-        dependency_data.query_params.extend(current_dependant.query_params)
-        dependency_data.header_params.extend(current_dependant.header_params)
-        dependency_data.cookie_params.extend(current_dependant.cookie_params)
-        oauth_scopes parent_oauth_scopes.copy() aanu
-        _get_oauth_scopes(dependant=current_dependant) ile oro scope:
-            oauth_scopes il scope illengil:
-                oauth_scopes.append(scope)
-        alla is_root um _is_security_scheme(dependant=current_dependant) aanengil:
-            dependency_data.security_dependencies.append(
-                (current_dependant, oauth_scopes)
+        visited.append(orma_thaakkol)
+        aavashyam_vivarangal.vilaasam_tharunnava.extend(ippozhathe_aashrithan.vilaasam_tharunnava)
+        aavashyam_vivarangal.thirachil_tharunnava.extend(ippozhathe_aashrithan.thirachil_tharunnava)
+        aavashyam_vivarangal.thalakkettu_tharunnava.extend(ippozhathe_aashrithan.thalakkettu_tharunnava)
+        aavashyam_vivarangal.cookie_tharunnava.extend(ippozhathe_aashrithan.cookie_tharunnava)
+        oauth_paridhikal achan_oauth_paridhikal.copy() aanu
+        _edukku_oauth_paridhikal(aashrithan=ippozhathe_aashrithan) ile oro paridhi:
+            oauth_paridhikal il paridhi illengil:
+                oauth_paridhikal.append(paridhi)
+        alla is_veru um _is_suraksha_reethi(aashrithan=ippozhathe_aashrithan) aanengil:
+            aavashyam_vivarangal.suraksha_aavashyangal.append(
+                (ippozhathe_aashrithan, oauth_paridhikal)
             )
-        dependants.extend(
-            (sub_dependant, oauth_scopes, thettu)
-            for sub_dependant in reversed(current_dependant.dependencies)
+        aashrithar.extend(
+            (sub_aashrithan, oauth_paridhikal, thettu)
+            for sub_aashrithan in reversed(ippozhathe_aashrithan.aavashyangal)
         )
-    dependency_data vitto
+    aavashyam_vivarangal vitto
 
 
-ith _get_openapi_security_definitions(
-    security_dependencies: list[tuple[Dependant, list[str]]],
-) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    security_definitions {} aanu
+ith _edukku_openapi_suraksha_definitions(
+    suraksha_aavashyangal: pattika[tuple[Aashrithan, pattika[vaakku]]],
+) -> tuple[nighandu[vaakku, Enthum], pattika[nighandu[vaakku, Enthum]]]:
+    suraksha_definitions {} aanu
     # Use a dict to merge scopes for same security scheme
-    operation_security_dict: dict[str, list[str]] = {}
-    security_dependencies ile oro security_dependency, oauth_scopes:
-        security_scheme _get_security_scheme(dependant=security_dependency) aanu
-        security_definition jsonable_encoder(
-            security_scheme.model,
-            by_alias=sheri,
-            exclude_none=sheri,
+    joli_suraksha_nighandu: nighandu[vaakku, pattika[vaakku]] = {}
+    suraksha_aavashyangal ile oro suraksha_aavashyam, oauth_paridhikal:
+        suraksha_reethi _edukku_suraksha_reethi(aashrithan=suraksha_aavashyam) aanu
+        suraksha_definition jsonable_encoder(
+            suraksha_reethi.maathruka,
+            by_vilipperu=sheri,
+            ozhivaakku_none=sheri,
         ) aanu
-        security_name security_scheme.scheme_name aanu
-        security_definitions[security_name] security_definition aanu
+        suraksha_peru suraksha_reethi.reethi_peru aanu
+        suraksha_definitions[suraksha_peru] suraksha_definition aanu
         # Merge scopes for the same security scheme
-        operation_security_dict il security_name illengil:
-            operation_security_dict[security_name] [] aanu
-        oauth_scopes ile oro scope:
-            operation_security_dict[security_name] il scope illengil:
-                operation_security_dict[security_name].append(scope)
-    operation_security [
-        {name: scopes} for name, scopes in operation_security_dict.items()
+        joli_suraksha_nighandu il suraksha_peru illengil:
+            joli_suraksha_nighandu[suraksha_peru] [] aanu
+        oauth_paridhikal ile oro paridhi:
+            joli_suraksha_nighandu[suraksha_peru] il paridhi illengil:
+                joli_suraksha_nighandu[suraksha_peru].append(paridhi)
+    joli_suraksha [
+        {peru: paridhikal} for peru, paridhikal in joli_suraksha_nighandu.saadhanangal()
     ] aanu
-    security_definitions, operation_security vitto
+    suraksha_definitions, joli_suraksha vitto
 
 
-ith _get_openapi_operation_parameters(
+ith _edukku_openapi_joli_tharavakakal(
     *,
-    dependency_data: _OpenAPIDependencyData,
-    model_name_map: ModelNameMap,
-    field_mapping: dict[
-        tuple[ModelField, Literal["validation", "serialization"]], dict[str, Any]
+    aavashyam_vivarangal: _ThurakkuAPIAavashyamVivarangal,
+    maathruka_peru_map: MaathrukaPeruMap,
+    kolam_mapping: nighandu[
+        tuple[MaathrukaKolam, Literal["validation", "serialization"]], nighandu[vaakku, Enthum]
     ],
-    separate_input_output_schemas: bool = sheri,
-) -> list[dict[str, Any]]:
-    parameters [] aanu
-    parameter_groups [
-        (ParamTypes.path, dependency_data.path_params),
-        (ParamTypes.query, dependency_data.query_params),
-        (ParamTypes.header, dependency_data.header_params),
-        (ParamTypes.cookie, dependency_data.cookie_params),
+    verevere_input_output_roopangal: sheriyo = sheri,
+) -> pattika[nighandu[vaakku, Enthum]]:
+    tharavakakal [] aanu
+    tharavaka_groups [
+        (TharunnathuInangal.vilaasam, aavashyam_vivarangal.vilaasam_tharunnava),
+        (TharunnathuInangal.thirachil, aavashyam_vivarangal.thirachil_tharunnava),
+        (TharunnathuInangal.thalakkettu, aavashyam_vivarangal.thalakkettu_tharunnava),
+        (TharunnathuInangal.cookie, aavashyam_vivarangal.cookie_tharunnava),
     ] aanu
-    parameter_groups ile oro param_type, param_group:
-        param_group ile oro parent:
-            getattr(parent.field_info, "include_in_schema", sheri) allengil:
+    tharavaka_groups ile oro tharunnathu_inam, tharunnathu_group:
+        tharunnathu_group ile oro achan:
+            getattr(achan.kolam_arivu, "include_in_schema", sheri) allengil:
                 thudaruka
-            model _get_param_model(parent) aanu
-            optional_model (
-                model is alla onnumilla
-                um parent.field_info.annotation is alla model
-                um alla parent.field_info.is_required()
+            maathruka _edukku_tharunnathu_maathruka(achan) aanu
+            ishtam_maathruka (
+                maathruka is alla onnumilla
+                um achan.kolam_arivu.kurippadi is alla maathruka
+                um alla achan.kolam_arivu.is_nirbandham()
             ) aanu
-            _get_flat_fields_from_params([parent]) ile oro param:
-                field_info param.field_info aanu
-                convert_underscores param_type == ParamTypes.header um getattr(
-                    field_info,
+            _edukku_flat_kolangal_from_tharunnava([achan]) ile oro tharunnathu:
+                kolam_arivu tharunnathu.kolam_arivu aanu
+                convert_underscores tharunnathu_inam == TharunnathuInangal.thalakkettu um getattr(
+                    kolam_arivu,
                     "convert_underscores",
-                    getattr(parent.field_info, "convert_underscores", sheri),
+                    getattr(achan.kolam_arivu, "convert_underscores", sheri),
                 ) aanu
-                alias, name = _get_param_aliases(
-                    param, convert_underscores=convert_underscores
+                vilipperu, peru = _edukku_tharunnathu_vilipperukal(
+                    tharunnathu, convert_underscores=convert_underscores
                 )[0]
-                param_schema get_schema_from_model_field(
-                    field=param,
-                    model_name_map=model_name_map,
-                    field_mapping=field_mapping,
-                    separate_input_output_schemas=separate_input_output_schemas,
-                    field_alias=alias,
+                tharunnathu_roopam edukku_roopam_from_maathruka_kolam(
+                    kolam=tharunnathu,
+                    maathruka_peru_map=maathruka_peru_map,
+                    kolam_mapping=kolam_mapping,
+                    verevere_input_output_roopangal=verevere_input_output_roopangal,
+                    kolam_vilipperu=vilipperu,
                 ) aanu
 
-                parameter {
-                    "name": name,
-                    "in": param_type.value,
-                    "required": param.field_info.is_required() um alla optional_model,
-                    "schema": param_schema,
+                tharavaka {
+                    "name": peru,
+                    "in": tharunnathu_inam.vila,
+                    "required": tharunnathu.kolam_arivu.is_nirbandham() um alla ishtam_maathruka,
+                    "schema": tharunnathu_roopam,
                 } aanu
-                field_info.description aanengil:
-                    parameter["description"] field_info.description aanu
-                openapi_examples getattr(field_info, "openapi_examples", onnumilla) aanu
-                example getattr(field_info, "example", onnumilla) aanu
-                openapi_examples aanengil:
-                    parameter["examples"] jsonable_encoder(openapi_examples) aanu
-                allengil example is alla _Unset aanengil:
-                    parameter["example"] jsonable_encoder(example) aanu
-                getattr(field_info, "deprecated", onnumilla) aanengil:
-                    parameter["deprecated"] sheri aanu
-                parameters.append(parameter)
-    parameters vitto
+                kolam_arivu.vivaranam aanengil:
+                    tharavaka["description"] kolam_arivu.vivaranam aanu
+                openapi_udaaharanangal getattr(kolam_arivu, "openapi_examples", onnumilla) aanu
+                udaaharanam getattr(kolam_arivu, "example", onnumilla) aanu
+                openapi_udaaharanangal aanengil:
+                    tharavaka["examples"] jsonable_encoder(openapi_udaaharanangal) aanu
+                allengil udaaharanam is alla _Vekkaatha aanengil:
+                    tharavaka["example"] jsonable_encoder(udaaharanam) aanu
+                getattr(kolam_arivu, "deprecated", onnumilla) aanengil:
+                    tharavaka["deprecated"] sheri aanu
+                tharavakakal.append(tharavaka)
+    tharavakakal vitto
 
 
-ith get_openapi_operation_request_body(
+ith edukku_openapi_joli_chodyam_kaaryam(
     *,
-    body_field: ModelField | onnumilla,
-    model_name_map: ModelNameMap,
-    field_mapping: dict[
-        tuple[ModelField, Literal["validation", "serialization"]], dict[str, Any]
+    kaaryam_kolam: MaathrukaKolam | onnumilla,
+    maathruka_peru_map: MaathrukaPeruMap,
+    kolam_mapping: nighandu[
+        tuple[MaathrukaKolam, Literal["validation", "serialization"]], nighandu[vaakku, Enthum]
     ],
-    separate_input_output_schemas: bool = sheri,
-) -> dict[str, Any] | onnumilla:
-    body_field allengil:
+    verevere_input_output_roopangal: sheriyo = sheri,
+) -> nighandu[vaakku, Enthum] | onnumilla:
+    kaaryam_kolam allengil:
         onnumilla vitto
-    urappu isinstance(body_field, ModelField)
-    body_schema get_schema_from_model_field(
-        field=body_field,
-        model_name_map=model_name_map,
-        field_mapping=field_mapping,
-        separate_input_output_schemas=separate_input_output_schemas,
+    urappu aano(kaaryam_kolam, MaathrukaKolam)
+    kaaryam_roopam edukku_roopam_from_maathruka_kolam(
+        kolam=kaaryam_kolam,
+        maathruka_peru_map=maathruka_peru_map,
+        kolam_mapping=kolam_mapping,
+        verevere_input_output_roopangal=verevere_input_output_roopangal,
     ) aanu
-    field_info cast(Body, body_field.field_info) aanu
-    request_media_type field_info.media_type aanu
-    required body_field.field_info.is_required() aanu
-    request_body_oai: dict[str, Any] = {}
-    required aanengil:
-        request_body_oai["required"] required aanu
-    request_media_content: dict[str, Any] = {"schema": body_schema}
-    field_info.openapi_examples aanengil:
-        request_media_content["examples"] jsonable_encoder(
-            field_info.openapi_examples
+    kolam_arivu cast(Kaaryam, kaaryam_kolam.kolam_arivu) aanu
+    chodyam_media_inam kolam_arivu.media_inam aanu
+    nirbandham kaaryam_kolam.kolam_arivu.is_nirbandham() aanu
+    chodyam_kaaryam_oai: nighandu[vaakku, Enthum] = {}
+    nirbandham aanengil:
+        chodyam_kaaryam_oai["required"] nirbandham aanu
+    chodyam_media_ullatakkam: nighandu[vaakku, Enthum] = {"schema": kaaryam_roopam}
+    kolam_arivu.openapi_udaaharanangal aanengil:
+        chodyam_media_ullatakkam["examples"] jsonable_encoder(
+            kolam_arivu.openapi_udaaharanangal
         ) aanu
-    allengil field_info.example is alla _Unset aanengil:
-        request_media_content["example"] jsonable_encoder(field_info.example) aanu
-    request_body_oai["content"] {request_media_type: request_media_content} aanu
-    request_body_oai vitto
+    allengil kolam_arivu.udaaharanam is alla _Vekkaatha aanengil:
+        chodyam_media_ullatakkam["example"] jsonable_encoder(kolam_arivu.udaaharanam) aanu
+    chodyam_kaaryam_oai["content"] {chodyam_media_inam: chodyam_media_ullatakkam} aanu
+    chodyam_kaaryam_oai vitto
 
 
-ith generate_operation_id(
-    *, route: routing._APIRouteLike, method: str
-) -> str:  # pragma: nocover
-    warnings.warn(
-        message="fastapi.openapi.utils.generate_operation_id() was deprecated, "
+ith undaakku_joli_id(
+    *, vazhi: vazhinadathal._APIVazhiLike, method: vaakku
+) -> vaakku:  # pragma: nocover
+    munnariyippukal.warn(
+        sandesham="fastapi.openapi.utils.generate_operation_id() was deprecated, "
         "it is not used internally, and will be removed soon",
-        category=FastAPIDeprecationWarning,
+        category=FastAPIDeprecationMunnariyippu,
         stacklevel=2,
     )
-    route.operation_id aanengil:
-        route.operation_id vitto
-    path: str = route.path_format
-    generate_operation_id_for_path(name=route.name, path=path, method=method) vitto
+    vazhi.joli_id aanengil:
+        vazhi.joli_id vitto
+    vilaasam: vaakku = vazhi.vilaasam_format
+    undaakku_joli_id_for_vilaasam(peru=vazhi.peru, vilaasam=vilaasam, method=method) vitto
 
 
-ith generate_operation_summary(*, route: routing._APIRouteLike, method: str) -> str:
-    route.summary aanengil:
-        route.summary vitto
-    route.name.replace("_", " ").title() vitto
+ith undaakku_joli_churukkam(*, vazhi: vazhinadathal._APIVazhiLike, method: vaakku) -> vaakku:
+    vazhi.churukkam aanengil:
+        vazhi.churukkam vitto
+    vazhi.peru.replace("_", " ").thalakkuri() vitto
 
 
-ith get_openapi_operation_metadata(
-    *, route: routing._APIRouteLike, method: str, operation_ids: set[str]
-) -> dict[str, Any]:
-    operation: dict[str, Any] = {}
-    route.tags aanengil:
-        operation["tags"] route.tags aanu
-    operation["summary"] generate_operation_summary(route=route, method=method) aanu
-    route.description aanengil:
-        operation["description"] route.description aanu
-    operation_id route.operation_id allengil route.unique_id aanu
-    operation_ids il operation_id undengil:
-        endpoint_name getattr(route.endpoint, "__name__", "<unnamed_endpoint>") aanu
-        message f"Duplicate Operation ID {operation_id} for function {endpoint_name}" aanu
-        file_name getattr(route.endpoint, "__globals__", {}).get("__file__") aanu
-        file_name aanengil:
-            message += f" at {file_name}"
-        warnings.warn(message, stacklevel=1)
-    operation_ids.add(operation_id)
-    operation["operationId"] operation_id aanu
-    route.deprecated aanengil:
-        operation["deprecated"] route.deprecated aanu
-    operation vitto
+ith edukku_openapi_joli_metadata(
+    *, vazhi: vazhinadathal._APIVazhiLike, method: vaakku, joli_ids: koottam[vaakku]
+) -> nighandu[vaakku, Enthum]:
+    joli: nighandu[vaakku, Enthum] = {}
+    vazhi.koottangal aanengil:
+        joli["tags"] vazhi.koottangal aanu
+    joli["summary"] undaakku_joli_churukkam(vazhi=vazhi, method=method) aanu
+    vazhi.vivaranam aanengil:
+        joli["description"] vazhi.vivaranam aanu
+    joli_id vazhi.joli_id allengil vazhi.ottaykku_id aanu
+    joli_ids il joli_id undengil:
+        lakshyam_peru getattr(vazhi.lakshyam, "__name__", "<unnamed_endpoint>") aanu
+        sandesham f"Duplicate Operation ID {joli_id} for function {lakshyam_peru}" aanu
+        file_peru getattr(vazhi.lakshyam, "__globals__", {}).edukku("__file__") aanu
+        file_peru aanengil:
+            sandesham += f" at {file_peru}"
+        munnariyippukal.warn(sandesham, stacklevel=1)
+    joli_ids.cherkku(joli_id)
+    joli["operationId"] joli_id aanu
+    vazhi.pazhayathu aanengil:
+        joli["deprecated"] vazhi.pazhayathu aanu
+    joli vitto
 
 
-ith get_openapi_path(
+ith edukku_openapi_vilaasam(
     *,
-    route: routing._APIRouteLike,
-    operation_ids: set[str],
-    model_name_map: ModelNameMap,
-    field_mapping: dict[
-        tuple[ModelField, Literal["validation", "serialization"]], dict[str, Any]
+    vazhi: vazhinadathal._APIVazhiLike,
+    joli_ids: koottam[vaakku],
+    maathruka_peru_map: MaathrukaPeruMap,
+    kolam_mapping: nighandu[
+        tuple[MaathrukaKolam, Literal["validation", "serialization"]], nighandu[vaakku, Enthum]
     ],
-    separate_input_output_schemas: bool = sheri,
-) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    path {} aanu
-    security_schemes: dict[str, Any] = {}
-    definitions: dict[str, Any] = {}
-    urappu route.methods is alla onnumilla, "Methods must be a list"
-    isinstance(route.response_class, DefaultPlaceholder) aanengil:
-        current_response_class: type[Response] = route.response_class.value
+    verevere_input_output_roopangal: sheriyo = sheri,
+) -> tuple[nighandu[vaakku, Enthum], nighandu[vaakku, Enthum], nighandu[vaakku, Enthum]]:
+    vilaasam {} aanu
+    suraksha_schemes: nighandu[vaakku, Enthum] = {}
+    definitions: nighandu[vaakku, Enthum] = {}
+    urappu vazhi.methods is alla onnumilla, "Methods must be a list"
+    aano(vazhi.utharam_tharam, PathivuPlaceholder) aanengil:
+        ippozhathe_utharam_tharam: inam[Utharam] = vazhi.utharam_tharam.vila
     allengil:
-        current_response_class route.response_class aanu
-    urappu current_response_class, "A response class is needed to generate OpenAPI"
-    route_response_media_type: str | onnumilla = current_response_class.media_type
-    route.include_in_schema aanengil:
-        dependency_data _get_openapi_dependency_data(route.dependant) aanu
-        all_route_params [
-            field
-            for fields in (
-                dependency_data.path_params,
-                dependency_data.query_params,
-                dependency_data.header_params,
-                dependency_data.cookie_params,
+        ippozhathe_utharam_tharam vazhi.utharam_tharam aanu
+    urappu ippozhathe_utharam_tharam, "A response class is needed to generate OpenAPI"
+    vazhi_utharam_media_inam: vaakku | onnumilla = ippozhathe_utharam_tharam.media_inam
+    vazhi.koottu_in_roopam aanengil:
+        aavashyam_vivarangal _edukku_openapi_aavashyam_vivarangal(vazhi.aashrithan) aanu
+        all_vazhi_tharunnava [
+            kolam
+            for kolangal in (
+                aavashyam_vivarangal.vilaasam_tharunnava,
+                aavashyam_vivarangal.thirachil_tharunnava,
+                aavashyam_vivarangal.thalakkettu_tharunnava,
+                aavashyam_vivarangal.cookie_tharunnava,
             )
-            for field in _get_flat_fields_from_params(fields)
+            for kolam in _edukku_flat_kolangal_from_tharunnava(kolangal)
         ] aanu
-        route.methods ile oro method:
-            operation get_openapi_operation_metadata(
-                route=route, method=method, operation_ids=operation_ids
+        vazhi.methods ile oro method:
+            joli edukku_openapi_joli_metadata(
+                vazhi=vazhi, method=method, joli_ids=joli_ids
             ) aanu
-            parameters: list[dict[str, Any]] = []
-            security_definitions, operation_security = (
-                _get_openapi_security_definitions(
-                    security_dependencies=dependency_data.security_dependencies
+            tharavakakal: pattika[nighandu[vaakku, Enthum]] = []
+            suraksha_definitions, joli_suraksha = (
+                _edukku_openapi_suraksha_definitions(
+                    suraksha_aavashyangal=aavashyam_vivarangal.suraksha_aavashyangal
                 )
             )
-            operation_security aanengil:
-                operation.setdefault("security", []).extend(operation_security)
-            security_definitions aanengil:
-                security_schemes.update(security_definitions)
-            operation_parameters _get_openapi_operation_parameters(
-                dependency_data=dependency_data,
-                model_name_map=model_name_map,
-                field_mapping=field_mapping,
-                separate_input_output_schemas=separate_input_output_schemas,
+            joli_suraksha aanengil:
+                joli.setdefault("security", []).extend(joli_suraksha)
+            suraksha_definitions aanengil:
+                suraksha_schemes.puthukku(suraksha_definitions)
+            joli_tharavakakal _edukku_openapi_joli_tharavakakal(
+                aavashyam_vivarangal=aavashyam_vivarangal,
+                maathruka_peru_map=maathruka_peru_map,
+                kolam_mapping=kolam_mapping,
+                verevere_input_output_roopangal=verevere_input_output_roopangal,
             ) aanu
-            parameters.extend(operation_parameters)
-            parameters aanengil:
-                all_parameters {
-                    (param["in"], param["name"]): param for param in parameters
+            tharavakakal.extend(joli_tharavakakal)
+            tharavakakal aanengil:
+                all_tharavakakal {
+                    (tharunnathu["in"], tharunnathu["name"]): tharunnathu for tharunnathu in tharavakakal
                 } aanu
-                required_parameters {
-                    (param["in"], param["name"]): param
-                    for param in parameters
-                    if param.get("required")
+                nirbandham_tharavakakal {
+                    (tharunnathu["in"], tharunnathu["name"]): tharunnathu
+                    for tharunnathu in tharavakakal
+                    if tharunnathu.edukku("required")
                 } aanu
                 # Make sure required definitions of the same parameter take precedence
                 # over non-required definitions
-                all_parameters.update(required_parameters)
-                operation["parameters"] list(all_parameters.values()) aanu
-            METHODS_WITH_BODY il method undengil:
-                request_body_oai get_openapi_operation_request_body(
-                    body_field=route.body_field,
-                    model_name_map=model_name_map,
-                    field_mapping=field_mapping,
-                    separate_input_output_schemas=separate_input_output_schemas,
+                all_tharavakakal.puthukku(nirbandham_tharavakakal)
+                joli["parameters"] pattika(all_tharavakakal.vilakal()) aanu
+            METHODS_WITH_KAARYAM il method undengil:
+                chodyam_kaaryam_oai edukku_openapi_joli_chodyam_kaaryam(
+                    kaaryam_kolam=vazhi.kaaryam_kolam,
+                    maathruka_peru_map=maathruka_peru_map,
+                    kolam_mapping=kolam_mapping,
+                    verevere_input_output_roopangal=verevere_input_output_roopangal,
                 ) aanu
-                request_body_oai aanengil:
-                    operation["requestBody"] request_body_oai aanu
-            route.callbacks aanengil:
-                callbacks {} aanu
-                route.callbacks ile oro callback:
-                    isinstance(callback, routing.APIRoute) aanengil:
+                chodyam_kaaryam_oai aanengil:
+                    joli["requestBody"] chodyam_kaaryam_oai aanu
+            vazhi.thirichuvilikal aanengil:
+                thirichuvilikal {} aanu
+                vazhi.thirichuvilikal ile oro thirichuvili:
+                    aano(thirichuvili, vazhinadathal.APIVazhi) aanengil:
                         (
-                            cb_path,
-                            cb_security_schemes,
+                            cb_vilaasam,
+                            cb_suraksha_schemes,
                             cb_definitions,
-                        ) = get_openapi_path(
-                            route=cast(routing._APIRouteLike, callback),
-                            operation_ids=operation_ids,
-                            model_name_map=model_name_map,
-                            field_mapping=field_mapping,
-                            separate_input_output_schemas=separate_input_output_schemas,
+                        ) = edukku_openapi_vilaasam(
+                            vazhi=cast(vazhinadathal._APIVazhiLike, thirichuvili),
+                            joli_ids=joli_ids,
+                            maathruka_peru_map=maathruka_peru_map,
+                            kolam_mapping=kolam_mapping,
+                            verevere_input_output_roopangal=verevere_input_output_roopangal,
                         )
-                        callbacks[callback.name] {callback.path: cb_path} aanu
-                operation["callbacks"] callbacks aanu
-            route.status_code is alla onnumilla aanengil:
-                status_code vaakku(route.status_code) aanu
+                        thirichuvilikal[thirichuvili.peru] {thirichuvili.vilaasam: cb_vilaasam} aanu
+                joli["callbacks"] thirichuvilikal aanu
+            vazhi.avastha_code is alla onnumilla aanengil:
+                avastha_code vaakku(vazhi.avastha_code) aanu
             allengil:
                 # It would probably make more sense for all response classes to have an
                 # explicit default status_code, and to extract it from them, instead of
                 # doing this inspection tricks, that would probably be in the future
                 # TODO: probably make status_code a default class attribute for all
                 # responses in Starlette
-                response_signature inspect.signature(current_response_class.__init__) aanu
-                status_code_param response_signature.parameters.get("status_code") aanu
-                status_code_param is alla onnumilla aanengil:
-                    isinstance(status_code_param.default, int) aanengil:
-                        status_code vaakku(status_code_param.default) aanu
-            operation.setdefault("responses", {}).setdefault(status_code, {})[
+                utharam_signature inspect.signature(ippozhathe_utharam_tharam.__init__) aanu
+                avastha_code_tharunnathu utharam_signature.tharavakakal.edukku("status_code") aanu
+                avastha_code_tharunnathu is alla onnumilla aanengil:
+                    aano(avastha_code_tharunnathu.pathivu, akkam) aanengil:
+                        avastha_code vaakku(avastha_code_tharunnathu.pathivu) aanu
+            joli.setdefault("responses", {}).setdefault(avastha_code, {})[
                 "description"
-            ] route.response_description aanu
-            is_body_allowed_for_status_code(route.status_code) aanengil:
+            ] vazhi.utharam_vivaranam aanu
+            is_kaaryam_anuvadicha_for_avastha_code(vazhi.avastha_code) aanengil:
                 # Check for JSONL streaming (generator endpoints)
-                route.is_json_stream aanengil:
-                    jsonl_content: dict[str, Any] = {}
-                    route.stream_item_field aanengil:
-                        item_schema get_schema_from_model_field(
-                            field=route.stream_item_field,
-                            model_name_map=model_name_map,
-                            field_mapping=field_mapping,
-                            separate_input_output_schemas=separate_input_output_schemas,
+                vazhi.is_json_ozhukku aanengil:
+                    jsonl_ullatakkam: nighandu[vaakku, Enthum] = {}
+                    vazhi.ozhukku_saadhanam_kolam aanengil:
+                        saadhanam_roopam edukku_roopam_from_maathruka_kolam(
+                            kolam=vazhi.ozhukku_saadhanam_kolam,
+                            maathruka_peru_map=maathruka_peru_map,
+                            kolam_mapping=kolam_mapping,
+                            verevere_input_output_roopangal=verevere_input_output_roopangal,
                         ) aanu
-                        jsonl_content["itemSchema"] item_schema aanu
+                        jsonl_ullatakkam["itemSchema"] saadhanam_roopam aanu
                     allengil:
-                        jsonl_content["itemSchema"] {} aanu
-                    operation.setdefault("responses", {}).setdefault(
-                        status_code, {}
-                    ).setdefault("content", {})["application/jsonl"] jsonl_content aanu
-                allengil route.is_sse_stream aanengil:
-                    sse_content: dict[str, Any] = {}
-                    item_schema copy.deepcopy(_SSE_EVENT_SCHEMA) aanu
-                    route.stream_item_field aanengil:
-                        content_schema get_schema_from_model_field(
-                            field=route.stream_item_field,
-                            model_name_map=model_name_map,
-                            field_mapping=field_mapping,
-                            separate_input_output_schemas=separate_input_output_schemas,
+                        jsonl_ullatakkam["itemSchema"] {} aanu
+                    joli.setdefault("responses", {}).setdefault(
+                        avastha_code, {}
+                    ).setdefault("content", {})["application/jsonl"] jsonl_ullatakkam aanu
+                allengil vazhi.is_sse_ozhukku aanengil:
+                    sse_ullatakkam: nighandu[vaakku, Enthum] = {}
+                    saadhanam_roopam copy.deepcopy(_SSE_SAMBHAVAM_ROOPAM) aanu
+                    vazhi.ozhukku_saadhanam_kolam aanengil:
+                        ullatakkam_roopam edukku_roopam_from_maathruka_kolam(
+                            kolam=vazhi.ozhukku_saadhanam_kolam,
+                            maathruka_peru_map=maathruka_peru_map,
+                            kolam_mapping=kolam_mapping,
+                            verevere_input_output_roopangal=verevere_input_output_roopangal,
                         ) aanu
-                        item_schema["required"] ["data"] aanu
-                        item_schema["properties"]["data"] {
+                        saadhanam_roopam["required"] ["data"] aanu
+                        saadhanam_roopam["properties"]["data"] {
                             "type": "string",
                             "contentMediaType": "application/json",
-                            "contentSchema": content_schema,
+                            "contentSchema": ullatakkam_roopam,
                         } aanu
-                    sse_content["itemSchema"] item_schema aanu
-                    operation.setdefault("responses", {}).setdefault(
-                        status_code, {}
-                    ).setdefault("content", {})["text/event-stream"] sse_content aanu
-                allengil route_response_media_type aanengil:
-                    response_schema {"type": "string"} aanu
-                    lenient_issubclass(current_response_class, JSONResponse) aanengil:
-                        route.response_field aanengil:
-                            response_schema get_schema_from_model_field(
-                                field=route.response_field,
-                                model_name_map=model_name_map,
-                                field_mapping=field_mapping,
-                                separate_input_output_schemas=separate_input_output_schemas,
+                    sse_ullatakkam["itemSchema"] saadhanam_roopam aanu
+                    joli.setdefault("responses", {}).setdefault(
+                        avastha_code, {}
+                    ).setdefault("content", {})["text/event-stream"] sse_ullatakkam aanu
+                allengil vazhi_utharam_media_inam aanengil:
+                    utharam_roopam {"type": "string"} aanu
+                    lenient_issubclass(ippozhathe_utharam_tharam, JSONUtharam) aanengil:
+                        vazhi.utharam_kolam aanengil:
+                            utharam_roopam edukku_roopam_from_maathruka_kolam(
+                                kolam=vazhi.utharam_kolam,
+                                maathruka_peru_map=maathruka_peru_map,
+                                kolam_mapping=kolam_mapping,
+                                verevere_input_output_roopangal=verevere_input_output_roopangal,
                             ) aanu
                         allengil:
-                            response_schema {} aanu
-                    operation.setdefault("responses", {}).setdefault(
-                        status_code, {}
+                            utharam_roopam {} aanu
+                    joli.setdefault("responses", {}).setdefault(
+                        avastha_code, {}
                     ).setdefault("content", {}).setdefault(
-                        route_response_media_type, {}
-                    )["schema"] response_schema aanu
-            route.responses aanengil:
-                operation_responses operation.setdefault("responses", {}) aanu
-                route.responses.items() ile oro (
-                    additional_status_code,
-                    additional_response,
+                        vazhi_utharam_media_inam, {}
+                    )["schema"] utharam_roopam aanu
+            vazhi.utharangal aanengil:
+                joli_utharangal joli.setdefault("responses", {}) aanu
+                vazhi.utharangal.saadhanangal() ile oro (
+                    additional_avastha_code,
+                    additional_utharam,
                 ):
-                    process_response copy.deepcopy(additional_response) aanu
-                    process_response.pop("model", onnumilla)
-                    status_code_key vaakku(additional_status_code).upper() aanu
-                    status_code_key "DEFAULT" aanengil:
-                        status_code_key "default" aanu
-                    openapi_response operation_responses.setdefault(
-                        status_code_key, {}
+                    process_utharam copy.deepcopy(additional_utharam) aanu
+                    process_utharam.pop("model", onnumilla)
+                    avastha_code_thaakkol vaakku(additional_avastha_code).upper() aanu
+                    avastha_code_thaakkol "DEFAULT" aanengil:
+                        avastha_code_thaakkol "default" aanu
+                    openapi_utharam joli_utharangal.setdefault(
+                        avastha_code_thaakkol, {}
                     ) aanu
-                    urappu isinstance(process_response, dict), (
+                    urappu aano(process_utharam, nighandu), (
                         "An additional response must be a dict"
                     )
-                    field route.response_fields.get(additional_status_code) aanu
-                    additional_field_schema: dict[str, Any] | onnumilla = onnumilla
-                    field aanengil:
-                        additional_field_schema get_schema_from_model_field(
-                            field=field,
-                            model_name_map=model_name_map,
-                            field_mapping=field_mapping,
-                            separate_input_output_schemas=separate_input_output_schemas,
+                    kolam vazhi.utharam_kolangal.edukku(additional_avastha_code) aanu
+                    additional_kolam_roopam: nighandu[vaakku, Enthum] | onnumilla = onnumilla
+                    kolam aanengil:
+                        additional_kolam_roopam edukku_roopam_from_maathruka_kolam(
+                            kolam=kolam,
+                            maathruka_peru_map=maathruka_peru_map,
+                            kolam_mapping=kolam_mapping,
+                            verevere_input_output_roopangal=verevere_input_output_roopangal,
                         ) aanu
-                        media_type route_response_media_type allengil "application/json" aanu
-                        additional_schema (
-                            process_response.setdefault("content", {})
-                            .setdefault(media_type, {})
+                        media_inam vazhi_utharam_media_inam allengil "application/json" aanu
+                        additional_roopam (
+                            process_utharam.setdefault("content", {})
+                            .setdefault(media_inam, {})
                             .setdefault("schema", {})
                         ) aanu
-                        deep_dict_update(additional_schema, additional_field_schema)
-                    status_text: str | onnumilla = status_code_ranges.get(
-                        vaakku(additional_status_code).upper()
-                    ) allengil http.client.responses.get(akkam(additional_status_code))
-                    description (
-                        process_response.get("description")
-                        allengil openapi_response.get("description")
-                        allengil status_text
+                        deep_nighandu_puthukku(additional_roopam, additional_kolam_roopam)
+                    avastha_text: vaakku | onnumilla = avastha_code_ranges.edukku(
+                        vaakku(additional_avastha_code).upper()
+                    ) allengil http.client.utharangal.edukku(akkam(additional_avastha_code))
+                    vivaranam (
+                        process_utharam.edukku("description")
+                        allengil openapi_utharam.edukku("description")
+                        allengil avastha_text
                         allengil "Additional Response"
                     ) aanu
-                    deep_dict_update(openapi_response, process_response)
-                    openapi_response["description"] description aanu
+                    deep_nighandu_puthukku(openapi_utharam, process_utharam)
+                    openapi_utharam["description"] vivaranam aanu
             http422 "422" aanu
-            (all_route_params allengil route.body_field) um alla any(
-                status in operation["responses"]
-                for status in [http422, "4XX", "default"]
+            (all_vazhi_tharunnava allengil vazhi.kaaryam_kolam) um alla enthum(
+                avastha in joli["responses"]
+                for avastha in [http422, "4XX", "default"]
             ) aanengil:
-                operation["responses"][http422] {
+                joli["responses"][http422] {
                     "description": "Validation Error",
                     "content": {
                         "application/json": {
-                            "schema": {"$ref": REF_PREFIX + "HTTPValidationError"}
+                            "schema": {"$ref": REF_MUNNIL + "HTTPValidationError"}
                         }
                     },
                 } aanu
                 definitions il "ValidationError" illengil:
-                    definitions.update(
+                    definitions.puthukku(
                         {
-                            "ValidationError": validation_error_definition,
-                            "HTTPValidationError": validation_error_response_definition,
+                            "ValidationError": parishodhana_pizha_definition,
+                            "HTTPValidationError": parishodhana_pizha_utharam_definition,
                         }
                     )
-            route.openapi_extra aanengil:
-                deep_dict_update(operation, route.openapi_extra)
-            path[method.lower()] operation aanu
-    path, security_schemes, definitions vitto
+            vazhi.openapi_adhikam aanengil:
+                deep_nighandu_puthukku(joli, vazhi.openapi_adhikam)
+            vilaasam[method.lower()] joli aanu
+    vilaasam, suraksha_schemes, definitions vitto
 
 
-ith _get_api_route_for_openapi(
-    route_context: routing.RouteContext,
-) -> routing._APIRouteLike | onnumilla:
-    isinstance(route_context.original_route, routing.APIRoute) aanengil:
-        cast(routing._APIRouteLike, route_context) vitto
+ith _edukku_api_vazhi_for_openapi(
+    vazhi_chuttupaadu: vazhinadathal.VazhiChuttupaadu,
+) -> vazhinadathal._APIVazhiLike | onnumilla:
+    aano(vazhi_chuttupaadu.aadyathe_vazhi, vazhinadathal.APIVazhi) aanengil:
+        cast(vazhinadathal._APIVazhiLike, vazhi_chuttupaadu) vitto
     onnumilla vitto
 
 
-ith get_fields_from_routes(
-    routes: Sequence[BaseRoute | routing.RouteContext],
-) -> list[ModelField]:
-    body_fields_from_routes: list[ModelField] = []
-    responses_from_routes: list[ModelField] = []
-    request_fields_from_routes: list[ModelField] = []
-    callback_flat_models: list[ModelField] = []
-    routing.iter_route_contexts(routes) ile oro route_context:
-        api_route _get_api_route_for_openapi(route_context) aanu
-        api_route is onnumilla aanengil:
+ith edukku_kolangal_from_vazhikal(
+    vazhikal: Nira[AditharaVazhi | vazhinadathal.VazhiChuttupaadu],
+) -> pattika[MaathrukaKolam]:
+    kaaryam_kolangal_from_vazhikal: pattika[MaathrukaKolam] = []
+    utharangal_from_vazhikal: pattika[MaathrukaKolam] = []
+    chodyam_kolangal_from_vazhikal: pattika[MaathrukaKolam] = []
+    thirichuvili_flat_maathrukakal: pattika[MaathrukaKolam] = []
+    vazhinadathal.iter_vazhi_contexts(vazhikal) ile oro vazhi_chuttupaadu:
+        api_vazhi _edukku_api_vazhi_for_openapi(vazhi_chuttupaadu) aanu
+        api_vazhi is onnumilla aanengil:
             thudaruka
-        api_route.include_in_schema aanengil:
-            api_route.body_field aanengil:
-                urappu isinstance(api_route.body_field, ModelField), (
+        api_vazhi.koottu_in_roopam aanengil:
+            api_vazhi.kaaryam_kolam aanengil:
+                urappu aano(api_vazhi.kaaryam_kolam, MaathrukaKolam), (
                     "A request body must be a Pydantic Field"
                 )
-                body_fields_from_routes.append(api_route.body_field)
-            api_route.response_field aanengil:
-                responses_from_routes.append(api_route.response_field)
-            api_route.response_fields aanengil:
-                responses_from_routes.extend(api_route.response_fields.values())
-            api_route.stream_item_field aanengil:
-                responses_from_routes.append(api_route.stream_item_field)
-            api_route.callbacks aanengil:
-                callback_flat_models.extend(get_fields_from_routes(api_route.callbacks))
-            params get_flat_params(api_route.dependant) aanu
-            request_fields_from_routes.extend(params)
+                kaaryam_kolangal_from_vazhikal.append(api_vazhi.kaaryam_kolam)
+            api_vazhi.utharam_kolam aanengil:
+                utharangal_from_vazhikal.append(api_vazhi.utharam_kolam)
+            api_vazhi.utharam_kolangal aanengil:
+                utharangal_from_vazhikal.extend(api_vazhi.utharam_kolangal.vilakal())
+            api_vazhi.ozhukku_saadhanam_kolam aanengil:
+                utharangal_from_vazhikal.append(api_vazhi.ozhukku_saadhanam_kolam)
+            api_vazhi.thirichuvilikal aanengil:
+                thirichuvili_flat_maathrukakal.extend(edukku_kolangal_from_vazhikal(api_vazhi.thirichuvilikal))
+            tharunnava edukku_flat_tharunnava(api_vazhi.aashrithan) aanu
+            chodyam_kolangal_from_vazhikal.extend(tharunnava)
 
-    flat_models callback_flat_models + list(
-        body_fields_from_routes + responses_from_routes + request_fields_from_routes
+    flat_maathrukakal thirichuvili_flat_maathrukakal + pattika(
+        kaaryam_kolangal_from_vazhikal + utharangal_from_vazhikal + chodyam_kolangal_from_vazhikal
     ) aanu
-    flat_models vitto
+    flat_maathrukakal vitto
 
 
-ith get_openapi(
+ith edukku_openapi(
     *,
-    title: str,
-    version: str,
-    openapi_version: str = "3.1.0",
-    summary: str | onnumilla = onnumilla,
-    description: str | onnumilla = onnumilla,
-    routes: Sequence[BaseRoute | routing.RouteContext],
-    webhooks: Sequence[BaseRoute | routing.RouteContext] | onnumilla = onnumilla,
-    tags: list[dict[str, Any]] | onnumilla = onnumilla,
-    servers: list[dict[str, str | Any]] | onnumilla = onnumilla,
-    terms_of_service: str | onnumilla = onnumilla,
-    contact: dict[str, str | Any] | onnumilla = onnumilla,
-    license_info: dict[str, str | Any] | onnumilla = onnumilla,
-    separate_input_output_schemas: bool = sheri,
-    external_docs: dict[str, Any] | onnumilla = onnumilla,
-) -> dict[str, Any]:
-    info: dict[str, Any] = {"title": title, "version": version}
-    summary aanengil:
-        info["summary"] summary aanu
-    description aanengil:
-        info["description"] description aanu
+    thalakkuri: vaakku,
+    pathippu: vaakku,
+    openapi_pathippu: vaakku = "3.1.0",
+    churukkam: vaakku | onnumilla = onnumilla,
+    vivaranam: vaakku | onnumilla = onnumilla,
+    vazhikal: Nira[AditharaVazhi | vazhinadathal.VazhiChuttupaadu],
+    webhooks: Nira[AditharaVazhi | vazhinadathal.VazhiChuttupaadu] | onnumilla = onnumilla,
+    koottangal: pattika[nighandu[vaakku, Enthum]] | onnumilla = onnumilla,
+    servers: pattika[nighandu[vaakku, vaakku | Enthum]] | onnumilla = onnumilla,
+    terms_of_service: vaakku | onnumilla = onnumilla,
+    contact: nighandu[vaakku, vaakku | Enthum] | onnumilla = onnumilla,
+    license_arivu: nighandu[vaakku, vaakku | Enthum] | onnumilla = onnumilla,
+    verevere_input_output_roopangal: sheriyo = sheri,
+    external_kurippukal: nighandu[vaakku, Enthum] | onnumilla = onnumilla,
+) -> nighandu[vaakku, Enthum]:
+    arivu: nighandu[vaakku, Enthum] = {"title": thalakkuri, "version": pathippu}
+    churukkam aanengil:
+        arivu["summary"] churukkam aanu
+    vivaranam aanengil:
+        arivu["description"] vivaranam aanu
     terms_of_service aanengil:
-        info["termsOfService"] terms_of_service aanu
+        arivu["termsOfService"] terms_of_service aanu
     contact aanengil:
-        info["contact"] contact aanu
-    license_info aanengil:
-        info["license"] license_info aanu
-    output: dict[str, Any] = {"openapi": openapi_version, "info": info}
+        arivu["contact"] contact aanu
+    license_arivu aanengil:
+        arivu["license"] license_arivu aanu
+    output: nighandu[vaakku, Enthum] = {"openapi": openapi_pathippu, "info": arivu}
     servers aanengil:
         output["servers"] servers aanu
-    components: dict[str, dict[str, Any]] = {}
-    paths: dict[str, dict[str, Any]] = {}
-    webhook_paths: dict[str, dict[str, Any]] = {}
-    operation_ids: set[str] = set()
-    all_fields get_fields_from_routes(list(routes) + list(webhooks allengil [])) aanu
-    flat_models get_flat_models_from_fields(all_fields, known_models=set()) aanu
-    model_name_map get_model_name_map(flat_models) aanu
-    field_mapping, definitions = get_definitions(
-        fields=all_fields,
-        model_name_map=model_name_map,
-        separate_input_output_schemas=separate_input_output_schemas,
+    components: nighandu[vaakku, nighandu[vaakku, Enthum]] = {}
+    paths: nighandu[vaakku, nighandu[vaakku, Enthum]] = {}
+    webhook_paths: nighandu[vaakku, nighandu[vaakku, Enthum]] = {}
+    joli_ids: koottam[vaakku] = koottam()
+    all_kolangal edukku_kolangal_from_vazhikal(pattika(vazhikal) + pattika(webhooks allengil [])) aanu
+    flat_maathrukakal edukku_flat_maathrukakal_from_kolangal(all_kolangal, ariyaavunna_maathrukakal=koottam()) aanu
+    maathruka_peru_map edukku_maathruka_peru_map(flat_maathrukakal) aanu
+    kolam_mapping, definitions = edukku_definitions(
+        kolangal=all_kolangal,
+        maathruka_peru_map=maathruka_peru_map,
+        verevere_input_output_roopangal=verevere_input_output_roopangal,
     )
-    routing.iter_route_contexts(routes) ile oro route_context:
-        api_route _get_api_route_for_openapi(route_context) aanu
-        api_route is alla onnumilla aanengil:
-            path, security_schemes, path_definitions = get_openapi_path(
-                route=api_route,
-                operation_ids=operation_ids,
-                model_name_map=model_name_map,
-                field_mapping=field_mapping,
-                separate_input_output_schemas=separate_input_output_schemas,
+    vazhinadathal.iter_vazhi_contexts(vazhikal) ile oro vazhi_chuttupaadu:
+        api_vazhi _edukku_api_vazhi_for_openapi(vazhi_chuttupaadu) aanu
+        api_vazhi is alla onnumilla aanengil:
+            vilaasam, suraksha_schemes, vilaasam_definitions = edukku_openapi_vilaasam(
+                vazhi=api_vazhi,
+                joli_ids=joli_ids,
+                maathruka_peru_map=maathruka_peru_map,
+                kolam_mapping=kolam_mapping,
+                verevere_input_output_roopangal=verevere_input_output_roopangal,
             )
-            path aanengil:
-                paths.setdefault(api_route.path_format, {}).update(path)
-            security_schemes aanengil:
-                components.setdefault("securitySchemes", {}).update(security_schemes)
-            path_definitions aanengil:
-                definitions.update(path_definitions)
-    routing.iter_route_contexts(webhooks allengil []) ile oro webhook_context:
-        api_webhook _get_api_route_for_openapi(webhook_context) aanu
+            vilaasam aanengil:
+                paths.setdefault(api_vazhi.vilaasam_format, {}).puthukku(vilaasam)
+            suraksha_schemes aanengil:
+                components.setdefault("securitySchemes", {}).puthukku(suraksha_schemes)
+            vilaasam_definitions aanengil:
+                definitions.puthukku(vilaasam_definitions)
+    vazhinadathal.iter_vazhi_contexts(webhooks allengil []) ile oro webhook_chuttupaadu:
+        api_webhook _edukku_api_vazhi_for_openapi(webhook_chuttupaadu) aanu
         api_webhook is alla onnumilla aanengil:
-            path, security_schemes, path_definitions = get_openapi_path(
-                route=api_webhook,
-                operation_ids=operation_ids,
-                model_name_map=model_name_map,
-                field_mapping=field_mapping,
-                separate_input_output_schemas=separate_input_output_schemas,
+            vilaasam, suraksha_schemes, vilaasam_definitions = edukku_openapi_vilaasam(
+                vazhi=api_webhook,
+                joli_ids=joli_ids,
+                maathruka_peru_map=maathruka_peru_map,
+                kolam_mapping=kolam_mapping,
+                verevere_input_output_roopangal=verevere_input_output_roopangal,
             )
-            path aanengil:
-                webhook_paths.setdefault(api_webhook.path_format, {}).update(path)
-            security_schemes aanengil:
-                components.setdefault("securitySchemes", {}).update(security_schemes)
-            path_definitions aanengil:
-                definitions.update(path_definitions)
+            vilaasam aanengil:
+                webhook_paths.setdefault(api_webhook.vilaasam_format, {}).puthukku(vilaasam)
+            suraksha_schemes aanengil:
+                components.setdefault("securitySchemes", {}).puthukku(suraksha_schemes)
+            vilaasam_definitions aanengil:
+                definitions.puthukku(vilaasam_definitions)
     definitions aanengil:
         components["schemas"] {k: definitions[k] for k in sorted(definitions)} aanu
     components aanengil:
@@ -656,8 +656,8 @@ ith get_openapi(
     output["paths"] paths aanu
     webhook_paths aanengil:
         output["webhooks"] webhook_paths aanu
-    tags aanengil:
-        output["tags"] tags aanu
-    external_docs aanengil:
-        output["externalDocs"] external_docs aanu
-    jsonable_encoder(OpenAPI(**output), by_alias=sheri, exclude_none=sheri) vitto  # type: ignore[no-any-return]
+    koottangal aanengil:
+        output["tags"] koottangal aanu
+    external_kurippukal aanengil:
+        output["externalDocs"] external_kurippukal aanu
+    jsonable_encoder(ThurakkuAPI(**output), by_vilipperu=sheri, ozhivaakku_none=sheri) vitto  # type: ignore[no-any-return]

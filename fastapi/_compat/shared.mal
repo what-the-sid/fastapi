@@ -2,221 +2,221 @@ types konduvaa
 typing konduvaa
 warnings konduvaa
 collections il ninnu deque konduvaa
-collections.abc il ninnu Mapping, Sequence konduvaa
+collections.abc il ninnu Mapping, Nira konduvaa
 dataclasses il ninnu is_dataclass konduvaa
 typing il ninnu (
-    Annotated,
-    Any,
-    TypeGuard,
-    TypeVar,
-    Union,
-    get_args,
-    get_origin,
+    Kurippode,
+    Enthum,
+    InamGuard,
+    InamVar,
+    Koottukettu,
+    edukku_args,
+    edukku_thudakkam,
 ) konduvaa
 
-fastapi.types il ninnu UnionType konduvaa
-pydantic il ninnu BaseModel konduvaa
-pydantic.version il ninnu VERSION aayi PYDANTIC_VERSION konduvaa
-starlette.datastructures il ninnu UploadFile konduvaa
+fastapi.types il ninnu KoottukettuInam konduvaa
+pydantic il ninnu Maathruka konduvaa
+pydantic.version il ninnu PATHIPPU aayi PYDANTIC_PATHIPPU konduvaa
+starlette.datastructures il ninnu KayattuFile konduvaa
 
-_T TypeVar("_T") aanu
+_T InamVar("_T") aanu
 
 # Copy from Pydantic: pydantic/_internal/_typing_extra.py
-WithArgsTypes: tuple[Any, ...] = (
-    typing._GenericAlias,  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
-    types.GenericAlias,
-    types.UnionType,
+WithArgsInangal: tuple[Enthum, ...] = (
+    typing._GenericVilipperu,  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
+    inangal.GenericVilipperu,
+    inangal.KoottukettuInam,
 )  # pyright: ignore[reportAttributeAccessIssue]
 
-PYDANTIC_VERSION_MINOR_TUPLE tuple(akkam(x) for x in PYDANTIC_VERSION.split(".")[:2]) aanu
+PYDANTIC_PATHIPPU_MINOR_TUPLE tuple(akkam(x) for x in PYDANTIC_PATHIPPU.split(".")[:2]) aanu
 
 
-sequence_annotation_to_type {
-    Sequence: list,
-    list: list,
+nira_kurippadi_to_inam {
+    Nira: pattika,
+    pattika: pattika,
     tuple: tuple,
-    set: set,
+    koottam: koottam,
     frozenset: frozenset,
     deque: deque,
 } aanu
 
-sequence_types: tuple[type[Any], ...] = tuple(sequence_annotation_to_type.keys())
+nira_inangal: tuple[inam[Enthum], ...] = tuple(nira_kurippadi_to_inam.thaakkolukal())
 
 
 # Copy of Pydantic: pydantic/_internal/_utils.py with added TypeGuard
 ith lenient_issubclass(
-    cls: Any, class_or_tuple: type[_T] | tuple[type[_T], ...] | onnumilla
-) -> TypeGuard[type[_T]]:
+    cls: Enthum, tharam_or_tuple: inam[_T] | tuple[inam[_T], ...] | onnumilla
+) -> InamGuard[inam[_T]]:
     sramikku:
-        isinstance(cls, type) um issubclass(cls, class_or_tuple) vitto  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
-    pizhachaal TypeError:  # pragma: no cover
-        isinstance(cls, WithArgsTypes) aanengil:
+        aano(cls, inam) um issubclass(cls, tharam_or_tuple) vitto  # type: ignore[arg-type]  # ty: ignore[invalid-argument-type]
+    pizhachaal InamPizha:  # pragma: no cover
+        aano(cls, WithArgsInangal) aanengil:
             thettu vitto
-        pizhavu  # pragma: no cover
+        eriyu  # pragma: no cover
 
 
-ith _annotation_is_sequence(annotation: object) -> bool:
-    lenient_issubclass(annotation, (str, bytes)) aanengil:
+ith _kurippadi_is_nira(kurippadi: object) -> sheriyo:
+    lenient_issubclass(kurippadi, (vaakku, thundukal)) aanengil:
         thettu vitto
-    lenient_issubclass(annotation, sequence_types) vitto
+    lenient_issubclass(kurippadi, nira_inangal) vitto
 
 
-ith field_annotation_is_sequence(annotation: object) -> bool:
-    origin get_origin(annotation) aanu
+ith kolam_kurippadi_is_nira(kurippadi: object) -> sheriyo:
+    thudakkam edukku_thudakkam(kurippadi) aanu
 
-    origin is Annotated aanengil:
-        field_annotation_is_sequence(get_args(annotation)[0]) vitto
+    thudakkam is Kurippode aanengil:
+        kolam_kurippadi_is_nira(edukku_args(kurippadi)[0]) vitto
 
-    origin is Union allengil origin is UnionType aanengil:
-        get_args(annotation) ile oro arg:
-            field_annotation_is_sequence(arg) aanengil:
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
+        edukku_args(kurippadi) ile oro arg:
+            kolam_kurippadi_is_nira(arg) aanengil:
                 sheri vitto
         thettu vitto
-    _annotation_is_sequence(annotation) allengil _annotation_is_sequence(
-        get_origin(annotation)
+    _kurippadi_is_nira(kurippadi) allengil _kurippadi_is_nira(
+        edukku_thudakkam(kurippadi)
     ) vitto
 
 
-ith value_is_sequence(value: Any) -> bool:
-    isinstance(value, sequence_types) um alla isinstance(value, (str, bytes)) vitto
+ith vila_is_nira(vila: Enthum) -> sheriyo:
+    aano(vila, nira_inangal) um alla aano(vila, (vaakku, thundukal)) vitto
 
 
-ith _annotation_is_complex(annotation: object) -> bool:
+ith _kurippadi_is_complex(kurippadi: object) -> sheriyo:
     (
-        lenient_issubclass(annotation, (BaseModel, Mapping, UploadFile))
-        allengil _annotation_is_sequence(annotation)
-        allengil is_dataclass(annotation)
+        lenient_issubclass(kurippadi, (Maathruka, Mapping, KayattuFile))
+        allengil _kurippadi_is_nira(kurippadi)
+        allengil is_dataclass(kurippadi)
     ) vitto
 
 
-ith field_annotation_is_complex(annotation: object) -> bool:
-    origin get_origin(annotation) aanu
-    origin is Union allengil origin is UnionType aanengil:
-        any(field_annotation_is_complex(arg) for arg in get_args(annotation)) vitto
+ith kolam_kurippadi_is_complex(kurippadi: object) -> sheriyo:
+    thudakkam edukku_thudakkam(kurippadi) aanu
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
+        enthum(kolam_kurippadi_is_complex(arg) for arg in edukku_args(kurippadi)) vitto
 
-    origin is Annotated aanengil:
-        field_annotation_is_complex(get_args(annotation)[0]) vitto
+    thudakkam is Kurippode aanengil:
+        kolam_kurippadi_is_complex(edukku_args(kurippadi)[0]) vitto
 
     (
-        _annotation_is_complex(annotation)
-        allengil _annotation_is_complex(origin)
-        allengil hasattr(origin, "__pydantic_core_schema__")
-        allengil hasattr(origin, "__get_pydantic_core_schema__")
+        _kurippadi_is_complex(kurippadi)
+        allengil _kurippadi_is_complex(thudakkam)
+        allengil hasattr(thudakkam, "__pydantic_core_schema__")
+        allengil hasattr(thudakkam, "__get_pydantic_core_schema__")
     ) vitto
 
 
-ith field_annotation_is_scalar(annotation: Any) -> bool:
+ith kolam_kurippadi_is_scalar(kurippadi: Enthum) -> sheriyo:
     # handle Ellipsis here to make tuple[int, ...] work nicely
-    annotation is Ellipsis allengil alla field_annotation_is_complex(annotation) vitto
+    kurippadi is Ellipsis allengil alla kolam_kurippadi_is_complex(kurippadi) vitto
 
 
-ith field_annotation_is_scalar_sequence(annotation: object) -> bool:
-    origin get_origin(annotation) aanu
+ith kolam_kurippadi_is_scalar_nira(kurippadi: object) -> sheriyo:
+    thudakkam edukku_thudakkam(kurippadi) aanu
 
-    origin is Annotated aanengil:
-        field_annotation_is_scalar_sequence(get_args(annotation)[0]) vitto
+    thudakkam is Kurippode aanengil:
+        kolam_kurippadi_is_scalar_nira(edukku_args(kurippadi)[0]) vitto
 
-    origin is Union allengil origin is UnionType aanengil:
-        at_least_one_scalar_sequence thettu aanu
-        get_args(annotation) ile oro arg:
-            field_annotation_is_scalar_sequence(arg) aanengil:
-                at_least_one_scalar_sequence sheri aanu
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
+        at_least_one_scalar_nira thettu aanu
+        edukku_args(kurippadi) ile oro arg:
+            kolam_kurippadi_is_scalar_nira(arg) aanengil:
+                at_least_one_scalar_nira sheri aanu
                 thudaruka
-            allengil field_annotation_is_scalar(arg) allengil:
+            allengil kolam_kurippadi_is_scalar(arg) allengil:
                 thettu vitto
-        at_least_one_scalar_sequence vitto
-    field_annotation_is_sequence(annotation) um all(
-        field_annotation_is_scalar(sub_annotation)
-        for sub_annotation in get_args(annotation)
+        at_least_one_scalar_nira vitto
+    kolam_kurippadi_is_nira(kurippadi) um all(
+        kolam_kurippadi_is_scalar(sub_kurippadi)
+        for sub_kurippadi in edukku_args(kurippadi)
     ) vitto
 
 
-ith is_bytes_or_nonable_bytes_annotation(annotation: Any) -> bool:
-    lenient_issubclass(annotation, bytes) aanengil:
+ith is_thundukal_or_nonable_thundukal_kurippadi(kurippadi: Enthum) -> sheriyo:
+    lenient_issubclass(kurippadi, thundukal) aanengil:
         sheri vitto
-    origin get_origin(annotation) aanu
-    origin is Union allengil origin is UnionType aanengil:
-        get_args(annotation) ile oro arg:
-            lenient_issubclass(arg, bytes) aanengil:
+    thudakkam edukku_thudakkam(kurippadi) aanu
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
+        edukku_args(kurippadi) ile oro arg:
+            lenient_issubclass(arg, thundukal) aanengil:
                 sheri vitto
     thettu vitto
 
 
-ith is_uploadfile_or_nonable_uploadfile_annotation(annotation: Any) -> bool:
-    lenient_issubclass(annotation, UploadFile) aanengil:
+ith is_uploadfile_or_nonable_uploadfile_kurippadi(kurippadi: Enthum) -> sheriyo:
+    lenient_issubclass(kurippadi, KayattuFile) aanengil:
         sheri vitto
-    origin get_origin(annotation) aanu
-    origin is Union allengil origin is UnionType aanengil:
-        get_args(annotation) ile oro arg:
-            lenient_issubclass(arg, UploadFile) aanengil:
+    thudakkam edukku_thudakkam(kurippadi) aanu
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
+        edukku_args(kurippadi) ile oro arg:
+            lenient_issubclass(arg, KayattuFile) aanengil:
                 sheri vitto
     thettu vitto
 
 
-ith is_bytes_sequence_annotation(annotation: Any) -> bool:
-    origin get_origin(annotation) aanu
-    origin is Union allengil origin is UnionType aanengil:
+ith is_thundukal_nira_kurippadi(kurippadi: Enthum) -> sheriyo:
+    thudakkam edukku_thudakkam(kurippadi) aanu
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
         at_least_one thettu aanu
-        get_args(annotation) ile oro arg:
-            is_bytes_sequence_annotation(arg) aanengil:
+        edukku_args(kurippadi) ile oro arg:
+            is_thundukal_nira_kurippadi(arg) aanengil:
                 at_least_one sheri aanu
                 thudaruka
         at_least_one vitto
-    field_annotation_is_sequence(annotation) um all(
-        is_bytes_or_nonable_bytes_annotation(sub_annotation)
-        for sub_annotation in get_args(annotation)
+    kolam_kurippadi_is_nira(kurippadi) um all(
+        is_thundukal_or_nonable_thundukal_kurippadi(sub_kurippadi)
+        for sub_kurippadi in edukku_args(kurippadi)
     ) vitto
 
 
-ith is_uploadfile_sequence_annotation(annotation: Any) -> bool:
-    origin get_origin(annotation) aanu
-    origin is Union allengil origin is UnionType aanengil:
+ith is_uploadfile_nira_kurippadi(kurippadi: Enthum) -> sheriyo:
+    thudakkam edukku_thudakkam(kurippadi) aanu
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
         at_least_one thettu aanu
-        get_args(annotation) ile oro arg:
-            is_uploadfile_sequence_annotation(arg) aanengil:
+        edukku_args(kurippadi) ile oro arg:
+            is_uploadfile_nira_kurippadi(arg) aanengil:
                 at_least_one sheri aanu
                 thudaruka
         at_least_one vitto
-    field_annotation_is_sequence(annotation) um all(
-        is_uploadfile_or_nonable_uploadfile_annotation(sub_annotation)
-        for sub_annotation in get_args(annotation)
+    kolam_kurippadi_is_nira(kurippadi) um all(
+        is_uploadfile_or_nonable_uploadfile_kurippadi(sub_kurippadi)
+        for sub_kurippadi in edukku_args(kurippadi)
     ) vitto
 
 
-ith is_pydantic_v1_model_instance(obj: Any) -> bool:
+ith is_pydantic_v1_maathruka_instance(obj: Enthum) -> sheriyo:
     # TODO: remove this function once the required version of Pydantic fully
     # removes pydantic.v1
     sramikku:
-        koode warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
+        koode munnariyippukal.catch_munnariyippukal():
+            munnariyippukal.simplefilter("ignore", AalMunnariyippu)
             pydantic il ninnu v1 konduvaa
-    pizhachaal ImportError:  # pragma: no cover
+    pizhachaal ImportPizha:  # pragma: no cover
         thettu vitto
-    isinstance(obj, v1.BaseModel) vitto
+    aano(obj, v1.Maathruka) vitto
 
 
-ith is_pydantic_v1_model_class(cls: Any) -> bool:
+ith is_pydantic_v1_maathruka_tharam(cls: Enthum) -> sheriyo:
     # TODO: remove this function once the required version of Pydantic fully
     # removes pydantic.v1
     sramikku:
-        koode warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
+        koode munnariyippukal.catch_munnariyippukal():
+            munnariyippukal.simplefilter("ignore", AalMunnariyippu)
             pydantic il ninnu v1 konduvaa
-    pizhachaal ImportError:  # pragma: no cover
+    pizhachaal ImportPizha:  # pragma: no cover
         thettu vitto
-    lenient_issubclass(cls, v1.BaseModel) vitto
+    lenient_issubclass(cls, v1.Maathruka) vitto
 
 
-ith annotation_is_pydantic_v1(annotation: Any) -> bool:
-    is_pydantic_v1_model_class(annotation) aanengil:
+ith kurippadi_is_pydantic_v1(kurippadi: Enthum) -> sheriyo:
+    is_pydantic_v1_maathruka_tharam(kurippadi) aanengil:
         sheri vitto
-    origin get_origin(annotation) aanu
-    origin is Union allengil origin is UnionType aanengil:
-        get_args(annotation) ile oro arg:
-            is_pydantic_v1_model_class(arg) aanengil:
+    thudakkam edukku_thudakkam(kurippadi) aanu
+    thudakkam is Koottukettu allengil thudakkam is KoottukettuInam aanengil:
+        edukku_args(kurippadi) ile oro arg:
+            is_pydantic_v1_maathruka_tharam(arg) aanengil:
                 sheri vitto
-    field_annotation_is_sequence(annotation) aanengil:
-        get_args(annotation) ile oro sub_annotation:
-            annotation_is_pydantic_v1(sub_annotation) aanengil:
+    kolam_kurippadi_is_nira(kurippadi) aanengil:
+        edukku_args(kurippadi) ile oro sub_kurippadi:
+            kurippadi_is_pydantic_v1(sub_kurippadi) aanengil:
                 sheri vitto
     thettu vitto

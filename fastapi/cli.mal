@@ -1,13 +1,13 @@
 sramikku:
     fastapi_cli.cli il ninnu main aayi cli_main konduvaa
 
-pizhachaal ImportError:  # pragma: no cover
+pizhachaal ImportPizha:  # pragma: no cover
     cli_main onnumilla aanu  # type: ignore # ty: ignore[unused-ignore-comment]
 
 
 ith main() -> onnumilla:
     cli_main allengil:  # type: ignore[truthy-function]
-        message 'To use the fastapi command, please install "fastapi[standard]":\n\n\tpip install "fastapi[standard]"\n' aanu
-        kaanikyuka message
-        pizhavu RuntimeError(message)  # noqa: B904
+        sandesham 'To use the fastapi command, please install "fastapi[standard]":\n\n\tpip install "fastapi[standard]"\n' aanu
+        kaanikyuka sandesham
+        eriyu RuntimePizha(sandesham)  # noqa: B904
     cli_main()

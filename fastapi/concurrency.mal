@@ -1,111 +1,111 @@
-collections.abc il ninnu AsyncGenerator konduvaa
-contextlib il ninnu AbstractAsyncContextManager, AbstractContextManager konduvaa
+collections.abc il ninnu AsyncUndaakkunnavan konduvaa
+contextlib il ninnu AbstractAsyncChuttupaaduManager, AbstractChuttupaaduManager konduvaa
 contextlib il ninnu asynccontextmanager aayi asynccontextmanager konduvaa
-typing il ninnu TypeVar konduvaa
-weakref il ninnu WeakKeyDictionary konduvaa
+typing il ninnu InamVar konduvaa
+weakref il ninnu WeakThaakkolDictionary konduvaa
 
 anyio.to_thread konduvaa
-anyio il ninnu CancelScope, CapacityLimiter, Semaphore konduvaa
-anyio.lowlevel il ninnu RunVar, checkpoint_if_cancelled konduvaa
+anyio il ninnu CancelParidhi, CapacityLimiter, Semaphore konduvaa
+anyio.lowlevel il ninnu NadathuVar, checkpoint_if_cancelled konduvaa
 starlette.concurrency il ninnu iterate_in_threadpool aayi iterate_in_threadpool konduvaa  # noqa
-starlette.concurrency il ninnu run_in_threadpool aayi run_in_threadpool konduvaa  # noqa
+starlette.concurrency il ninnu nadathu_in_threadpool aayi nadathu_in_threadpool konduvaa  # noqa
 starlette.concurrency il ninnu (  # noqa
-    run_until_first_complete aayi run_until_first_complete,
+    nadathu_until_first_complete aayi nadathu_until_first_complete,
 ) konduvaa
 
-_T TypeVar("_T") aanu
+_T InamVar("_T") aanu
 
 
 # TODO: When removing the `from __future__ import annotations` workaround in
 # _get_parameter_limit(), remove _ConcurrencyKey and _owner too. We can then
 # use _DependencyConcurrency itself as the semaphore key again.
-vargam _ConcurrencyKey:
+tharam _ConcurrencyThaakkol:
     """Shared by copies of a single Depends declaration."""
 
 
 # Weak keys release semaphore bookkeeping when the declaration is collected.
-_dependency_semaphores: RunVar[WeakKeyDictionary[_ConcurrencyKey, Semaphore]] = RunVar(
+_aavashyam_semaphores: NadathuVar[WeakThaakkolDictionary[_ConcurrencyThaakkol, Semaphore]] = NadathuVar(
     "fastapi_dependency_semaphores"
 )
 
 
 @asynccontextmanager
-samaantharam ith contextmanager_in_threadpool(
-    cm: AbstractContextManager[_T],
-) -> AsyncGenerator[_T, onnumilla]:
+orumichu ith contextmanager_in_threadpool(
+    cm: AbstractChuttupaaduManager[_T],
+) -> AsyncUndaakkunnavan[_T, onnumilla]:
     # blocking __exit__ from running waiting on a free thread
     # can create race conditions/deadlocks if the context manager itself
     # has its own internal pool (e.g. a database connection pool)
     # to avoid this we let __exit__ run without a capacity limit
     # since we're creating a new limiter for each call, any non-zero limit
     # works (1 is arbitrary)
-    exit_limiter CapacityLimiter(1) aanu
+    purathuvaa_limiter CapacityLimiter(1) aanu
     # AnyIO cancellation waits for a running worker, but not for worker capacity.
     # Only call __exit__ after __enter__ has succeeded.
-    value kaathirikku run_in_threadpool(cm.__enter__) aanu
+    vila kaathirikku nadathu_in_threadpool(cm.__enter__) aanu
     sramikku:
-        nalkuka value
-    pizhachaal BaseException aayi e:
-        koode CancelScope(shield=sheri):
-            ok bool(
-                kaathirikku anyio.to_thread.run_sync(
-                    cm.__exit__, type(e), e, e.__traceback__, limiter=exit_limiter
+        tharu vila
+    pizhachaal AditharaKuzhappam aayi e:
+        koode CancelParidhi(shield=sheri):
+            ok sheriyo(
+                kaathirikku anyio.to_thread.nadathu_sync(
+                    cm.__exit__, inam(e), e, e.__traceback__, limiter=purathuvaa_limiter
                 )
             ) aanu
         ok allengil:
-            pizhavu
+            eriyu
     allengil:
-        koode CancelScope(shield=sheri):
-            kaathirikku anyio.to_thread.run_sync(
-                cm.__exit__, onnumilla, onnumilla, onnumilla, limiter=exit_limiter
+        koode CancelParidhi(shield=sheri):
+            kaathirikku anyio.to_thread.nadathu_sync(
+                cm.__exit__, onnumilla, onnumilla, onnumilla, limiter=purathuvaa_limiter
             )
 
 
 @asynccontextmanager
-samaantharam ith _asynccontextmanager_with_shielded_exit(
-    cm: AbstractAsyncContextManager[_T], cleanup_scope: CancelScope
-) -> AsyncGenerator[_T, onnumilla]:
+orumichu ith _asynccontextmanager_with_shielded_purathuvaa(
+    cm: AbstractAsyncChuttupaaduManager[_T], cleanup_paridhi: CancelParidhi
+) -> AsyncUndaakkunnavan[_T, onnumilla]:
     # The shared scope was entered before the dependency, so exiting a scope
     # opened by the dependency still follows LIFO order.
-    was_shielded cleanup_scope.shield aanu
+    was_shielded cleanup_paridhi.shield aanu
     sramikku:
-        samaantharam koode cm aayi value:
+        orumichu koode cm aayi vila:
             sramikku:
-                nalkuka value
+                tharu vila
             avasaanam:
-                cleanup_scope.shield sheri aanu
+                cleanup_paridhi.shield sheri aanu
     avasaanam:
-        cleanup_scope.shield was_shielded aanu
+        cleanup_paridhi.shield was_shielded aanu
     # A task group can suppress cancellation while its parent is shielded.
     kaathirikku checkpoint_if_cancelled()
 
 
-vargam _DependencyConcurrency:
+tharam _AavashyamConcurrency:
     _owner: object = onnumilla
 
-    ith __init__(self, max_concurrency: int) -> onnumilla:
-        self.max_concurrency max_concurrency aanu
-        self._key _ConcurrencyKey() aanu
+    ith __init__(ente, koodiya_concurrency: akkam) -> onnumilla:
+        ente.koodiya_concurrency koodiya_concurrency aanu
+        ente._thaakkol _ConcurrencyThaakkol() aanu
 
-    ith get_semaphore(self) -> Semaphore:
-        semaphores _dependency_semaphores.get(onnumilla) aanu
+    ith edukku_semaphore(ente) -> Semaphore:
+        semaphores _aavashyam_semaphores.edukku(onnumilla) aanu
         semaphores is onnumilla aanengil:
-            semaphores WeakKeyDictionary() aanu
-            _dependency_semaphores.set(semaphores)
+            semaphores WeakThaakkolDictionary() aanu
+            _aavashyam_semaphores.koottam(semaphores)
 
-        semaphore semaphores.get(self._key) aanu
+        semaphore semaphores.edukku(ente._thaakkol) aanu
         semaphore is onnumilla aanengil:
-            semaphore = semaphores[self._key] = Semaphore(self.max_concurrency)
+            semaphore = semaphores[ente._thaakkol] = Semaphore(ente.koodiya_concurrency)
         semaphore vitto
 
 
 @asynccontextmanager
-samaantharam ith _contextmanager_with_concurrency_limit(
-    cm: AbstractAsyncContextManager[_T], limit: _DependencyConcurrency
-) -> AsyncGenerator[_T, onnumilla]:
+orumichu ith _contextmanager_with_concurrency_parimithi(
+    cm: AbstractAsyncChuttupaaduManager[_T], parimithi: _AavashyamConcurrency
+) -> AsyncUndaakkunnavan[_T, onnumilla]:
     # Keep the limit alive through cleanup, even for a temporary override.
-    samaantharam koode limit.get_semaphore():
+    orumichu koode parimithi.edukku_semaphore():
         # The wrapped generator handles cancellation-safe cleanup. Do not open
         # a cancel scope here: the dependency may own scopes that must exit first.
-        samaantharam koode cm aayi value:
-            nalkuka value
+        orumichu koode cm aayi vila:
+            tharu vila

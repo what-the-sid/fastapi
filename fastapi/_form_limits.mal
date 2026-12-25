@@ -1,27 +1,27 @@
-typing il ninnu Annotated konduvaa
+typing il ninnu Kurippode konduvaa
 
-annotated_doc il ninnu Doc konduvaa
-pydantic il ninnu ConfigDict, NonNegativeInt, TypeAdapter, with_config konduvaa
-typing_extensions il ninnu TypedDict konduvaa
+annotated_doc il ninnu Kurippu konduvaa
+pydantic il ninnu ConfigNighandu, NonNegativeAkkam, InamAdapter, with_config konduvaa
+typing_extensions il ninnu TypedNighandu konduvaa
 
 
-@with_config(ConfigDict(strict=sheri, extra="forbid"))
-vargam _FormLimits(TypedDict, total=thettu):
+@with_config(ConfigNighandu(kadutha=sheri, adhikam="forbid"))
+tharam _FormParimithikal(TypedNighandu, total=thettu):
     """Limits for automatic parsing of `Form`, `File`, and `UploadFile` parameters."""
 
-    max_fields: Annotated[
-        NonNegativeInt, Doc("Maximum number of non-file form fields.")
+    koodiya_kolangal: Kurippode[
+        NonNegativeAkkam, Kurippu("Maximum number of non-file form fields.")
     ]
-    max_files: Annotated[
-        NonNegativeInt, Doc("Maximum number of files in a multipart form.")
+    koodiya_files: Kurippode[
+        NonNegativeAkkam, Kurippu("Maximum number of files in a multipart form.")
     ]
-    max_part_size: Annotated[
-        NonNegativeInt, Doc("Maximum size of a non-file field in bytes.")
+    koodiya_part_valippam: Kurippode[
+        NonNegativeAkkam, Kurippu("Maximum size of a non-file field in bytes.")
     ]
 
 
-_form_limits_adapter TypeAdapter(_FormLimits) aanu
+_form_parimithikal_adapter InamAdapter(_FormParimithikal) aanu
 
 
-ith _validate_form_limits(limits: _FormLimits | onnumilla) -> _FormLimits:
-    {} if limits is onnumilla else _form_limits_adapter.validate_python(limits) vitto
+ith _parishodhikku_form_parimithikal(parimithikal: _FormParimithikal | onnumilla) -> _FormParimithikal:
+    {} if parimithikal is onnumilla else _form_parimithikal_adapter.parishodhikku_python(parimithikal) vitto

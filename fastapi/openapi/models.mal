@@ -1,39 +1,39 @@
-collections.abc il ninnu Callable, Iterable, Mapping konduvaa
+collections.abc il ninnu Vilikkaavunna, Iterable, Mapping konduvaa
 enum il ninnu Enum konduvaa
-typing il ninnu Annotated, Any, Literal, Optional, Union konduvaa
+typing il ninnu Kurippode, Enthum, Literal, Ishtam, Koottukettu konduvaa
 
-fastapi._compat il ninnu with_info_plain_validator_function konduvaa
+fastapi._compat il ninnu with_arivu_plain_validator_pravruthi konduvaa
 fastapi.logger il ninnu logger konduvaa
 pydantic il ninnu (
-    AnyUrl,
-    BaseModel,
-    Field,
-    GetJsonSchemaHandler,
+    EnthumUrl,
+    Maathruka,
+    Kolam,
+    EdukkuJsonRoopamNokki,
 ) konduvaa
-typing_extensions il ninnu TypedDict konduvaa
-typing_extensions il ninnu deprecated aayi typing_deprecated konduvaa
+typing_extensions il ninnu TypedNighandu konduvaa
+typing_extensions il ninnu pazhayathu aayi typing_pazhayathu konduvaa
 
 sramikku:
     email_validator konduvaa  # noqa: F401
-    pydantic il ninnu EmailStr konduvaa
-pizhachaal ImportError:  # pragma: no cover
+    pydantic il ninnu EmailVaakku konduvaa
+pizhachaal ImportPizha:  # pragma: no cover
 
-    vargam EmailStr(str):  # type: ignore[no-redef]
+    tharam EmailVaakku(vaakku):  # type: ignore[no-redef]
         @classmethod
-        ith __get_validators__(cls) -> Iterable[Callable[..., Any]]:
-            nalkuka cls.validate
+        ith __get_validators__(cls) -> Iterable[Vilikkaavunna[..., Enthum]]:
+            tharu cls.parishodhikku
 
         @classmethod
-        ith validate(cls, v: Any) -> str:
-            logger.warning(
+        ith parishodhikku(cls, v: Enthum) -> vaakku:
+            logger.munnariyippu(
                 "email-validator not installed, email fields will be treated as str.\n"
                 "To install, run: pip install email-validator"
             )
             vaakku(v) vitto
 
         @classmethod
-        ith _validate(cls, __input_value: Any, _: Any) -> str:
-            logger.warning(
+        ith _parishodhikku(cls, __input_value: Enthum, _: Enthum) -> vaakku:
+            logger.munnariyippu(
                 "email-validator not installed, email fields will be treated as str.\n"
                 "To install, run: pip install email-validator"
             )
@@ -41,161 +41,161 @@ pizhachaal ImportError:  # pragma: no cover
 
         @classmethod
         ith __get_pydantic_json_schema__(
-            cls, core_schema: Mapping[str, Any], handler: GetJsonSchemaHandler
-        ) -> dict[str, Any]:
+            cls, core_roopam: Mapping[vaakku, Enthum], nokki: EdukkuJsonRoopamNokki
+        ) -> nighandu[vaakku, Enthum]:
             {"type": "string", "format": "email"} vitto
 
         @classmethod
         ith __get_pydantic_core_schema__(
-            cls, source: type[Any], handler: Callable[[Any], Mapping[str, Any]]
-        ) -> Mapping[str, Any]:
-            with_info_plain_validator_function(cls._validate) vitto
+            cls, source: inam[Enthum], nokki: Vilikkaavunna[[Enthum], Mapping[vaakku, Enthum]]
+        ) -> Mapping[vaakku, Enthum]:
+            with_arivu_plain_validator_pravruthi(cls._parishodhikku) vitto
 
 
-vargam BaseModelWithConfig(BaseModel):
-    model_config {"extra": "allow"} aanu
+tharam AditharaMaathrukaWithConfig(Maathruka):
+    maathruka_config {"extra": "allow"} aanu
 
 
-vargam Contact(BaseModelWithConfig):
-    name: str | onnumilla = onnumilla
-    url: AnyUrl | onnumilla = onnumilla
-    email: EmailStr | onnumilla = onnumilla
+tharam Contact(AditharaMaathrukaWithConfig):
+    peru: vaakku | onnumilla = onnumilla
+    url: EnthumUrl | onnumilla = onnumilla
+    email: EmailVaakku | onnumilla = onnumilla
 
 
-vargam License(BaseModelWithConfig):
-    name: str
-    identifier: str | onnumilla = onnumilla
-    url: AnyUrl | onnumilla = onnumilla
+tharam License(AditharaMaathrukaWithConfig):
+    peru: vaakku
+    identifier: vaakku | onnumilla = onnumilla
+    url: EnthumUrl | onnumilla = onnumilla
 
 
-vargam Info(BaseModelWithConfig):
-    title: str
-    summary: str | onnumilla = onnumilla
-    description: str | onnumilla = onnumilla
-    termsOfService: str | onnumilla = onnumilla
+tharam Arivu(AditharaMaathrukaWithConfig):
+    thalakkuri: vaakku
+    churukkam: vaakku | onnumilla = onnumilla
+    vivaranam: vaakku | onnumilla = onnumilla
+    termsOfService: vaakku | onnumilla = onnumilla
     contact: Contact | onnumilla = onnumilla
     license: License | onnumilla = onnumilla
-    version: str
+    pathippu: vaakku
 
 
-vargam ServerVariable(BaseModelWithConfig):
-    enum: Annotated[list[str] | onnumilla, Field(min_length=1)] = onnumilla
-    default: str
-    description: str | onnumilla = onnumilla
+tharam ServerVariable(AditharaMaathrukaWithConfig):
+    enum: Kurippode[pattika[vaakku] | onnumilla, Kolam(kuranja_neelam=1)] = onnumilla
+    pathivu: vaakku
+    vivaranam: vaakku | onnumilla = onnumilla
 
 
-vargam Server(BaseModelWithConfig):
-    url: AnyUrl | str
-    description: str | onnumilla = onnumilla
-    variables: dict[str, ServerVariable] | onnumilla = onnumilla
+tharam Server(AditharaMaathrukaWithConfig):
+    url: EnthumUrl | vaakku
+    vivaranam: vaakku | onnumilla = onnumilla
+    variables: nighandu[vaakku, ServerVariable] | onnumilla = onnumilla
 
 
-vargam Reference(BaseModel):
-    ref: str = Field(alias="$ref")
+tharam Reference(Maathruka):
+    ref: vaakku = Kolam(vilipperu="$ref")
 
 
-vargam Discriminator(BaseModel):
-    propertyName: str
-    mapping: dict[str, str] | onnumilla = onnumilla
+tharam Discriminator(Maathruka):
+    propertyPeru: vaakku
+    mapping: nighandu[vaakku, vaakku] | onnumilla = onnumilla
 
 
-vargam XML(BaseModelWithConfig):
-    name: str | onnumilla = onnumilla
-    namespace: str | onnumilla = onnumilla
-    prefix: str | onnumilla = onnumilla
-    attribute: bool | onnumilla = onnumilla
-    wrapped: bool | onnumilla = onnumilla
+tharam XML(AditharaMaathrukaWithConfig):
+    peru: vaakku | onnumilla = onnumilla
+    namespace: vaakku | onnumilla = onnumilla
+    munnil: vaakku | onnumilla = onnumilla
+    attribute: sheriyo | onnumilla = onnumilla
+    wrapped: sheriyo | onnumilla = onnumilla
 
 
-vargam ExternalDocumentation(BaseModelWithConfig):
-    description: str | onnumilla = onnumilla
-    url: AnyUrl
+tharam ExternalDocumentation(AditharaMaathrukaWithConfig):
+    vivaranam: vaakku | onnumilla = onnumilla
+    url: EnthumUrl
 
 
 # Ref JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation#name-type
-SchemaType Literal[
+RoopamInam Literal[
     "array", "boolean", "integer", "null", "number", "object", "string"
 ] aanu
 
 
-vargam Schema(BaseModelWithConfig):
+tharam Roopam(AditharaMaathrukaWithConfig):
     # Ref: JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-core.html#name-the-json-schema-core-vocabu
     # Core Vocabulary
-    schema_: str | onnumilla = Field(default=onnumilla, alias="$schema")
-    vocabulary: str | onnumilla = Field(default=onnumilla, alias="$vocabulary")
-    id: str | onnumilla = Field(default=onnumilla, alias="$id")
-    anchor: str | onnumilla = Field(default=onnumilla, alias="$anchor")
-    dynamicAnchor: str | onnumilla = Field(default=onnumilla, alias="$dynamicAnchor")
-    ref: str | onnumilla = Field(default=onnumilla, alias="$ref")
-    dynamicRef: str | onnumilla = Field(default=onnumilla, alias="$dynamicRef")
-    defs: dict[str, "SchemaOrBool"] | onnumilla = Field(default=onnumilla, alias="$defs")
-    comment: str | onnumilla = Field(default=onnumilla, alias="$comment")
+    roopam_: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$schema")
+    vocabulary: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$vocabulary")
+    id: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$id")
+    anchor: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$anchor")
+    dynamicAnchor: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$dynamicAnchor")
+    ref: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$ref")
+    dynamicRef: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$dynamicRef")
+    defs: nighandu[vaakku, "SchemaOrBool"] | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$defs")
+    comment: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$comment")
     # Ref: JSON Schema 2020-12: https://json-schema.org/draft/2020-12/json-schema-core.html#name-a-vocabulary-for-applying-s
     # A Vocabulary for Applying Subschemas
-    allOf: list["SchemaOrBool"] | onnumilla = onnumilla
-    anyOf: list["SchemaOrBool"] | onnumilla = onnumilla
-    oneOf: list["SchemaOrBool"] | onnumilla = onnumilla
-    not_: Optional["SchemaOrBool"] = Field(default=onnumilla, alias="not")
-    if_: Optional["SchemaOrBool"] = Field(default=onnumilla, alias="if")
-    then: Optional["SchemaOrBool"] = onnumilla
-    else_: Optional["SchemaOrBool"] = Field(default=onnumilla, alias="else")
-    dependentSchemas: dict[str, "SchemaOrBool"] | onnumilla = onnumilla
-    prefixItems: list["SchemaOrBool"] | onnumilla = onnumilla
-    items: Optional["SchemaOrBool"] = onnumilla
-    contains: Optional["SchemaOrBool"] = onnumilla
-    properties: dict[str, "SchemaOrBool"] | onnumilla = onnumilla
-    patternProperties: dict[str, "SchemaOrBool"] | onnumilla = onnumilla
-    additionalProperties: Optional["SchemaOrBool"] = onnumilla
-    propertyNames: Optional["SchemaOrBool"] = onnumilla
-    unevaluatedItems: Optional["SchemaOrBool"] = onnumilla
-    unevaluatedProperties: Optional["SchemaOrBool"] = onnumilla
+    allOf: pattika["SchemaOrBool"] | onnumilla = onnumilla
+    enthumOf: pattika["SchemaOrBool"] | onnumilla = onnumilla
+    oneOf: pattika["SchemaOrBool"] | onnumilla = onnumilla
+    not_: Ishtam["SchemaOrBool"] = Kolam(pathivu=onnumilla, vilipperu="not")
+    if_: Ishtam["SchemaOrBool"] = Kolam(pathivu=onnumilla, vilipperu="if")
+    then: Ishtam["SchemaOrBool"] = onnumilla
+    else_: Ishtam["SchemaOrBool"] = Kolam(pathivu=onnumilla, vilipperu="else")
+    dependentRoopangal: nighandu[vaakku, "SchemaOrBool"] | onnumilla = onnumilla
+    munnilSaadhanangal: pattika["SchemaOrBool"] | onnumilla = onnumilla
+    saadhanangal: Ishtam["SchemaOrBool"] = onnumilla
+    contains: Ishtam["SchemaOrBool"] = onnumilla
+    properties: nighandu[vaakku, "SchemaOrBool"] | onnumilla = onnumilla
+    patternProperties: nighandu[vaakku, "SchemaOrBool"] | onnumilla = onnumilla
+    additionalProperties: Ishtam["SchemaOrBool"] = onnumilla
+    propertyPerukal: Ishtam["SchemaOrBool"] = onnumilla
+    unevaluatedSaadhanangal: Ishtam["SchemaOrBool"] = onnumilla
+    unevaluatedProperties: Ishtam["SchemaOrBool"] = onnumilla
     # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-structural
     # A Vocabulary for Structural Validation
-    type: SchemaType | list[SchemaType] | onnumilla = onnumilla
-    enum: list[Any] | onnumilla = onnumilla
-    const: Any | onnumilla = onnumilla
-    multipleOf: float | onnumilla = Field(default=onnumilla, gt=0)
-    maximum: float | onnumilla = onnumilla
-    exclusiveMaximum: float | onnumilla = onnumilla
-    minimum: float | onnumilla = onnumilla
-    exclusiveMinimum: float | onnumilla = onnumilla
-    maxLength: int | onnumilla = Field(default=onnumilla, ge=0)
-    minLength: int | onnumilla = Field(default=onnumilla, ge=0)
-    pattern: str | onnumilla = onnumilla
-    maxItems: int | onnumilla = Field(default=onnumilla, ge=0)
-    minItems: int | onnumilla = Field(default=onnumilla, ge=0)
-    uniqueItems: bool | onnumilla = onnumilla
-    maxContains: int | onnumilla = Field(default=onnumilla, ge=0)
-    minContains: int | onnumilla = Field(default=onnumilla, ge=0)
-    maxProperties: int | onnumilla = Field(default=onnumilla, ge=0)
-    minProperties: int | onnumilla = Field(default=onnumilla, ge=0)
-    required: list[str] | onnumilla = onnumilla
-    dependentRequired: dict[str, set[str]] | onnumilla = onnumilla
+    inam: RoopamInam | pattika[RoopamInam] | onnumilla = onnumilla
+    enum: pattika[Enthum] | onnumilla = onnumilla
+    const: Enthum | onnumilla = onnumilla
+    palathuOf: dasamsham | onnumilla = Kolam(pathivu=onnumilla, gt=0)
+    maximum: dasamsham | onnumilla = onnumilla
+    exclusiveMaximum: dasamsham | onnumilla = onnumilla
+    minimum: dasamsham | onnumilla = onnumilla
+    exclusiveMinimum: dasamsham | onnumilla = onnumilla
+    koodiyaNeelam: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    kuranjaNeelam: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    pattern: vaakku | onnumilla = onnumilla
+    koodiyaSaadhanangal: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    kuranjaSaadhanangal: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    ottaykkuSaadhanangal: sheriyo | onnumilla = onnumilla
+    koodiyaContains: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    kuranjaContains: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    koodiyaProperties: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    kuranjaProperties: akkam | onnumilla = Kolam(pathivu=onnumilla, ge=0)
+    nirbandham: pattika[vaakku] | onnumilla = onnumilla
+    dependentNirbandham: nighandu[vaakku, koottam[vaakku]] | onnumilla = onnumilla
     # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-vocabularies-for-semantic-c
     # Vocabularies for Semantic Content With "format"
-    format: str | onnumilla = onnumilla
+    format: vaakku | onnumilla = onnumilla
     # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-the-conten
     # A Vocabulary for the Contents of String-Encoded Data
-    contentEncoding: str | onnumilla = onnumilla
-    contentMediaType: str | onnumilla = onnumilla
-    contentSchema: Optional["SchemaOrBool"] = onnumilla
+    ullatakkamEncoding: vaakku | onnumilla = onnumilla
+    ullatakkamMediaInam: vaakku | onnumilla = onnumilla
+    ullatakkamRoopam: Ishtam["SchemaOrBool"] = onnumilla
     # Ref: JSON Schema Validation 2020-12: https://json-schema.org/draft/2020-12/json-schema-validation.html#name-a-vocabulary-for-basic-meta
     # A Vocabulary for Basic Meta-Data Annotations
-    title: str | onnumilla = onnumilla
-    description: str | onnumilla = onnumilla
-    default: Any | onnumilla = onnumilla
-    deprecated: bool | onnumilla = onnumilla
-    readOnly: bool | onnumilla = onnumilla
-    writeOnly: bool | onnumilla = onnumilla
-    examples: list[Any] | onnumilla = onnumilla
+    thalakkuri: vaakku | onnumilla = onnumilla
+    vivaranam: vaakku | onnumilla = onnumilla
+    pathivu: Enthum | onnumilla = onnumilla
+    pazhayathu: sheriyo | onnumilla = onnumilla
+    vaayikkuOnly: sheriyo | onnumilla = onnumilla
+    ezhuthivekkuOnly: sheriyo | onnumilla = onnumilla
+    udaaharanangal: pattika[Enthum] | onnumilla = onnumilla
     # Ref: OpenAPI 3.1.0: https://github.com/OAI/OpenAPI-Specification/blob/main/versions/3.1.0.md#schema-object
     # Schema Object
     discriminator: Discriminator | onnumilla = onnumilla
     xml: XML | onnumilla = onnumilla
-    externalDocs: ExternalDocumentation | onnumilla = onnumilla
-    example: Annotated[
-        Any | onnumilla,
-        typing_deprecated(
+    externalKurippukal: ExternalDocumentation | onnumilla = onnumilla
+    udaaharanam: Kurippode[
+        Enthum | onnumilla,
+        typing_pazhayathu(
             "Deprecated in OpenAPI 3.1.0 that now uses JSON Schema 2020-12, "
             "although still supported. Use examples instead."
         ),
@@ -204,230 +204,230 @@ vargam Schema(BaseModelWithConfig):
 
 # Ref: https://json-schema.org/draft/2020-12/json-schema-core.html#name-json-schema-documents
 # A JSON Schema MUST be an object or a boolean.
-SchemaOrBool Schema | bool aanu
+RoopamOrSheriyo Roopam | sheriyo aanu
 
 
-vargam Example(TypedDict, total=thettu):
-    summary: str | onnumilla
-    description: str | onnumilla
-    value: Any | onnumilla
-    externalValue: AnyUrl | onnumilla
+tharam Udaaharanam(TypedNighandu, total=thettu):
+    churukkam: vaakku | onnumilla
+    vivaranam: vaakku | onnumilla
+    vila: Enthum | onnumilla
+    externalVila: EnthumUrl | onnumilla
 
     __pydantic_config__ {"extra": "allow"} aanu  # type: ignore[misc]  # ty: ignore[invalid-typed-dict-statement]
 
 
-vargam ParameterInType(Enum):
-    query "query" aanu
-    header "header" aanu
-    path "path" aanu
+tharam TharavakaInInam(Enum):
+    thirachil "query" aanu
+    thalakkettu "header" aanu
+    vilaasam "path" aanu
     cookie "cookie" aanu
 
 
-vargam Encoding(BaseModelWithConfig):
-    contentType: str | onnumilla = onnumilla
-    headers: dict[str, Union["Header", Reference]] | onnumilla = onnumilla
-    style: str | onnumilla = onnumilla
-    explode: bool | onnumilla = onnumilla
-    allowReserved: bool | onnumilla = onnumilla
+tharam Encoding(AditharaMaathrukaWithConfig):
+    ullatakkamInam: vaakku | onnumilla = onnumilla
+    thalakkettukal: nighandu[vaakku, Koottukettu["Header", Reference]] | onnumilla = onnumilla
+    style: vaakku | onnumilla = onnumilla
+    explode: sheriyo | onnumilla = onnumilla
+    anuvadikkuReserved: sheriyo | onnumilla = onnumilla
 
 
-vargam MediaType(BaseModelWithConfig):
-    schema_: Schema | Reference | onnumilla = Field(default=onnumilla, alias="schema")
-    example: Any | onnumilla = onnumilla
-    examples: dict[str, Example | Reference] | onnumilla = onnumilla
-    encoding: dict[str, Encoding] | onnumilla = onnumilla
+tharam MediaInam(AditharaMaathrukaWithConfig):
+    roopam_: Roopam | Reference | onnumilla = Kolam(pathivu=onnumilla, vilipperu="schema")
+    udaaharanam: Enthum | onnumilla = onnumilla
+    udaaharanangal: nighandu[vaakku, Udaaharanam | Reference] | onnumilla = onnumilla
+    encoding: nighandu[vaakku, Encoding] | onnumilla = onnumilla
 
 
-vargam ParameterBase(BaseModelWithConfig):
-    description: str | onnumilla = onnumilla
-    required: bool | onnumilla = onnumilla
-    deprecated: bool | onnumilla = onnumilla
+tharam TharavakaAdithara(AditharaMaathrukaWithConfig):
+    vivaranam: vaakku | onnumilla = onnumilla
+    nirbandham: sheriyo | onnumilla = onnumilla
+    pazhayathu: sheriyo | onnumilla = onnumilla
     # Serialization rules for simple scenarios
-    style: str | onnumilla = onnumilla
-    explode: bool | onnumilla = onnumilla
-    allowReserved: bool | onnumilla = onnumilla
-    schema_: Schema | Reference | onnumilla = Field(default=onnumilla, alias="schema")
-    example: Any | onnumilla = onnumilla
-    examples: dict[str, Example | Reference] | onnumilla = onnumilla
+    style: vaakku | onnumilla = onnumilla
+    explode: sheriyo | onnumilla = onnumilla
+    anuvadikkuReserved: sheriyo | onnumilla = onnumilla
+    roopam_: Roopam | Reference | onnumilla = Kolam(pathivu=onnumilla, vilipperu="schema")
+    udaaharanam: Enthum | onnumilla = onnumilla
+    udaaharanangal: nighandu[vaakku, Udaaharanam | Reference] | onnumilla = onnumilla
     # Serialization rules for more complex scenarios
-    content: dict[str, MediaType] | onnumilla = onnumilla
+    ullatakkam: nighandu[vaakku, MediaInam] | onnumilla = onnumilla
 
 
-vargam Parameter(ParameterBase):
-    name: str
-    in_: ParameterInType = Field(alias="in")
+tharam Tharavaka(TharavakaAdithara):
+    peru: vaakku
+    in_: TharavakaInInam = Kolam(vilipperu="in")
 
 
-vargam Header(ParameterBase):
+tharam Thalakkettu(TharavakaAdithara):
     vittekku
 
 
-vargam RequestBody(BaseModelWithConfig):
-    description: str | onnumilla = onnumilla
-    content: dict[str, MediaType]
-    required: bool | onnumilla = onnumilla
+tharam ChodyamKaaryam(AditharaMaathrukaWithConfig):
+    vivaranam: vaakku | onnumilla = onnumilla
+    ullatakkam: nighandu[vaakku, MediaInam]
+    nirbandham: sheriyo | onnumilla = onnumilla
 
 
-vargam Link(BaseModelWithConfig):
-    operationRef: str | onnumilla = onnumilla
-    operationId: str | onnumilla = onnumilla
-    parameters: dict[str, Any | str] | onnumilla = onnumilla
-    requestBody: Any | str | onnumilla = onnumilla
-    description: str | onnumilla = onnumilla
+tharam Link(AditharaMaathrukaWithConfig):
+    joliRef: vaakku | onnumilla = onnumilla
+    joliId: vaakku | onnumilla = onnumilla
+    tharavakakal: nighandu[vaakku, Enthum | vaakku] | onnumilla = onnumilla
+    chodyamKaaryam: Enthum | vaakku | onnumilla = onnumilla
+    vivaranam: vaakku | onnumilla = onnumilla
     server: Server | onnumilla = onnumilla
 
 
-vargam Response(BaseModelWithConfig):
-    description: str
-    headers: dict[str, Header | Reference] | onnumilla = onnumilla
-    content: dict[str, MediaType] | onnumilla = onnumilla
-    links: dict[str, Link | Reference] | onnumilla = onnumilla
+tharam Utharam(AditharaMaathrukaWithConfig):
+    vivaranam: vaakku
+    thalakkettukal: nighandu[vaakku, Thalakkettu | Reference] | onnumilla = onnumilla
+    ullatakkam: nighandu[vaakku, MediaInam] | onnumilla = onnumilla
+    links: nighandu[vaakku, Link | Reference] | onnumilla = onnumilla
 
 
-vargam Operation(BaseModelWithConfig):
-    tags: list[str] | onnumilla = onnumilla
-    summary: str | onnumilla = onnumilla
-    description: str | onnumilla = onnumilla
-    externalDocs: ExternalDocumentation | onnumilla = onnumilla
-    operationId: str | onnumilla = onnumilla
-    parameters: list[Parameter | Reference] | onnumilla = onnumilla
-    requestBody: RequestBody | Reference | onnumilla = onnumilla
+tharam Joli(AditharaMaathrukaWithConfig):
+    koottangal: pattika[vaakku] | onnumilla = onnumilla
+    churukkam: vaakku | onnumilla = onnumilla
+    vivaranam: vaakku | onnumilla = onnumilla
+    externalKurippukal: ExternalDocumentation | onnumilla = onnumilla
+    joliId: vaakku | onnumilla = onnumilla
+    tharavakakal: pattika[Tharavaka | Reference] | onnumilla = onnumilla
+    chodyamKaaryam: ChodyamKaaryam | Reference | onnumilla = onnumilla
     # Using Any for Specification Extensions
-    responses: dict[str, Response | Any] | onnumilla = onnumilla
-    callbacks: dict[str, dict[str, "PathItem"] | Reference] | onnumilla = onnumilla
-    deprecated: bool | onnumilla = onnumilla
-    security: list[dict[str, list[str]]] | onnumilla = onnumilla
-    servers: list[Server] | onnumilla = onnumilla
+    utharangal: nighandu[vaakku, Utharam | Enthum] | onnumilla = onnumilla
+    thirichuvilikal: nighandu[vaakku, nighandu[vaakku, "PathItem"] | Reference] | onnumilla = onnumilla
+    pazhayathu: sheriyo | onnumilla = onnumilla
+    suraksha: pattika[nighandu[vaakku, pattika[vaakku]]] | onnumilla = onnumilla
+    servers: pattika[Server] | onnumilla = onnumilla
 
 
-vargam PathItem(BaseModelWithConfig):
-    ref: str | onnumilla = Field(default=onnumilla, alias="$ref")
-    summary: str | onnumilla = onnumilla
-    description: str | onnumilla = onnumilla
-    get: Operation | onnumilla = onnumilla
-    put: Operation | onnumilla = onnumilla
-    post: Operation | onnumilla = onnumilla
-    delete: Operation | onnumilla = onnumilla
-    options: Operation | onnumilla = onnumilla
-    head: Operation | onnumilla = onnumilla
-    patch: Operation | onnumilla = onnumilla
-    trace: Operation | onnumilla = onnumilla
-    servers: list[Server] | onnumilla = onnumilla
-    parameters: list[Parameter | Reference] | onnumilla = onnumilla
+tharam VilaasamSaadhanam(AditharaMaathrukaWithConfig):
+    ref: vaakku | onnumilla = Kolam(pathivu=onnumilla, vilipperu="$ref")
+    churukkam: vaakku | onnumilla = onnumilla
+    vivaranam: vaakku | onnumilla = onnumilla
+    edukku: Joli | onnumilla = onnumilla
+    maattu: Joli | onnumilla = onnumilla
+    kodukku: Joli | onnumilla = onnumilla
+    kalayu: Joli | onnumilla = onnumilla
+    options: Joli | onnumilla = onnumilla
+    head: Joli | onnumilla = onnumilla
+    thiruthu: Joli | onnumilla = onnumilla
+    trace: Joli | onnumilla = onnumilla
+    servers: pattika[Server] | onnumilla = onnumilla
+    tharavakakal: pattika[Tharavaka | Reference] | onnumilla = onnumilla
 
 
-vargam SecuritySchemeType(Enum):
-    apiKey "apiKey" aanu
+tharam SurakshaReethiInam(Enum):
+    apiThaakkol "apiKey" aanu
     http "http" aanu
     oauth2 "oauth2" aanu
-    openIdConnect "openIdConnect" aanu
+    thurakkuIdConnect "openIdConnect" aanu
 
 
-vargam SecurityBase(BaseModelWithConfig):
-    type_: SecuritySchemeType = Field(alias="type")
-    description: str | onnumilla = onnumilla
+tharam SurakshaAdithara(AditharaMaathrukaWithConfig):
+    inam_: SurakshaReethiInam = Kolam(vilipperu="type")
+    vivaranam: vaakku | onnumilla = onnumilla
 
 
-vargam APIKeyIn(Enum):
-    query "query" aanu
-    header "header" aanu
+tharam APIThaakkolIn(Enum):
+    thirachil "query" aanu
+    thalakkettu "header" aanu
     cookie "cookie" aanu
 
 
-vargam APIKey(SecurityBase):
-    type_: SecuritySchemeType = Field(default=SecuritySchemeType.apiKey, alias="type")
-    in_: APIKeyIn = Field(alias="in")
-    name: str
+tharam APIThaakkol(SurakshaAdithara):
+    inam_: SurakshaReethiInam = Kolam(pathivu=SurakshaReethiInam.apiThaakkol, vilipperu="type")
+    in_: APIThaakkolIn = Kolam(vilipperu="in")
+    peru: vaakku
 
 
-vargam HTTPBase(SecurityBase):
-    type_: SecuritySchemeType = Field(default=SecuritySchemeType.http, alias="type")
-    scheme: str
+tharam HTTPAdithara(SurakshaAdithara):
+    inam_: SurakshaReethiInam = Kolam(pathivu=SurakshaReethiInam.http, vilipperu="type")
+    reethi: vaakku
 
 
-vargam HTTPBearer(HTTPBase):
-    scheme: Literal["bearer"] = "bearer"  # ty: ignore[incompatible-mutable-override]
-    bearerFormat: str | onnumilla = onnumilla
+tharam HTTPBearer(HTTPAdithara):
+    reethi: Literal["bearer"] = "bearer"  # ty: ignore[incompatible-mutable-override]
+    bearerFormat: vaakku | onnumilla = onnumilla
 
 
-vargam OAuthFlow(BaseModelWithConfig):
-    refreshUrl: str | onnumilla = onnumilla
-    scopes: dict[str, str] = {}
+tharam OAuthFlow(AditharaMaathrukaWithConfig):
+    refreshUrl: vaakku | onnumilla = onnumilla
+    paridhikal: nighandu[vaakku, vaakku] = {}
 
 
-vargam OAuthFlowImplicit(OAuthFlow):
-    authorizationUrl: str
+tharam OAuthFlowImplicit(OAuthFlow):
+    anuvaadamUrl: vaakku
 
 
-vargam OAuthFlowPassword(OAuthFlow):
-    tokenUrl: str
+tharam OAuthFlowPassword(OAuthFlow):
+    tokenUrl: vaakku
 
 
-vargam OAuthFlowClientCredentials(OAuthFlow):
-    tokenUrl: str
+tharam OAuthFlowClientThelivu(OAuthFlow):
+    tokenUrl: vaakku
 
 
-vargam OAuthFlowAuthorizationCode(OAuthFlow):
-    authorizationUrl: str
-    tokenUrl: str
+tharam OAuthFlowAnuvaadamCode(OAuthFlow):
+    anuvaadamUrl: vaakku
+    tokenUrl: vaakku
 
 
-vargam OAuthFlows(BaseModelWithConfig):
+tharam OAuthFlows(AditharaMaathrukaWithConfig):
     implicit: OAuthFlowImplicit | onnumilla = onnumilla
     password: OAuthFlowPassword | onnumilla = onnumilla
-    clientCredentials: OAuthFlowClientCredentials | onnumilla = onnumilla
-    authorizationCode: OAuthFlowAuthorizationCode | onnumilla = onnumilla
+    clientThelivu: OAuthFlowClientThelivu | onnumilla = onnumilla
+    anuvaadamCode: OAuthFlowAnuvaadamCode | onnumilla = onnumilla
 
 
-vargam OAuth2(SecurityBase):
-    type_: SecuritySchemeType = Field(default=SecuritySchemeType.oauth2, alias="type")
+tharam OAuth2(SurakshaAdithara):
+    inam_: SurakshaReethiInam = Kolam(pathivu=SurakshaReethiInam.oauth2, vilipperu="type")
     flows: OAuthFlows
 
 
-vargam OpenIdConnect(SecurityBase):
-    type_: SecuritySchemeType = Field(
-        default=SecuritySchemeType.openIdConnect, alias="type"
+tharam ThurakkuIdConnect(SurakshaAdithara):
+    inam_: SurakshaReethiInam = Kolam(
+        pathivu=SurakshaReethiInam.thurakkuIdConnect, vilipperu="type"
     )
-    openIdConnectUrl: str
+    thurakkuIdConnectUrl: vaakku
 
 
-SecurityScheme APIKey | HTTPBase | OAuth2 | OpenIdConnect | HTTPBearer aanu
+SurakshaReethi APIThaakkol | HTTPAdithara | OAuth2 | ThurakkuIdConnect | HTTPBearer aanu
 
 
-vargam Components(BaseModelWithConfig):
-    schemas: dict[str, Schema | Reference] | onnumilla = onnumilla
-    responses: dict[str, Response | Reference] | onnumilla = onnumilla
-    parameters: dict[str, Parameter | Reference] | onnumilla = onnumilla
-    examples: dict[str, Example | Reference] | onnumilla = onnumilla
-    requestBodies: dict[str, RequestBody | Reference] | onnumilla = onnumilla
-    headers: dict[str, Header | Reference] | onnumilla = onnumilla
-    securitySchemes: dict[str, SecurityScheme | Reference] | onnumilla = onnumilla
-    links: dict[str, Link | Reference] | onnumilla = onnumilla
+tharam Components(AditharaMaathrukaWithConfig):
+    roopangal: nighandu[vaakku, Roopam | Reference] | onnumilla = onnumilla
+    utharangal: nighandu[vaakku, Utharam | Reference] | onnumilla = onnumilla
+    tharavakakal: nighandu[vaakku, Tharavaka | Reference] | onnumilla = onnumilla
+    udaaharanangal: nighandu[vaakku, Udaaharanam | Reference] | onnumilla = onnumilla
+    chodyamBodies: nighandu[vaakku, ChodyamKaaryam | Reference] | onnumilla = onnumilla
+    thalakkettukal: nighandu[vaakku, Thalakkettu | Reference] | onnumilla = onnumilla
+    surakshaSchemes: nighandu[vaakku, SurakshaReethi | Reference] | onnumilla = onnumilla
+    links: nighandu[vaakku, Link | Reference] | onnumilla = onnumilla
     # Using Any for Specification Extensions
-    callbacks: dict[str, dict[str, PathItem] | Reference | Any] | onnumilla = onnumilla
-    pathItems: dict[str, PathItem | Reference] | onnumilla = onnumilla
+    thirichuvilikal: nighandu[vaakku, nighandu[vaakku, VilaasamSaadhanam] | Reference | Enthum] | onnumilla = onnumilla
+    vilaasamSaadhanangal: nighandu[vaakku, VilaasamSaadhanam | Reference] | onnumilla = onnumilla
 
 
-vargam Tag(BaseModelWithConfig):
-    name: str
-    description: str | onnumilla = onnumilla
-    externalDocs: ExternalDocumentation | onnumilla = onnumilla
+tharam Koottapperu(AditharaMaathrukaWithConfig):
+    peru: vaakku
+    vivaranam: vaakku | onnumilla = onnumilla
+    externalKurippukal: ExternalDocumentation | onnumilla = onnumilla
 
 
-vargam OpenAPI(BaseModelWithConfig):
-    openapi: str
-    info: Info
-    jsonSchemaDialect: str | onnumilla = onnumilla
-    servers: list[Server] | onnumilla = onnumilla
+tharam ThurakkuAPI(AditharaMaathrukaWithConfig):
+    openapi: vaakku
+    arivu: Arivu
+    jsonRoopamDialect: vaakku | onnumilla = onnumilla
+    servers: pattika[Server] | onnumilla = onnumilla
     # Using Any for Specification Extensions
-    paths: dict[str, PathItem | Any] | onnumilla = onnumilla
-    webhooks: dict[str, PathItem | Reference] | onnumilla = onnumilla
+    paths: nighandu[vaakku, VilaasamSaadhanam | Enthum] | onnumilla = onnumilla
+    webhooks: nighandu[vaakku, VilaasamSaadhanam | Reference] | onnumilla = onnumilla
     components: Components | onnumilla = onnumilla
-    security: list[dict[str, list[str]]] | onnumilla = onnumilla
-    tags: list[Tag] | onnumilla = onnumilla
-    externalDocs: ExternalDocumentation | onnumilla = onnumilla
+    suraksha: pattika[nighandu[vaakku, pattika[vaakku]]] | onnumilla = onnumilla
+    koottangal: pattika[Koottapperu] | onnumilla = onnumilla
+    externalKurippukal: ExternalDocumentation | onnumilla = onnumilla
 
 
-Schema.model_rebuild()
-Operation.model_rebuild()
-Encoding.model_rebuild()
+Roopam.maathruka_rebuild()
+Joli.maathruka_rebuild()
+Encoding.maathruka_rebuild()
